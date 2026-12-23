@@ -48,7 +48,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/07-la-riviere.svg",
-      description: "Tout au fond de la grotte coule une rivière sombre. La garde montre à Théo des poissons tout blancs sans yeux et une petite crevette transparente.",
+      description: "Tout au fond de la grotte coule une rivière sombre. Théo et la garde observent des poissons tout blancs sans yeux et une petite crevette transparente.",
       texte: "Tout au fond coule une rivière. Dans l'eau vivent des poissons tout blancs… sans yeux !\n\nDans le noir, ils n'en ont pas besoin. Ils sentent les mouvements de l'eau avec leur corps.",
     },
     {

@@ -23,7 +23,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/02-boing.svg",
-      description: "Sur le carrelage, Pirouette a lâché la balle rouge : on la voit s'écraser un peu contre le sol, puis remonter très haut. « Boing ! »",
+      description: "Sur le carrelage, Pirouette a lâché la balle rouge : on la voit s'écraser un peu contre le sol, puis remonter presque à la hauteur de sa patte levée. « Boing ! »",
       texte: "Pirouette lâche la balle rouge.\n\nBoing ! Elle touche le carrelage… et remonte presque jusqu'à sa main !",
     },
     {
@@ -53,7 +53,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/08-trampoline.svg",
-      description: "Pirouette saute très haut au-dessus d'un trampoline, les bras levés ; un petit chien l'encourage en riant.",
+      description: "Sous les mots « Encore plus haut ! », Pirouette saute au-dessus du trampoline, les bras levés ; un petit chien l'encourage en riant.",
       texte: "Le trampoline, lui, est un grand ressort. Sa toile s'étire sous les pattes de Pirouette… et la renvoie dans les airs.\n\n« Encore plus haut ! »",
     },
     {

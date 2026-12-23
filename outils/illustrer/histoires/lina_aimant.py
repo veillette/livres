@@ -8,13 +8,13 @@ géant de la Terre a donc son pôle Sud (bleu) en haut, du côté du nord.
 from base import *
 from objets import *
 from sciences import *
-from fantastique import personne
+from fantastique import personne, mains_personne
 
 ID = "lina-aimant"
 LINA = dict(peau="claire", cheveux="roux", coiffure="tresses", habit="#fcc419", jambes="#1c7ed6")
 TOM = dict(peau="claire", cheveux="roux", coiffure="courts", habit="#51cf66", jambes="#495057")
 PAPI = dict(peau="rosee", cheveux="blanc", coiffure="chauve_cote", habit="#a0693a", jambes="#495057", robe=False,
-            acc=("lunettes",), barbe="#e9ecef")
+            acc=("lunettes",), barbe="#e9ecef", stature="ancien")
 ACIER = "#868e96"
 
 
@@ -49,8 +49,8 @@ def grappe(x, y, s=1.0, n_=6, graine=1):
     r = random.Random(graine)
     m = []
     for k in range(n_):
-        m.append(trombone(x + r.uniform(-14, 14) + (k % 2) * 16 - 8, y + 26 + k * 34, 1.1, rot=r.uniform(-30, 30), couleur=ACIER))
-    return place(m, 0, 0, s)
+        m.append(trombone(r.uniform(-14, 14) + (k % 2) * 16 + 4, 34 + k * 34, 1.1, rot=r.uniform(-30, 30), couleur=ACIER))
+    return place(m, x, y, s)
 
 
 def cle_acier(x, y, s=1.0, rot=0):
@@ -62,11 +62,11 @@ def couverture():
     ciel(S, "#fff3bf", "#ffe8cc")
     S.add(cercle(400, 420, 330, "#ffec99", opacity=0.6))
     S.add(lina(330, 780, 1.9, expr="rire", bras="montre", regard=(1, -1)))
-    mx, my = 520, 300
-    S.add(aimant_u(mx, my, 1.1, rot=150))
-    for k, obj in enumerate([trombone(0, 0, 1.4, 20, ACIER), clou(0, 0, 1.2, 160), cle_acier(0, 0, 1.2, 70), vis(0, 0, 1.3, 200), trombone(0, 0, 1.4, -30, ACIER)]):
-        S.add(place(obj, 620 + (k % 3) * 40, 330 + k * 34))
-    S.add(eclat(560, 240, 1.0, "#fab005"))
+    hx, hy = main_haute(330, 780, 1.9, "montre")
+    S.add(aimant_u(hx, hy, 1.1, rot=30))
+    S.add(trombone(545, 310, 1.25, -15, ACIER), clou(560, 328, 1.3, 25))
+    S.add(cle_acier(660, 364, 1.35, -50), vis(643, 413, 1.2, 110))
+    S.add(trombone(710, 284, 1.25, 28, ACIER), eclat(481, 278, 0.8, "#fab005"))
     S.cachette(730, 590, "air")
     return S
 
@@ -74,7 +74,7 @@ def couverture():
 def vignette():
     S = Scene(400, 270)
     S.add(aimant_u(200, 20, 0.6, rot=180))
-    S.add(grappe(171, 125, 0.9, 3, 1), grappe(229, 125, 0.9, 3, 2))
+    S.add(grappe(171, 134, 0.9, 3, 1), grappe(229, 134, 0.9, 3, 2))
     return S
 
 
@@ -83,7 +83,7 @@ def p01():
     salon(S)
     S.add(fenetre(560, 90, 170, 150, rideaux="#74c0fc"))
     S.add(papi(250, 760, 1.55, expr="content", bras="donne", regard=(1, 0)))
-    mg, md = mains(250, 760, 1.55, "donne")
+    mg, md = mains_personne(250, 760, 1.55, "donne", stature="ancien", robe=False)
     S.add(place(g([rect(-50, -30, 100, 60, "#ff8787", rx=8), rect(-8, -30, 16, 60, "#fcc419")]), md[0] + 20, md[1] + 40, 1.0))
     S.add(aimant_u(md[0] + 20, md[1] + 10, 0.55, rot=10))
     S.add(lina(560, 760, 1.45, expr="bouche_bee", bras="ouverts", regard=(-1, 0)))
@@ -117,8 +117,8 @@ def p03():
     hx, hy = main_haute(580, 800, 2.0, "tient", True)
     S.add(lina(580, 800, 2.0, expr="content", bras="tient", flip=True, regard=(-1, 1)))
     S.add(aimant_tenu(hx, hy - 6, 0.6))
-    S.add(cuillere(hx - 29, hy + 250, 1.2, rot=4))
-    S.add(texte(hx - 150, hy + 200, "métal", 40, "#495057", contour="#fff"))
+    S.add(cuillere(hx - 29, hy + 193, 0.81, rot=4))
+    S.add(texte(hx - 130, hy + 143, "métal", 40, "#495057", contour="#fff"))
     return S
 
 
@@ -151,7 +151,7 @@ def p05():
     S.add(texte(280, 330, "aluminium", 38, "#868e96"))
     S.add(lina(600, 780, 1.4, expr="triste", bras="montre", flip=True, regard=(-1, 0)))
     hx, hy = main_haute(600, 780, 1.4, "montre", True)
-    S.add(aimant_tenu(hx - 10, hy, 0.6, rot=250))
+    S.add(aimant_tenu(hx - 10, hy, 0.7, rot=306))
     S.add(texte(180, 200, "?", 100, "#f76707", contour="#fff"))
     return S
 
@@ -178,10 +178,11 @@ def p07():
     salon(S)
     # la planche vue de face ; en dessous, la main de Lina tient l'aimant
     S.add(rect(80, 360, 640, 40, "#c68642", rx=6), rect(110, 400, 24, 260, "#a0693a"), rect(666, 400, 24, 260, "#a0693a"))
-    S.add(trombone(470, 350, 1.8, 90, ACIER))
-    S.add(mouvement(430, 330, 1.0), chemin("M 180 330 Q 300 280 440 340", stroke="#868e96", sw=4, stroke_dasharray="8 10"))
-    S.add(lina(470, 830, 1.1, expr="concentre", bras="haut", regard=(0, -1)))
-    S.add(aimant_u(470, 640, 1.2, rot=0))
+    S.add(lina(295, 758, 1.4, expr="concentre", bras="montre", regard=(1, -1)))
+    hx, hy = main_haute(295, 758, 1.4, "montre")
+    S.add(aimant_tenu(hx + 26, hy, (hy - 400) / 186, rot=0))
+    S.add(trombone(hx + 26, 352, 1.5, 90, ACIER))
+    S.add(chemin("M 155 335 Q 245 310 355 335", stroke="#868e96", sw=4, stroke_dasharray="8 10"))
     S.add(texte(400, 180, "Ça traverse le bois !", 44, "#e8590c", contour="#fff"))
     return S
 
@@ -191,11 +192,12 @@ def p08():
     salon(S, "#e7f5ff", "#d0ebff")
     S.add(table(360, 740, 460, 150, "#c68642", motif="losange"))
     S.add(verre(300, 590, 170, 260, niveau=0.8))
-    S.add(trombone(352, 400, 1.4, 0, ACIER))
-    S.add(aimant_u(420, 400, 0.5, rot=-90))
-    S.add(chemin("M 352 560 L 352 440", stroke="#868e96", sw=3, stroke_dasharray="6 8"))
-    S.add(lina(620, 790, 1.4, expr="rire", bras="montre", flip=True, regard=(-1, 0)))
-    S.add(bulle(360, 150, 320, 80, "Pas mouillée !", 40, pointe=(560, 300)))
+    S.add(trombone(372, 482, 1.4, 0, ACIER))
+    S.add(fleche(352, 560, 352, 530, "#495057", 4, 12))
+    S.add(lina(620, 745, 1.8, expr="rire", bras="tient", flip=True, regard=(-1, 0)))
+    hx, hy = main_haute(620, 745, 1.8, "tient", True)
+    S.add(aimant_tenu(hx, hy, (hx - 382) / 186, rot=-90))
+    S.add(bulle(360, 150, 320, 80, "Pas mouillée !", 40, pointe=(576, 380)))
     return S
 
 
@@ -213,9 +215,9 @@ def p09():
     S.add(lina(170, 700, 1.3, expr="concentre", bras="montre", regard=(1, 0)))
     mg, md = mains(170, 700, 1.3, "montre")
     S.add(trait(md[0], md[1], md[0] + 200, md[1] - 160, "#8d5524", 7))
-    S.add(trait(md[0] + 200, md[1] - 160, 470, 600, "#495057", 2))
-    S.add(aimant_u(470, 612, 0.25, rot=180))
-    S.add(poisson_papier(470, 640, 1.0, "#ff6b6b", rot=-70))
+    S.add(trait(md[0] + 200, md[1] - 160, 470, 495, "#495057", 2))
+    S.add(aimant_u(470, 495, 0.25, rot=180))
+    S.add(poisson_papier(473, 558, 1.0, "#ff6b6b", rot=-70))
     S.add(tom(680, 700, 1.2, expr="rire", bras="applaudit", regard=(-1, 0), flip=True))
     S.cachette(70, 90, "air")
     return S
@@ -224,8 +226,8 @@ def p09():
 def p10():
     S = Scene()
     fond(S, "#fff9db")
-    S.add(table(400, 760, 700, 120, "#c68642", motif="losange"))
-    S.add(barreau(270, 520, 240, 70, nord_a_droite=False), barreau(532, 520, 240, 70, nord_a_droite=False))
+    S.add(table(400, 760, 700, 205, "#c68642", motif="losange"))
+    S.add(barreau(280, 520, 240, 70, nord_a_droite=False), barreau(520, 520, 240, 70, nord_a_droite=False))
     S.add(fleche(250, 400, 360, 400, "#2f9e44", 7), fleche(550, 400, 440, 400, "#2f9e44", 7))
     S.add(eclat(401, 520, 1.1, "#fab005"))
     S.add(texte(400, 250, "Clac !", 90, "#e8590c", contour="#fff", rot=-4))
@@ -236,7 +238,7 @@ def p10():
 def p11():
     S = Scene()
     fond(S, "#fff5f5")
-    S.add(table(400, 760, 700, 120, "#c68642", motif="losange"))
+    S.add(table(400, 760, 700, 205, "#c68642", motif="losange"))
     S.add(barreau(200, 520, 240, 70, nord_a_droite=True), barreau(600, 520, 240, 70, nord_a_droite=False))
     for k in range(3):
         S.add(chemin(f"M {372 + k * 28} 460 q -16 60 0 120", stroke="#fa5252", sw=5, opacity=0.8 - k * 0.2))
@@ -340,10 +342,11 @@ def p16():
     S.add(ellipse(480, 740, 140, 30, "#9c6b3f"))
     S.add(coffre(480, 750, 1.1))
     S.add(eclat(480, 560, 1.4, "#fcc419"))
-    S.add(lina(200, 780, 1.4, expr="rire", bras="haut", regard=(1, 0)))
-    S.add(boussole(110, 120, 50, angle=0))
+    S.add(lina(200, 780, 1.4, expr="rire", bras="ouverts", regard=(1, 0)))
+    gauche, droite = mains(200, 780, 1.4, "ouverts")
+    S.add(boussole(*gauche, 39, angle=0))
     S.add(place(g([rect(-60, -40, 120, 80, "#fff3bf", rx=6), chemin("M -40 20 Q -10 -30 30 -10", stroke="#e03131", sw=4, stroke_dasharray="6 6"),
-                   texte(34, 8, "X", 28, "#e03131")]), 240, 120, 1.1, rot=-8))
+                   texte(34, 8, "X", 28, "#e03131")]), *droite, 0.86, rot=-8))
     return S
 
 

@@ -28,17 +28,22 @@ def etang(S, graine=1):
 
 def eau_devant(S):
     """Voile d'eau par-dessus ce qui est immergé, et reflets de la surface."""
-    S.add(rect(0, SURFACE, 800, FOND - SURFACE + 40, "#1971c2", opacity=0.22))
+    S.add(chemin(f"M 0 {SURFACE} H 800 V {FOND} Q 600 {FOND + 20} 400 {FOND} T 0 {FOND} Z",
+                 "#1971c2", opacity=0.22))
     S.add(chemin(" ".join(f"M {x} {SURFACE} q 25 -8 50 0" for x in range(0, 800, 100)), stroke="#e7f5ff", sw=4, opacity=0.8))
 
 
 def coin_coin(x, s=1.5, **k):
     """Le caneton flotte : environ un tiers de son corps est sous l'eau."""
-    return canard(x, SURFACE + 34 * s, s, nage=False, **k)
+    # En coupe, les jambes se prolongent sous le ventre jusqu'aux palmes.
+    y = SURFACE + 24 * s
+    jambes = [trait(x + dx * s, y - 6 * s, x + dx * s, y + 13 * s, "#ff922b", 6 * s)
+              for dx in (-14, 14)]
+    return g(jambes + [canard(x, y, s, nage=False, detail=True, **k)])
 
 
 def feuille(x, y, s=1.0, rot=0):
-    return place([ellipse(0, 0, 60, 18, "#40c057"), trait(-60, 0, 58, 0, "#2f9e44", 3), trait(-60, 0, -80, 8, "#2f9e44", 4)], x, y, s, rot=rot)
+    return place([ellipse(0, 0, 60, 8, "#40c057"), trait(-60, 0, 58, 0, "#2f9e44", 3), trait(-60, 0, -80, 8, "#2f9e44", 4)], x, y, s, rot=rot)
 
 
 def caillou_(x, y, s=1.0):
@@ -62,7 +67,7 @@ def bateau(x, y_ligne, s=1.0, cailloux=0, rot=0, enfoncement=0.3):
          trait(0, -h - 110, 0, -h, "#dee2e6", 2),
          trait(-100, -h + 10, 100, -h + 10, "#e9ecef", 3)]
     for k in range(cailloux):
-        m.append(caillou(-80 + (k % 5) * 40 + (k // 5) * 20, -h + 4 - (k // 5) * 22, 0.55, "#868e96"))
+        m.append(caillou(48 * (k % 3 - 1) + (k // 3) * 10, -h + 4 - (k // 3) * 20, 0.5, "#868e96"))
     return place(m, x, y_ligne + h * enfoncement * s, s, rot=rot)
 
 
@@ -76,11 +81,11 @@ def couverture():
     etang(S, 3)
     S.add(feuille(540, SURFACE - 4, 1.0, 5))
     S.add(caillou_(560, FOND + 6, 1.3))
-    S.add(cle(230, FOND - 6, 1.3, rot=-10))
+    S.add(cle(230, FOND - 41, 1.3, rot=-6))
     S.add(pomme_flotte(660, 2.4))
     S.add(coin_coin(320, 1.9, expr="rire", regard=(1, 1)))
     eau_devant(S)
-    S.cachette(730, 600, "air")
+    S.cachette(730, 180, "air")
     return S
 
 
@@ -96,7 +101,7 @@ def p01():
     etang(S, 1)
     S.add(coin_coin(260, 1.8, expr="surpris", regard=(1, -1)))
     icones = g([feuille(0, 0, 0.7), caillou_(110, 24, 1.1), pomme(210, 10, 1.6), cle(300, 0, 1.1)])
-    S.add(pensee(600, 190, 190, place(icones, 470, 170, 0.85), depuis=(400, 320)), texte(600, 290, "?", 70, "#f76707"))
+    S.add(pensee(583, 203, 175, place(icones, 472, 177, 0.76), depuis=(400, 320)), texte(583, 290, "?", 70, "#f76707"))
     eau_devant(S)
     S.cachette(70, 220, "air")
     return S
@@ -105,7 +110,7 @@ def p01():
 def p02():
     S = Scene()
     etang(S, 2)
-    S.add(feuille(560, SURFACE - 4, 1.9, 4))
+    S.add(feuille(568, SURFACE - 9, 1.75, 2))
     S.add(coin_coin(260, 1.8, expr="content", regard=(1, 0)))
     eau_devant(S)
     S.cachette(730, 220, "air")
@@ -142,7 +147,7 @@ def p05():
     S = Scene()
     etang(S, 5)
     S.add(bulles(560, 500, 680, 0.8))
-    S.add(cle(560, FOND - 8, 2.0, rot=-15))
+    S.add(cle(560, FOND - 45, 2.0, rot=-10))
     S.add(coin_coin(250, 1.8, expr="oups", regard=(1, 1)))
     eau_devant(S)
     S.cachette(730, 220, "air")
@@ -156,7 +161,7 @@ def p06():
     S.add(place([rect(-60, -12, 120, 24, "#a0693a", rx=10), ellipse(60, 0, 8, 12, "#c68642")], 90, SURFACE + 4, 1.2))
     S.add(feuille(225, SURFACE - 4, 1.1))
     S.add(pomme_flotte(340, 2.2))
-    S.add(caillou_(110, FOND + 6, 1.7), cle(270, FOND - 8, 1.6, rot=10), clou(400, FOND - 4, 1.5, rot=80))
+    S.add(caillou_(110, FOND + 6, 1.7), cle(270, FOND - 41, 1.6, rot=5), clou(400, FOND - 15, 1.5, rot=86))
     S.add(grenouille(670, 1.2, expr="content", bras="montre", flip=True, regard=(-1, 0)))
     S.add(fleche(470, SURFACE - 30, 470, SURFACE - 110, "#2f9e44", 7), texte(470, SURFACE - 130, "flotte", 36, "#2f9e44", contour="#fff"))
     S.add(fleche(470, FOND - 170, 470, FOND - 70, "#c92a2a", 7), texte(470, FOND - 190, "coule", 36, "#c92a2a", contour="#fff"))
@@ -179,7 +184,7 @@ def p07():
 def p08():
     S = Scene()
     etang(S, 8)
-    S.add(bateau(540, SURFACE + 150, 1.2, cailloux=6, rot=-12, enfoncement=1.0))
+    S.add(bateau(560, SURFACE + 150, 1.2, cailloux=6, rot=-12, enfoncement=1.0))
     S.add(bulles(520, SURFACE + 20, SURFACE + 120), bulles(600, SURFACE + 10, SURFACE + 110, 0.8))
     S.add(coin_coin(220, 1.6, expr="rire", regard=(1, 1)))
     S.add(texte(560, 220, "glou glou !", 60, "#1c7ed6", contour="#fff", rot=-5))

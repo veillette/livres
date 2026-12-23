@@ -88,7 +88,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/15-maison-carton.svg",
-      description: "Sur la table, une maison en carton dont la fenêtre est éclairée ; une pile et des fils sont branchés sur le côté. Zoé la montre, très fière.",
+      description: "Sur la table, une maison en carton dont la fenêtre est éclairée ; deux fils sortent du mur et rejoignent chacun une borne de la pile. Zoé la montre, très fière.",
       texte: "Le lendemain, Zoé fabrique une maison en carton. Avec une pile, deux fils et une ampoule, elle allume la lumière dans la chambre !",
     },
     {

@@ -38,7 +38,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/05-dans-l-eau.svg",
-      description: "Sous la surface de la mer, Ding file vers une baleine à bosse qui chante. « 4 fois plus vite ! »",
+      description: "Sous la surface de la mer, Ding file vers une baleine à bosse qui chante. « Plus de 4 fois plus vite ! »",
       texte: "Plouf ! Ding plonge dans la mer. Dans l'eau, il file plus de quatre fois plus vite que dans l'air !\n\nC'est comme ça que les baleines s'entendent chanter de très, très loin.",
     },
     {

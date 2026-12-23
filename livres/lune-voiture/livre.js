@@ -42,7 +42,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/06-tres-loin.svg",
-      description: "Dans l'espace, la Terre en bas avec une toute petite voiture, la Lune en haut, très loin ; des pointillés les relient : « 384 000 km ».",
+      description: "Dans l'espace, une toute petite voiture au sommet du globe terrestre, la Lune en haut, très loin ; des pointillés les relient : « 384 000 km ».",
       texte: "Et la Lune ? Elle est très, très, très loin : à 384 000 kilomètres !\n\nPour y aller en voiture, il faudrait rouler jour et nuit pendant plus de cinq mois.",
     },
     {
@@ -57,12 +57,12 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/09-le-pouce.svg",
-      description: "Dans le jardin, sous la pleine lune, Jade tend le bras, le pouce levé ; un pouce plus pâle à côté montre que le pouce « saute ». « Hop ! »",
+      description: "Dans le jardin, sous la pleine lune, Jade tend le bras, le pouce levé ; une main plus pâle à droite montre que le pouce « saute ». « Hop ! »",
       texte: "Essaie toi aussi ! Tends le bras et lève ton pouce. Ferme un œil, puis l'autre.\n\nHop ! Ton pouce, tout près, saute de côté. La Lune, très loin, ne bouge pas.",
     },
     {
       image: "images/10-bonne-nuit.svg",
-      description: "Dans sa chambre, Jade dort dans son lit sous une couette violette ; la pleine lune brille à la fenêtre.",
+      description: "Dans sa chambre, Jade dort dans son lit sous une couette violette ; la pleine lune brille dans le carreau en haut à droite de la fenêtre.",
       texte: "À la maison, la Lune est encore là, à la fenêtre.\n\n« Bonne nuit, la Lune. Demain soir, c'est moi qui te suivrai ! »",
     },
 

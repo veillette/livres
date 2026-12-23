@@ -36,8 +36,8 @@ def pre(S, haut="#74c0fc", bas="#e7f5ff", graine=1, y=600, bas_soleil=None):
 
 def couverture():
     S = Scene()
-    pre(S, "#ffc078", "#fff4e6", 2, bas_soleil=(90, 470))
-    avec_ombre(S, 250, 730, 1.3, 2.2, 1, expr="rire", bras="salut")
+    pre(S, "#ffc078", "#fff4e6", 2, bas_soleil=(90, 395))
+    avec_ombre(S, 250, 730, 1.3, 1.84, 1, expr="rire", bras="salut")
     return S
 
 
@@ -63,7 +63,7 @@ def p02():
     S.add(soleil(110, 120, 55, visage=True))
     h, x = 230, 330
     saut = max_(0, -h, 1.25, expr="rire", bras="haut", pieds_haut=True)
-    S.add(ombre_portee(S, saut, x, 740, 1.0, 1))
+    S.add(ombre_portee(S, saut, x, 740, 0.78, 1))
     S.add(max_(x, 740 - h, 1.25, expr="rire", bras="haut", pieds_haut=True))
     S.add(mouvement(x - 90, 740 - h - 150, 1.2), mouvement(x - 90, 740 - h - 60, 1.0))
     S.add(bulle(560, 150, 300, 80, "Qui es-tu ?", 42, pointe=(430, 330)))
@@ -73,17 +73,16 @@ def p02():
 def p03():
     S = Scene()
     pre(S, graine=3)
-    sx, sy = 100, 110
-    S.add(soleil(sx, sy, 55, visage=True))
-    # rayons : l'un passe au ras de la tête et touche le sol au bout de l'ombre
+    sx, sy = 100, 120
+    # Le rayon qui frôle l'oreille en (481, 467) délimite l'ombre au sol.
     x, y, s = 400, 700, 1.3
-    tete = (400, 700 - 210 * s)
-    t = (y - sy) / (tete[1] - sy)
-    bout = sx + (tete[0] - sx) * t
-    S.add(trait(sx + 40, sy + 40, 250, y, "#fcc419", 5, stroke_dasharray="16 12"))
-    S.add(trait(sx + 40, sy + 30, tete[0] - 30, tete[1] + 50, "#fcc419", 5, stroke_dasharray="16 12"))
-    S.add(trait(sx + 30, sy + 20, bout, y, "#fcc419", 5, stroke_dasharray="16 12", opacity=0.7))
-    S.add(ombre_portee(S, max_(0, 0, s, expr="sourire"), x, y, (bout - x) / (210 * s), 1))
+    bout = 737
+    S.add(trait(sx, sy, bout, y, "#fcc419", 5, stroke_dasharray="16 12"))
+    for dx, dy in [(-16, 18), (-32, 36)]:
+        S.add(trait(sx + dx, sy + dy, x, sy + dy + (x - sx - dx) / 1.1,
+                    "#fcc419", 5, stroke_dasharray="16 12"))
+    S.add(soleil(sx, sy, 55, visage=True))
+    S.add(ombre_portee(S, max_(0, 0, s, expr="sourire"), x, y, (bout - x) / (y - 418), 1))
     S.add(max_(x, y, s, expr="sourire", regard=(1, 0)))
     S.add(barriere(690, 560, 0.8, "#c68642", 260))
     S.add(perso("chat", 690, 520, 1.0, expr="sourire", bras="montre", flip=True, regard=(-1, 0), **MISTIGRI))
@@ -92,7 +91,7 @@ def p03():
 
 def p04():
     S = Scene()
-    pre(S, "#ffa94d", "#fff4e6", 4, bas_soleil=(90, 480))
+    pre(S, "#ffa94d", "#fff4e6", 4, bas_soleil=(90, 379))
     avec_ombre(S, 290, 720, 1.2, 1.8, 1, expr="rire", regard=(1, 0))
     return S
 
@@ -108,7 +107,7 @@ def p05():
 
 def p06():
     S = Scene()
-    pre(S, "#f76707", "#ffd8a8", 6, bas_soleil=(710, 480))
+    pre(S, "#f76707", "#ffd8a8", 6, bas_soleil=(710, 379))
     avec_ombre(S, 510, 720, 1.2, 1.8, -1, expr="content", regard=(-1, 0))
     return S
 

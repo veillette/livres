@@ -47,7 +47,7 @@ def couverture():
     S = Scene()
     foret(S, 3)
     mx = 560
-    S.add(miroir_pied(mx, 760, 1.5, reflet=filou(mx, 700, 0.95, expr="rire", flip=True, regard=(-1, 0))))
+    S.add(miroir_pied(mx, 760, 1.5, reflet=filou(mx, 616, 0.95, expr="rire", bras="salut", flip=True, regard=(-1, 0))))
     S.add(filou(290, 770, 1.7, expr="rire", regard=(1, 0), bras="salut"))
     return S
 
@@ -62,7 +62,7 @@ def vignette():
 def p01():
     S = Scene()
     foret(S, 1)
-    S.add(miroir_pied(560, 770, 1.5, reflet=filou(560, 710, 0.95, expr="surpris", flip=True, regard=(-1, 0))))
+    S.add(miroir_pied(560, 770, 1.5, reflet=filou(560, 622, 0.95, expr="surpris", flip=True, regard=(-1, 0))))
     S.add(filou(270, 780, 1.6, expr="surpris", regard=(1, 0)))
     S.add(bulle(250, 150, 300, 80, "Bonjour ?", 42, pointe=(270, 330)))
     return S
@@ -73,11 +73,11 @@ def p02():
     foret(S, 2)
     S.add(soleil(90, 90, 45))
     mx = 590
-    S.add(miroir_pied(mx, 770, 1.4, reflet=filou(mx, 715, 0.9, expr="content", flip=True, regard=(-1, 0))))
-    S.add(filou(350, 780, 1.5, expr="content", regard=(1, 0)))
+    S.add(miroir_pied(mx, 770, 1.4, reflet=filou(mx, 637, 0.9, expr="content", bras="bas", flip=True, regard=(-1, 0))))
+    S.add(filou(350, 780, 1.5, expr="content", bras="bas", regard=(1, 0)))
     # la lumière éclaire Filou, rebondit sur lui, touche le miroir et revient vers ses yeux
-    S.add(fleche(130, 130, 330, 470, RAYON, 5), fleche(390, 470, 520, 440, RAYON, 5), fleche(520, 400, 390, 430, RAYON, 5))
-    S.add(arbre(170, 640, 0.9, detail=True), chouette(200, 420, 0.9, expr="sourire", ailes="ouvertes", regard=(1, 0), **CHOUETTE))
+    S.add(fleche(125, 125, 407, 490, RAYON, 5), fleche(407, 490, 522, 522, RAYON, 5), fleche(522, 522, 386, 560, RAYON, 5))
+    S.add(rect(118, 420, 66, 230, "#8d5524", rx=8), ellipse(151, 420, 36, 7, "#e8c39e"), trait(131, 440, 131, 625, "#a0693a", 5), chouette(151, 420, 0.9, expr="sourire", ailes="ouvertes", regard=(1, 0), **CHOUETTE))
     return S
 
 
@@ -97,7 +97,7 @@ def p03():
     foret(S, 3)
     # Filou, vu de dos, lève sa patte droite ; face à lui, son reflet lève la patte
     # du même côté du miroir — qui est, pour le reflet, sa patte gauche.
-    S.add(miroir_pied(530, 700, 1.6, reflet=filou(530, 630, 0.95, expr="rire", bras="salut", regard=(0, 0))))
+    S.add(miroir_pied(530, 700, 1.6, reflet=filou(530, 565, 0.95, expr="rire", bras="salut", regard=(0, 0))))
     S.add(filou_de_dos(250, 800, 1.5, bras="salut"))
     S.add(texte(560, 130, "même côté !", 44, "#1c7ed6", contour="#fff"))
     return S
@@ -126,13 +126,13 @@ def paysage_lac(x_, graine=5):
 def p05():
     S = Scene()
     ciel(S, "#74c0fc", "#e7f5ff")
-    S.add(paysage_lac(0))
+    S.add(rect(0, 458, 800, 12, "#2f9e44"), paysage_lac(0))
     S.add(rect(0, 470, 800, 330, "#4dabf7"))
     # reflet : symétrique par rapport à la surface de l'eau (y = 470)
-    S.add(g(paysage_lac(0), transform="translate(0 940) scale(1 -1)", opacity=0.55))
+    S.add(g([rect(0, 458, 800, 12, "#2f9e44"), paysage_lac(0)], transform="translate(0 940) scale(1 -1)", opacity=0.55))
     S.add(rect(0, 470, 800, 330, "#1c7ed6", opacity=0.2))
     S.add(g([trait(100 + k * 130, 520 + (k % 3) * 80, 160 + k * 130, 520 + (k % 3) * 80, "#e7f5ff", 3, opacity=0.6) for k in range(5)]))
-    S.cachette(620, 730, "air")
+    S.cachette(393, 90, "air")
     return S
 
 
@@ -180,7 +180,7 @@ def p08():
     S.add(texte(400, 690, "miroir", 44, "#495057"))
     px, py = 400, 600
     S.add(trait(px, py, px, 160, "#868e96", 3, stroke_dasharray="10 10"))
-    S.add(fleche(140, 200, px - 4, py - 6, RAYON, 8), fleche(px + 4, py - 6, 660, 200, RAYON, 8))
+    S.add(fleche(140, 200, px, py, RAYON, 8), fleche(px, py, 660, 200, RAYON, 8))
     ang = math.degrees(math.atan2(py - 200, px - 140))
     S.add(chemin(f"M {px} {py - 110} A 110 110 0 0 0 {px - 110 * math.cos(math.radians(ang))} {py - 110 * math.sin(math.radians(ang))}", stroke="#e64980", sw=5))
     S.add(chemin(f"M {px} {py - 110} A 110 110 0 0 1 {px + 110 * math.cos(math.radians(ang))} {py - 110 * math.sin(math.radians(ang))}", stroke="#e64980", sw=5))
@@ -194,11 +194,15 @@ def p09():
     # périscope : deux miroirs parallèles à 45°
     tx = 470
     S.add(buisson(560, 690, 1.8, "#2f9e44", "#40c057"))
-    S.add(rect(tx - 40, 230, 80, 450, "#fab005", rx=6), rect(tx - 40, 230, 110, 70, "#fab005", rx=6), rect(tx - 110, 610, 110, 70, "#fab005", rx=6))
-    S.add(trait(tx - 34, 304, tx + 34, 236, "#adb5bd", 8), trait(tx - 34, 674, tx + 34, 606, "#adb5bd", 8))
-    S.add(fleche(700, 265, tx + 6, 265, RAYON, 5), fleche(tx, 275, tx, 630, RAYON, 5), fleche(tx - 6, 640, tx - 130, 640, RAYON, 5))
-    S.add(filou(300, 780, 1.2, expr="malin", regard=(1, -1)))
+    S.add(rect(622, 400, 156, 260, "#8d5524", rx=12), ellipse(700, 398, 80, 14, "#c68642"))
+    for x in (642, 670, 704, 750):
+        S.add(chemin(f"M {x} 425 q -12 45 0 98 t 0 110", stroke="#a0693a", sw=7))
+    S.add(rect(tx - 40, 230, 80, 405, "#fab005", rx=6), rect(tx - 40, 230, 110, 70, "#fab005", rx=6), rect(tx - 110, 565, 110, 70, "#fab005", rx=6))
+    S.add(trait(tx - 34, 299, tx + 34, 231, "#adb5bd", 8), trait(tx - 34, 634, tx + 34, 566, "#adb5bd", 8))
+    S.add(filou(300, 780, 1.2, expr="malin", bras="bas", regard=(1, 0)))
     S.add(perso("lapin", 700, 400, 0.9, expr="content", flip=True))
+    S.add(fleche(653, 265, tx, 265, "#b02a00", 6), fleche(tx, 265, tx, 600, "#b02a00", 6),
+          fleche(tx, 600, 345, 600, "#b02a00", 6))
     S.add(bulle(250, 150, 300, 80, "Coucou, Lapin !", 36, pointe=(300, 450)))
     return S
 
@@ -282,14 +286,23 @@ def p13():
 def p14():
     S = Scene()
     fond(S, "#212529")
-    S.add(rect(0, 100, 150, 220, "#fff3bf"), rect(20, 120, 110, 180, "#a5d8ff"))
-    # le prisme dévie le violet plus que le rouge : rouge en haut, violet en bas (pointe du prisme en haut)
-    px, py = 360, 380
-    S.add(poly([(px, py - 130), (px - 120, py + 90), (px + 120, py + 90)], "#e7f5ff", opacity=0.55, stroke="#fff", stroke_width=3))
-    S.add(trait(130, 220, px - 60, py - 10, "#fff", 12))
-    cols = ARC_COULEURS
-    for k, c in enumerate(cols):
-        S.add(poly([(px - 60, py - 10), (px + 60, py + 8 + k * 3), (780, 300 + k * 60), (780, 300 + (k + 1) * 60 - 6), (px + 60, py + 12 + k * 3)], c, opacity=0.85))
+    S.add(rect(0, 220, 145, 210, "#fff3bf"), rect(16, 236, 113, 178, "#a5d8ff"))
+    # Faces de pente ±4/3. Le rayon rouge traverse le prisme à l'horizontale.
+    S.add(poly([(360, 150), (180, 390), (540, 390)], "#e7f5ff", opacity=0.55, stroke="#fff", stroke_width=3))
+    demi_angle = math.atan(3 / 4)
+    incidence = math.asin(1.50 * math.sin(demi_angle))
+    S.add(trait(104, 270 + 166 * math.tan(incidence - demi_angle), 270, 270, "#fff", 10))
+    # Réfraction sur les deux faces, avec une dispersion accentuée pour la lecture.
+    S.add(trait(270, 270, 450, 270, "#fff", 9))
+    for k, couleur in enumerate(ARC_COULEURS):
+        indice = 1.50 + 0.01 * k
+        interieur_ = demi_angle - math.asin(math.sin(incidence) / indice)
+        pente = math.tan(interieur_)
+        x = 270 + 180 / (1 - 0.75 * pente)
+        y = 270 + (x - 270) * pente
+        sortie = math.asin(indice * math.sin(demi_angle + interieur_)) - demi_angle
+        S.add(trait(270, 270, x, y, couleur, 2, opacity=0.4))
+        S.add(trait(x, y, 774, y + (774 - x) * math.tan(sortie), couleur, 10))
     S.add(filou(160, 790, 1.1, expr="bouche_bee", regard=(1, -1)))
     S.cachette(400, 70, "air")
     return S
@@ -301,14 +314,21 @@ def p15():
     etoiles(S, 40, 15, (0, 0, 800, 380))
     S.add(rect(0, 560, 800, 240, "#343a40"), g([rect(k * 160 + 20, 690, 90, 10, "#fff") for k in range(5)]))
     # la voiture éclaire ; le catadioptre renvoie la lumière vers la voiture
-    S.add(poly([(700, 600), (330, 520), (330, 600)], "#fff3bf", opacity=0.35))
+    S.add(poly([(700, 600), (330, 535), (330, 665)], "#fff3bf", opacity=0.35))
     S.add(place(g([rect(-110, -70, 220, 70, "#fa5252", rx=18), rect(-70, -120, 140, 60, "#fa5252", rx=18), rect(-56, -110, 112, 42, "#a5d8ff", rx=8),
                    cercle(-60, 0, 26, ENCRE), cercle(60, 0, 26, ENCRE), ellipse(-110, -40, 12, 16, "#fff3bf")]), 810, 640))
     # Filou roule vers la gauche ; le catadioptre rouge, à l'arrière, fait face à la voiture
+    # Les deux pédales sont décalées de 180° autour du pédalier.
+    S.add(chemin("M 296 537 Q 248 564 282 594", stroke="#b9480b", sw=19),
+          ellipse(282, 596, 17, 9, "#633b32"), trait(270, 603, 295, 603, ENCRE, 5))
     S.add(velo(260, 680, 1.2, couleur="#339af0", flip=True))
-    S.add(filou(265, 555, 0.85, expr="content", bras="guidon", flip=True))
+    S.defs.append(el("clipPath", rect(140, 280, 255, 250, "#000"), id="selle-filou"))
+    S.add(g(filou(273, 546, 0.91, expr="content", bras="guidon", flip=True, ombre=False),
+            clip_path="url(#selle-filou)"))
+    S.add(chemin("M 282 527 Q 228 558 248 641", stroke="#f76707", sw=21),
+          ellipse(248, 644, 17, 9, "#633b32"), trait(235, 652, 261, 652, ENCRE, 5))
     S.add(rect(345, 590, 20, 26, "#fa5252", rx=4), eclat(355, 603, 0.9, "#ffa8a8"))
-    S.add(fleche(380, 575, 640, 575, "#ff8787", 5))
+    S.add(fleche(372, 603, 690, 600, "#ff8787", 5))
     S.cachette(400, 730, "air")
     return S
 

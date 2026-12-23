@@ -2,12 +2,64 @@
 
 Revue du 29 septembre 2026 : **86 livres, 1 426 pages et 1 234 illustrations SVG**.
 Catalogue actuel : **272 livres, 4 222 pages et 3 635 illustrations SVG**
-(cache hors ligne `v53`).
+(cache hors ligne `v58`).
 
 [Voir des exemples avant/après](revue-images-comparaison.png) ou ouvrir
 [la revue interactive](revue-images.html).
 
 Les couvertures et toutes les illustrations ont été parcourues en planches, avec une vérification des silhouettes, des accessoires, des expressions et de la continuité des scènes. Les légendes SVG et les vignettes ont aussi été mesurées dans Chromium. Le tableau ci-dessous conserve le détail de la revue par livre.
+
+## Retouche du 23 décembre 2026 — les sons et la grotte
+
+- **Boum ! fait le tambour** — Pompon touche la peau du tambour et l'élastique. Ses oreilles restent dans le cadre quand il écoute le sol. Les flèches de l'écho rejoignent la montagne. La description des cinq bouteilles suit les niveaux d'eau du dessin.
+- **Le petit son qui voulait voyager** — Lucie actionne la sonnette du vélo. Les pots suivent les mains des enfants et la ficelle relie les deux fonds. La baguette rejoint le tambour. Lucie penche la tête contre la table pendant qu'Hugo gratte le bois.
+- **Dans la grotte** — les marches rejoignent le sol et la rampe repose sur des montants. Les stalactites et les chauves-souris sont accrochées à la voûte. La fissure relie la surface au tunnel et la lampe de Théo éclaire aussi la cabane de couvertures.
+
+Planches et cachettes vérifiées. La comparaison dans Chromium confirme
+32 illustrations modifiées, dont 12 pour Pompon, 9 pour Lucie et 11 pour Théo.
+Catalogue inchangé à 272 livres, 4 222 pages et 3 635 SVG. Cache hors ligne `v58`.
+
+## Retouche du 23 décembre 2026 — les balançoires et la Lune
+
+- **Basile se balance** — les cordes partent de la traverse et rejoignent la planche. Rosalie touche la balançoire, les deux singes tiennent leur liane et les piles de livres soutiennent le crayon sur la table. Le grand élan du pendule tient dans sa case.
+- **Petit Hibou et la Lune** — le disque masque les étoiles et les cratères gardent leur place quand la Lune décroît. Le mince croissant du matin apparaît dans un ciel d'aube. Le fond sombre du schéma distingue les deux moitiés de la Lune.
+- **Pourquoi la Lune me suit ?** — le continent suit le bord du globe. À travers la vitre, le sapin défile sans masquer la Lune. Jade lève le pouce et la Lune reste visible dans un carreau de sa chambre.
+
+Planches et cachettes vérifiées. La comparaison des rendus dans Chromium
+confirme 31 illustrations modifiées, dont 14 pour Basile, 7 pour Petit Hibou
+et 10 pour Jade. Catalogue inchangé à 272 livres, 4 222 pages et 3 635 SVG.
+Cache hors ligne `v57`.
+
+## Retouche du 23 décembre 2026 — les reflets, les rebonds et la flottaison
+
+- **Filou et le miroir** — les reflets sont recentrés dans les glaces. Les rayons rejoignent les miroirs du périscope et le catadioptre renvoie la lumière vers le phare. Dans le prisme, le calcul de la réfraction sur les deux faces place chaque rayon à sa sortie du verre. La dispersion est accentuée pour distinguer les couleurs.
+- **Boing ! fait la balle** — la balle lâchée par Pirouette remonte juste en dessous de sa patte. Les pointillés rejoignent les balles et les légendes dégagent les oreilles de Pirouette et la fenêtre.
+- **Qui flotte, qui coule ?** — les pattes de Coin-Coin rejoignent son ventre sous l'eau. Le voile bleu suit le fond de l'étang. Les objets immergés restent visibles et les cailloux sont répartis dans la coque du bateau.
+
+Les planches et les cachettes des trois livres ont été vérifiées. La comparaison
+dans Inkscape montre 24 illustrations modifiées (9, 6 et 9 respectivement).
+Huit autres SVG de Filou changent d'empreinte sans différence visible au pixel près.
+Catalogue inchangé à 272 livres, 4 222 pages et 3 635 SVG. Cache hors ligne `v56`.
+
+## Retouche du 23 décembre 2026 — les expériences de Lina et Zoé et le vélo de Lou
+
+- **Lina et l'aimant** — Lina tient l'aimant sous la planche et contre la paroi extérieure du verre. Les pôles opposés se touchent, le poisson pêché sort de l'eau et Lina tient sa carte et sa boussole.
+- **Zoé et la petite ampoule** — le trombone relie les deux contacts, la gomme touche les deux bornes sans conduire et les deux fils de la maison rejoignent la pile. Dans la ronde, seules les mains du milieu se séparent.
+- **Pas encore !** — les pattes de Lou rejoignent les deux pédales. Le texte dégage ses oreilles et la corde s'enroule autour des pieds de Petit Hérisson.
+
+Planches et cachettes vérifiées. Les 24 illustrations modifiées dans ce lot
+se répartissent entre Lina (13), Zoé (6) et Lou (5). Catalogue inchangé
+à 272 livres, 4 222 pages et 3 635 SVG. Cache hors ligne `v55`.
+
+## Retouche du 23 décembre 2026 — les ombres de Léon et de Max
+
+- **L'ombre de Léon** — le rayon frôle les cheveux et rejoint le bout de l'ombre. La croix et le tracé du matin restent en place dans la cour, même sous le nuage. Les ombres tiennent dans le cadre et le lampadaire éclaire Léon jusqu'aux pieds.
+- **Max et son ombre** — le rayon frôle l'oreille du chiot. Les ombres de la couverture et du saut tiennent dans le cadre. Les collines ne masquent plus le visage du Soleil.
+
+Planches et cachettes vérifiées. Sur les 16 SVG régénérés avec une nouvelle
+empreinte, 14 changent visuellement. Le coucher du soleil et la vue de dessus
+de Léon gardent un rendu identique au pixel près dans Inkscape.
+Catalogue inchangé à 272 livres, 4 222 pages et 3 635 SVG. Cache hors ligne `v54`.
 
 ## Retouche du 23 décembre 2026 — cinq histoires d'oiseaux
 

@@ -16,7 +16,7 @@ from fantastique import personne
 ID = "dans-la-grotte"
 THEO = dict(peau="rosee", cheveux="chatain", coiffure="courts", habit="#f76707", robe=False, jambes="#364fc7")
 LILI = dict(peau="rosee", cheveux="chatain", coiffure="tresses", habit="#e64980", robe=True)
-MAMAN = dict(peau="rosee", cheveux="brun", coiffure="longs", habit="#1c7ed6", robe=False, jambes="#343a40")
+MAMAN = dict(stature="adulte", peau="rosee", cheveux="brun", coiffure="longs", habit="#1c7ed6", robe=False, jambes="#343a40")
 ROCHE = "#4a3b5c"
 ROCHE2 = "#5f4b74"
 
@@ -39,7 +39,7 @@ def maman(x=0, y=0, s=1.3, **k):
 
 
 def garde(x=0, y=0, s=1.35, **k):
-    return personne(x, y, s, **{**dict(peau="foncee", cheveux="noir", coiffure="chignon", habit="#adb5bd", robe=False,
+    return personne(x, y, s, **{**dict(stature="adulte", peau="foncee", cheveux="noir", coiffure="chignon", habit="#adb5bd", robe=False,
                                        jambes="#2b8a3e", coiffe=chapeau_garde(), tenue=place(etoile5(0, 0, 9, "#fab005"), -18, -88)), **k})
 
 
@@ -56,7 +56,7 @@ def caverne(S, sol_y=640, graine=1, lumiere=None, stalactites=True):
     fond(S, "#2b2238")
     if lumiere:
         x, y, r = lumiere
-        S.add(cercle(x, y, r, degrade_radial(S, "#ffe8a3", "#2b223800")))
+        S.add(cercle(x, y, r, degrade_radial(S, "#ffe8a3", "#2b2238")))
     r_ = random.Random(graine)
     voute = "M 0 0 L 800 0 L 800 120 " + " ".join(
         f"Q {n(800 - k * 100 - 50)} {n(r_.uniform(140, 200))} {n(800 - (k + 1) * 100)} {n(r_.uniform(100, 140))}" for k in range(8)) + " Z"
@@ -65,7 +65,7 @@ def caverne(S, sol_y=640, graine=1, lumiere=None, stalactites=True):
     if stalactites:
         for k in range(9):
             x = 40 + k * 90 + r_.uniform(-20, 20)
-            S.add(stalactite(x, r_.uniform(110, 150), r_.uniform(40, 100), r_.uniform(16, 28)))
+            S.add(stalactite(x, r_.uniform(95, 108), r_.uniform(40, 100), r_.uniform(16, 28)))
 
 
 def lampe_mur(x, y):
@@ -98,9 +98,9 @@ def couverture():
     caverne(S, 660, 2, lumiere=(400, 520, 420))
     for x, l in ((120, 120), (640, 150), (720, 90)):
         S.add(stalagmite(x, 680, l))
-    S.add(theo(330, 760, 1.4, expr="bouche_bee", bras="tient", regard=(1, -1), objet=lampe_poche(68, -146, 0.8, rot=-40, faisceau=260)))
-    S.add(lili(470, 760, 1.1, expr="content", regard=(-1, -1)))
-    S.add(chauve_souris_dort(560, 170, 0.8))
+    S.add(theo(255, 760, 1.4, expr="bouche_bee", bras="tient", regard=(1, -1), objet=lampe_poche(68, -146, 1.0, rot=-59, faisceau=286)))
+    S.add(lili(550, 760, 1.1, expr="content", regard=(-1, -1)))
+    S.add(chauve_souris_dort(560, 104, 0.8))
     return S
 
 
@@ -132,11 +132,15 @@ def p02():
     S = Scene()
     caverne(S, 700, 3, lumiere=(400, 450, 380))
     S.add(lampe_mur(120, 330), lampe_mur(680, 330))
-    for k in range(5):
-        S.add(rect(140 + k * 60, 560 + k * 30, 120, 22, "#868e96"))
-    S.add(trait(130, 520, 430, 680, "#adb5bd", 6))
-    S.add(garde(600, 780, expr="content", bras="montre", flip=True, regard=(-1, 0)))
-    S.add(theo(330, 770, 1.1, habit="#7048e8", expr="sourire", regard=(1, 0)))
+    # Les marches descendent depuis le bord gauche jusqu'au sol de la salle.
+    for k in range(7):
+        x, y = k * 60, 480 + k * 35
+        S.add(rect(x, y, 61, 742 - y, "#636876"), rect(x, y, 62, 10, "#adb5bd"))
+        if k % 2 == 0:
+            S.add(trait(x + 10, y, x + 10, y - 95, "#868e96", 7))
+    S.add(trait(10, 385, 370, 595, "#ced4da", 9))
+    S.add(garde(638, 780, expr="content", bras="montre", flip=True, regard=(-1, 0)))
+    S.add(theo(390, 720, 1.1, habit="#7048e8", expr="sourire", regard=(1, 0)))
     S.add(texte(400, 250, "12 °C", 70, "#a5d8ff", contour="#2b2238"))
     return S
 
@@ -166,10 +170,10 @@ def p04():
     for y in range(300, 800, 60):
         S.add(trait(0, y, 800, y, "#d9c7b0", 4))
     # fissures, puis tunnels creusés par l'eau
-    S.add(chemin("M 380 260 L 360 330 L 400 400 L 380 470", stroke="#a68a64", sw=6))
+    S.add(chemin("M 380 230 L 380 260 L 360 330 L 400 400 L 380 470 L 393 574", stroke="#a68a64", sw=6))
     S.add(chemin("M 120 560 Q 240 500 380 560 Q 520 620 700 540 L 700 640 Q 520 720 380 660 Q 240 600 120 660 Z", "#2b2238"))
-    for k in range(6):
-        S.add(goutte(370 + (k % 2) * 16, 300 + k * 40, 0.9, "#4dabf7"))
+    for x, y in ((369, 300), (366, 340), (389, 380), (394, 420), (383, 460), (384, 500), (389, 540), (394, 586)):
+        S.add(goutte(x, y, 0.9, "#4dabf7"))
     S.add(texte(560, 360, "le calcaire", 38, "#7c4a1e", contour="#fff"))
     S.add(texte(410, 740, "des millions d'années !", 44, "#5f3dc4", contour="#fff"))
     S.cachette(730, 630, "air")
@@ -192,11 +196,11 @@ def p06():
     S = Scene()
     caverne(S, 700, 6, lumiere=(400, 420, 460), stalactites=False)
     for x, l, w in ((150, 260, 50), (300, 200, 40), (470, 300, 56), (620, 180, 40)):
-        S.add(stalactite(x, 140, l, w))
+        S.add(stalactite(x, 100, l + 40, w))
     for x, l, w in ((150, 200, 70), (300, 150, 60), (470, 140, 80), (620, 230, 70)):
         S.add(stalagmite(x, 720, l, w))
     S.add(goutte(470, 470, 1.4, "#a5d8ff"), goutte(300, 380, 1.1, "#a5d8ff"))
-    S.add(texte(200, 120, "stalactite", 34, "#ffe066", contour="#2b2238"))
+    S.add(texte(200, 78, "stalactite", 34, "#ffe066", contour="#2b2238"))
     S.add(texte(620, 780, "stalagmite", 34, "#ffe066", contour="#2b2238"))
     S.add(texte(470, 560, "ploc…", 44, "#a5d8ff", contour="#2b2238"))
     return S
@@ -208,8 +212,8 @@ def p07():
     S.add(rect(0, 560, 800, 240, S.degrade(["#1864ab", "#0b3d6b"])))
     S.add(chemin("M 0 560 " + " ".join("q 25 -10 50 0" for _ in range(16)), stroke="#4dabf7", sw=5))
     S.add(poisson_aveugle(260, 660, 1.6), poisson_aveugle(560, 720, 1.2, flip=True), crevette(640, 620, 1.2))
-    S.add(theo(300, 530, 0.95, habit="#7048e8", expr="bouche_bee", regard=(1, 1)))
-    S.add(garde(470, 535, 1.0, expr="content", bras="montre", regard=(-1, 1), flip=True))
+    S.add(theo(265, 530, 0.85, habit="#7048e8", expr="bouche_bee", bras="joues", regard=(1, 1)))
+    S.add(garde(490, 535, 1.1, expr="content", bras="bas", regard=(-1, 1), flip=True))
     return S
 
 
@@ -217,7 +221,7 @@ def p08():
     S = Scene()
     caverne(S, 690, 8, lumiere=(400, 300, 380), stalactites=False)
     for k in range(7):
-        S.add(chauve_souris_dort(110 + k * 95, 130 + (k % 2) * 20, 1.0))
+        S.add(chauve_souris_dort(110 + k * 95, 104, 1.0))
     S.add(theo(300, 780, 1.3, habit="#7048e8", expr="surpris", bras="bouche", regard=(1, -1)))
     S.add(lili(470, 780, 1.0, expr="timide", bras="chut", regard=(-1, -1)))
     S.add(texte(400, 450, "Chut…", 60, "#e5dbff", contour="#2b2238"))
@@ -244,10 +248,10 @@ def p10():
     S.add(chemin("M 60 600 Q 70 460 180 450 Q 290 460 300 600 Z", "#1b1625"))
     S.add(rect(0, 600, 800, 200, "#94d82d"))
     S.add(arbre(700, 620, 0.9))
-    S.add(maman(420, 780, 1.3, expr="rire", bras="salut", regard=(-1, 0)))
-    S.add(theo(560, 780, 1.15, expr="rire", bras="haut"))
-    S.add(lili(660, 780, 0.85, expr="rire", bras="haut"))
-    S.add(texte(560, 330, "Au revoir, la grotte !", 40, "#e8590c", contour="#fff"))
+    S.add(maman(347, 780, 1.3, expr="rire", bras="salut", regard=(-1, 0)))
+    S.add(theo(527, 780, 1.15, expr="rire", bras="haut"))
+    S.add(lili(700, 780, 0.85, expr="rire", bras="haut"))
+    S.add(texte(500, 300, "Au revoir, la grotte !", 40, "#e8590c", contour="#fff"))
     return S
 
 
@@ -256,12 +260,12 @@ def p11():
     interieur(S, "#3b2a7a", "#2b1f5c", y=600, papier="#4c3a8a")
     # une grotte de couvertures entre deux chaises
     S.add(chemin("M 120 760 L 160 420 Q 400 360 640 420 L 680 760 Z", "#e599f7"))
-    S.add(chemin("M 260 760 Q 270 560 400 550 Q 530 560 540 760 Z", "#1b1625"))
-    for k in range(4):
-        S.add(trait(170 + k * 160, 420, 150 + k * 170, 760, "#cc5de8", 4))
-    S.add(cercle(420, 650, 120, degrade_radial(S, "#ffe8a3", "#1b162500")))
-    S.add(theo(360, 770, 0.95, expr="rire", bras="tient", objet=lampe_poche(68, -146, 0.6, rot=-20)))
-    S.add(lili(470, 770, 0.8, expr="rire", bras="bouche"))
+    S.add(chemin("M 214 760 Q 215 475 400 475 Q 585 475 586 760 Z", "#1b1625"))
+    for x in (170, 630):
+        S.add(trait(x, 420, x, 760, "#cc5de8", 4))
+    S.add(cercle(402, 642, 112, degrade_radial(S, "#ffe8a3", "#1b1625")))
+    S.add(theo(310, 770, 0.95, expr="rire", bras="tient", objet=lampe_poche(68, -146, 0.9, rot=-55, faisceau=180)))
+    S.add(lili(504, 770, 0.8, expr="rire", bras="bouche"))
     S.add(texte(400, 250, "Ohé !", 64, "#ffe066", contour="#3b2a7a"))
     S.cachette(480, 70, "air")
     return S

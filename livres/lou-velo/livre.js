@@ -47,7 +47,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/07-j-y-arrive.svg",
-      description: "Lou file sur son vélo, les oreilles au vent.",
+      description: "Les pattes sur les pédales et les oreilles au vent, Lou file sur son vélo.",
       texte: "Lou roule toute seule ! Le vent chatouille ses oreilles.\n\n« J'y arrive ! J'y arrive ! »",
     },
     {

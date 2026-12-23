@@ -43,7 +43,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/06-le-pendule.svg",
-      description: "Sur la table, un crayon posé entre deux piles de livres ; un écrou pend au bout d'une ficelle et se balance. Basile le montre.",
+      description: "Sur la table, un crayon posé sur deux piles de livres ; un écrou pend au bout d'une ficelle et se balance. Basile le montre.",
       texte: "À la maison, Basile fabrique une balançoire miniature : un écrou attaché au bout d'une ficelle.\n\nC'est un pendule !",
     },
     {
@@ -73,12 +73,12 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/12-metronome.svg",
-      description: "Un métronome bat la mesure sur la table ; Basile joue du tambour en chantant. « Boum ! »",
+      description: "Un métronome bat la mesure sur la table ; Basile chante et frappe son tambour avec deux baguettes. « Boum ! »",
       texte: "Le métronome est un pendule pour la musique. Il bat la mesure, et Basile joue du tambour à son rythme : boum, boum, boum !",
     },
     {
       image: "images/13-les-lianes.svg",
-      description: "Dans la forêt, un singe se balance au bout d'une liane, tandis que Basile attend près d'une autre liane.",
+      description: "Dans la forêt, deux singes se balancent, chacun accroché à sa liane. Basile porte un haut jaune.",
       texte: "Dans la forêt, les singes se balancent aux lianes. Pour aller loin, ils lâchent une liane au bout de sa course… et attrapent la suivante !",
     },
     {

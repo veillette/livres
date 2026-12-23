@@ -8,12 +8,12 @@ dans chaque voiture, a la même impression. Pleine lune partout (même nuit).
 from base import *
 from objets import *
 from sciences import *
-from fantastique import personne
+from fantastique import personne, mains_personne
 from base import _assombrir
 
 ID = "lune-voiture"
 JADE = dict(peau="doree", cheveux="brun", coiffure="queue", habit="#f76707", robe=False, jambes="#364fc7")
-PAPA = dict(peau="doree", cheveux="noir", coiffure="courts", habit="#1971c2", robe=False, jambes="#343a40", barbe="#2b2b3a")
+PAPA = dict(stature="adulte", peau="doree", cheveux="noir", coiffure="courts", habit="#1971c2", robe=False, jambes="#343a40", barbe="#2b2b3a")
 CIEL = ("#1c2a52", "#4c5b9a")
 
 
@@ -30,10 +30,10 @@ def voiture(x, y, s=1.0, couleur="#e03131", flip=False, passagers=True, enfant=N
     On voit par les vitres la tête de l'enfant (à l'arrière) et du conducteur."""
     m = []
     if phares:
-        m.append(poly([(158, -66), (330, -110), (330, -10)], "#fff3bf", opacity=0.35))
+        m.append(poly([(158, -79), (330, -110), (330, -10)], "#fff3bf", opacity=0.35))
     if passagers:
         m.append((enfant or jade)(-22, -70, 0.33, expr=expr, regard=regard))
-        m.append(papa(58, -70, 0.33, expr="sourire", regard=(1, 0)))
+        m.append(papa(54, -56, 0.33, expr="sourire", regard=(1, 0)))
     vitres = "M -62 -100 L -30 -142 L 12 -142 L 12 -100 Z M 22 -100 L 22 -142 L 58 -142 L 90 -100 Z"
     corps = ("M -150 -30 L -150 -82 Q -148 -98 -120 -100 L -70 -102 L -34 -152 L 64 -152 L 104 -102 "
              "L 142 -96 Q 162 -92 162 -62 L 162 -30 Z ")
@@ -144,8 +144,8 @@ def p03():
     S.add(chemin("M -40 800 Q 200 620 420 660 Q 640 700 840 600", stroke="#fff3bf", sw=6, stroke_dasharray="40 40", opacity=0.8))
     for x, y, s in ((470, 620, 1.1), (560, 640, 1.3), (650, 610, 1.0), (130, 640, 1.2)):
         S.add(sapin_nuit(x, y, s))
-    S.add(voiture(260, 700, 1.05, expr="rire", regard=(1, -1)))
-    S.add(fleche_courbe("M 140 560 Q 260 470 380 540", (380, 540), 40, "#ffd43b", 7))
+    S.add(voiture(260, 684, 1.05, expr="rire", regard=(1, -1)))
+    S.add(fleche_courbe("M 135 494 Q 260 401 385 473", (385, 473), 40, "#ffd43b", 7))
     return S
 
 
@@ -177,13 +177,15 @@ def p06():
     etoiles(S, 70, 6, zone=(0, 0, 800, 800))
     # la Terre en bas à gauche, la Lune en haut à droite
     S.add(cercle(150, 760, 260, "#1971c2"))
-    S.add(chemin("M 40 560 Q 120 520 200 560 Q 260 600 320 560 Q 360 540 390 580 L 380 640 Q 300 620 240 650 Q 160 690 60 640 Z", "#2f9e44"))
+    S.defs.append(el("clipPath", cercle(150, 760, 260, "#000"), id="terre"))
+    S.add(g(chemin("M 40 560 Q 120 520 200 560 Q 260 600 320 560 Q 360 540 390 580 L 380 640 Q 300 620 240 650 Q 160 690 60 640 Z", "#2f9e44"),
+            clip_path="url(#terre)"))
     S.add(lune_phase(660, 150, 60))
-    S.add(voiture(220, 500, 0.32, phares=False))
-    S.add(trait(260, 470, 610, 200, "#fff3bf", 5, stroke_dasharray="16 14"))
-    S.add(texte(470, 380, "384 000 km", 54, "#ffd43b", contour="#0b1433", rot=-38))
-    S.add(texte(600, 320, "très, très loin !", 34, "#fff", rot=-38, contour="#0b1433"))
-    S.cachette(670, 730, "air")
+    S.add(voiture(148, 502, 0.32, phares=False))
+    S.add(trait(198, 465, 610, 185, "#fff3bf", 5, stroke_dasharray="16 14"))
+    S.add(texte(430, 380, "384 000 km", 48, "#ffd43b", contour="#0b1433", rot=-34))
+    S.add(texte(530, 385, "très, très loin !", 34, "#fff", rot=-34, contour="#0b1433"))
+    S.cachette(None)  # Vue depuis l’espace.
     return S
 
 
@@ -192,10 +194,10 @@ def _vignette_bd(S, x, y, w, h, arbre_dx, num):
     cid = uid("c")
     m = [el("clipPath", rect(x, y, w, h, "#000", rx=18), id=cid)]
     contenu = [rect(x, y, w, h, "#1c2a52"),
-               lune_phase(x + w * 0.78, y + h * 0.25, 22, halo=False),
+               lune_phase(x + w * 0.78, y + h * 0.19, 22, halo=False),
                chemin(f"M {x} {y + h * 0.72} Q {x + w * 0.3} {y + h * 0.45} {x + w * 0.6} {y + h * 0.7} Q {x + w * 0.8} {y + h * 0.55} {x + w} {y + h * 0.7} L {x + w} {y + h} L {x} {y + h} Z", "#364fc7"),
                rect(x, y + h * 0.78, w, h * 0.22, "#2b8a3e"),
-               sapin_nuit(x + arbre_dx, y + h * 0.95, 0.75)]
+               sapin_nuit(x + arbre_dx, y + h * 0.95, 0.63)]
     m.append(g(contenu, clip_path=f"url(#{cid})"))
     m.append(rect(x, y, w, h, "none", rx=18, stroke="#495057", stroke_width=10))
     m.append(cercle(x + 30, y + 30, 22, "#fff", stroke=ENCRE, stroke_width=3))
@@ -241,12 +243,13 @@ def p09():
     S.add(rect(0, 560, 800, 240, "#2b8a3e"))
     S.add(maison(140, 570, 1.0, "#ffe8cc", "#c92a2a", lumiere=True))
     S.add(arbre(720, 600, 0.8, "#2f9e44", "#2b8a3e", "#5c3a1e"))
-    S.add(jade(400, 760, 1.5, expr="concentre", bras="montre", regard=(1, -1)))
+    S.add(jade(400, 760, 1.5, expr="concentre", bras="donne", regard=(1, -1)))
     # le pouce levé, qui « saute » quand on ferme un œil puis l'autre
-    px, py = 400 + 86 * 1.5, 760 - 130 * 1.5
-    S.add(rect(px - 6, py - 38, 13, 30, "#dca36f", rx=6))
-    S.add(rect(px - 6 - 40, py - 38, 13, 30, "#dca36f", rx=6, opacity=0.35))
-    S.add(texte(px - 20, py - 60, "hop !", 34, "#ffd43b", contour=ENCRE))
+    px, py = mains_personne(400, 760, 1.5, "donne", robe=False)[1]
+    S.add(rect(px - 10, py - 40, 16, 34, "#dca36f", rx=6))
+    S.add(rect(px + 46, py - 40, 16, 34, "#dca36f", rx=6, opacity=0.35))
+    S.add(ellipse(px + 56, py, 17, 15, "#dca36f", opacity=0.35))
+    S.add(texte(px + 27, py - 77, "hop !", 40, "#ffd43b", contour=ENCRE))
     return S
 
 
@@ -254,7 +257,7 @@ def p10():
     S = Scene()
     interieur(S, "#3b2a7a", "#2b1f5c", y=600, papier="#4c3a8a")
     S.add(fenetre(470, 120, 230, 210, "#1c2a52", "#e5dbff",
-                  contenu=g([lune_phase(620, 180, 40), cercle(500, 160, 2.5, "#fff"), cercle(540, 290, 2, "#fff")])))
+                  contenu=g([lune_phase(641, 172, 37), cercle(500, 160, 2.5, "#fff"), cercle(540, 290, 2, "#fff")])))
     S.add(lit(330, 760, 460, "#e5dbff", "#7048e8"))
     cid = uid("c")
     S.add(el("clipPath", rect(0, 0, 800, 690, "#000"), id=cid))

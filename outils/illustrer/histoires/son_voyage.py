@@ -9,7 +9,7 @@ table, mais ne peut pas voyager dans le vide de l'espace.
 from base import *
 from objets import *
 from sciences import *
-from fantastique import personne
+from fantastique import personne, mains_personne
 from histoires.baleine_bosse import baleine
 from histoires.pompon_sons import tambour, baguette
 
@@ -71,12 +71,22 @@ def jardin(S, haut="#74c0fc", bas="#e7f5ff", y=600, graine=1):
 # Pages
 # ---------------------------------------------------------------------------
 
+def velo_sonnette(x, y, s):
+    """Sonnette fixée au guidon, avec un petit levier à gauche."""
+    sonnette = [trait(52, -132, 52, -146, ENCRE, 5),
+                trait(48, -144, 32, -151, ENCRE, 4),
+                chemin("M 36 -141 A 16 16 0 0 1 68 -141 Z", JAUNE, ENCRE, 2),
+                trait(36, -141, 68, -141, "#a0693a", 3),
+                ellipse(46, -151, 4, 2, "#fff3bf", rot=-35)]
+    return g([velo(x, y, s, "#e64980"), place(sonnette, x, y, s)])
+
+
 def couverture():
     S = Scene()
     jardin(S, "#74c0fc", "#e7f5ff", 620, 2)
-    S.add(velo(220, 740, 1.3, "#e64980"))
+    S.add(velo_sonnette(220, 740, 1.3))
     S.add(ding(560, 440, 1.8, regard=(1, 0), direction=0))
-    S.add(fleche_courbe("M 330 560 Q 420 440 470 450", (470, 450), 10, "#f59f00", 6))
+    S.add(fleche_courbe("M 308 530 Q 420 440 470 450", (470, 450), 10, "#f59f00", 6))
     S.add(texte(600, 610, "Driiing !", 64, "#f59f00", contour="#fff", rot=-6))
     return S
 
@@ -91,8 +101,11 @@ def p01():
     S = Scene()
     jardin(S, "#74c0fc", "#e7f5ff", 600, 1)
     S.add(maison(680, 600, 0.9, "#ffe8cc", "#5f3dc4"))
-    S.add(velo(330, 740, 1.3, "#e64980"))
-    S.add(lucie(180, 760, 1.15, expr="rire", bras="donne", regard=(1, 0)))
+    # Le pouce de Lucie rejoint le levier de la sonnette.
+    hx, hy = mains_personne(0, 0, 1.4, "tient", robe=False)[1]
+    S.add(lucie(330 + 32 * 1.3 - hx, 740 - 151 * 1.3 - hy, 1.4,
+                expr="rire", bras="tient", regard=(1, 0)))
+    S.add(velo_sonnette(330, 740, 1.3))
     S.add(ding(520, 390, 1.2, expr="joie", regard=(-1, 0), direction=0))
     S.add(texte(450, 250, "Driiing !", 70, "#f59f00", contour="#fff", rot=-6))
     return S
@@ -122,7 +135,7 @@ def p03():
     for k in range(3):
         S.add(chemin(f"M {660 + k * 10} 170 Q {640 + k * 10 + (12 if k % 2 else -12)} 220 {660 + k * 10} 270", stroke="#ff8787", sw=5, opacity=1 - k * 0.3))
     S.add(ondes(590, 220, 20, 2, 16, 0, 80, "#f59f00", 4))
-    S.add(texte(650, 370, "le tympan tremble", 30, "#495057", contour="#fff"))
+    S.add(texte(621, 370, "le tympan tremble", 28, "#495057", contour="#fff"))
     S.add(bulle(150, 140, 230, 76, "Miaou ?", 40, pointe=(400, 470)))
     return S
 
@@ -145,10 +158,10 @@ def p05():
     ciel(S, "#a5d8ff", "#e7f5ff")
     S.add(rect(0, 220, 800, 580, S.degrade(["#4dabf7", "#1864ab"])))
     S.add(chemin("M 0 220 " + " ".join(f"q 25 -12 50 0" for _ in range(16)), stroke="#d0ebff", sw=6))
-    S.add(baleine(560, 560, 0.55, flip=True, chante=True))
+    S.add(baleine(535, 560, 0.52, flip=True, chante=True))
     S.add(ding(240, 420, 1.0, regard=(1, 0), direction=0))
     S.add(mouvement(150, 420, 1.2, "#d0ebff"))
-    S.add(texte(250, 320, "4 fois plus vite !", 44, "#ffffff", contour="#1864ab"))
+    S.add(texte(350, 312, "Plus de 4 fois plus vite !", 42, "#ffffff", contour="#1864ab"))
     S.add(cercle(120, 680, 10, "#d0ebff", opacity=0.6), cercle(140, 640, 7, "#d0ebff", opacity=0.6))
     S.cachette(730, 180, "air")
     return S
@@ -156,21 +169,23 @@ def p05():
 
 def _telephone(S, tendue=True, expr_hugo="bouche_bee"):
     jardin(S, "#74c0fc", "#e7f5ff", 600, 4)
-    a, b = (258, 622), (552, 598)
+    # Les pots sont soutenus à la hauteur de la bouche et de l'oreille.
+    S.add(lucie(130, 760, 1.25, expr="chante", bras="tient", regard=(1, 0)))
+    S.add(hugo(670, 760, 1.25, expr=expr_hugo, bras="tient", flip=True, regard=(-1, 0)))
+    gauche = mains_personne(130, 760, 1.25, "tient", robe=False)[1]
+    droite = mains_personne(670, 760, 1.25, "tient", flip=True, robe=False)[0]
+    a, b = gauche[0] + 33, droite[0] - 33
     if tendue:
-        S.add(trait(a[0], a[1], b[0], b[1], "#c68642", 4))
+        S.add(trait(a, gauche[1], b, droite[1], "#995626", 5))
     else:
-        S.add(chemin(f"M {a[0]} {a[1]} Q 405 800 {b[0]} {b[1]}", stroke="#c68642", sw=4))
-    S.add(lucie(140, 760, 1.15, expr="chante", bras="donne2", regard=(1, 0)))
-    S.add(pot(222, 622, 1.2))
-    S.add(hugo(670, 760, 1.15, expr=expr_hugo, bras="donne2", flip=True, regard=(-1, 0)))
-    S.add(pot(588, 598, 1.2, flip=True))
+        S.add(chemin(f"M {a} {gauche[1]} Q 400 860 {b} {droite[1]}", stroke="#995626", sw=5))
+    S.add(pot(*gauche, 1.1), pot(*droite, 1.1, flip=True))
 
 
 def p06():
     S = Scene()
     _telephone(S, True)
-    S.add(ding(405, 520, 0.75, regard=(1, 0), direction=0))
+    S.add(ding(400, 578, 0.75, regard=(1, 0), direction=0))
     S.add(texte(410, 420, "bien tendue !", 40, "#2f9e44", contour="#fff"))
     return S
 
@@ -178,7 +193,7 @@ def p06():
 def p07():
     S = Scene()
     _telephone(S, False, "inquiet")
-    S.add(ding(330, 690, 0.7, expr="oups", regard=(1, 1), ondes_=False))
+    S.add(ding(400, 719, 0.7, expr="oups", regard=(1, 1), ondes_=False))
     S.add(texte(560, 380, "?", 90, "#495057", contour="#fff"))
     S.add(texte(410, 250, "molle…", 50, "#e03131", contour="#fff"))
     return S
@@ -191,15 +206,17 @@ def p08():
     S.add(rect(380, 0, 40, 800, "#ced4da"))
     for k in range(0, 800, 40):
         S.add(trait(380, k, 420, k + 20, "#adb5bd", 2))
-    S.add(tambour(200, 700, 0.8, vibre=True))
-    S.add(lucie(110, 770, 1.0, expr="rire", bras="haut", objet=g([baguette(-70, -165, 0.6, -30), baguette(70, -165, 0.6, 30)])))
+    S.add(tambour(273, 740, 0.78, vibre=True))
+    S.add(lucie(106, 770, 1.14, expr="rire", bras="donne", regard=(1, 0)))
+    hx, hy = mains_personne(106, 770, 1.14, "donne", robe=False)[1]
+    S.add(baguette(hx, hy, 0.75, 54))
     S.add(ding(400, 330, 0.8, regard=(1, 0), direction=0))
-    voisine = personne(630, 770, 1.15, peau="claire", cheveux="gris", coiffure="chignon", habit="#1098ad", robe=True,
+    voisine = personne(630, 770, 1.15, stature="ancien", peau="claire", cheveux="gris", coiffure="chignon", habit="#1098ad", robe=True,
                        expr="surpris", bras="joues", acc=("lunettes",), regard=(-1, 0))
     S.add(voisine)
-    S.add(texte(620, 300, "boum, boum…", 40, "#495057", contour="#fff", poids=600))
+    S.add(texte(610, 300, "boum, boum…", 38, "#495057", contour="#fff", poids=600))
     S.add(texte(200, 300, "BOUM !", 60, "#e03131", contour="#fff"))
-    S.cachette(350, 730, "air")
+    S.cachette(345, 485, "air")
     return S
 
 
@@ -207,13 +224,13 @@ def p09():
     S = Scene()
     interieur(S, "#fff9db", "#e8c39e", y=620)
     S.add(fenetre(90, 120, 200, 180, rideaux="#ffa8a8"), cadre_mur(560, 160, 140, 110), etagere(560, 330, 220))
-    S.add(rect(200, 640, 560, 32, "#c68642", rx=8), rect(230, 672, 26, 110, "#a0693a"), rect(704, 672, 26, 110, "#a0693a"))
+    # Hugo est derrière le plateau, sa main affleure le bord supérieur.
+    S.add(hugo(680, 752, 1.25, expr="malin", bras="donne", flip=True, regard=(-1, 1)))
+    S.add(rect(200, 640, 560, 32, "#c68642", rx=8), rect(230, 672, 26, 110, "#a0693a"), rect(725, 672, 26, 110, "#a0693a"))
     for k in range(4):
         S.add(trait(210, 648 + k * 6, 750, 648 + k * 6, "#a0693a", 1.5, opacity=0.5))
-    # Lucie colle l'oreille sur la table, Hugo gratte l'autre bout
-    S.add(lucie(130, 775, 1.05, expr="content", regard=(1, 1), rot=14))
-    S.add(hugo(690, 790, 1.2, expr="malin", bras="donne2", flip=True, regard=(-1, 1)))
-    S.add(mouvement(600, 600, 0.7, rot=0))
+    S.add(lucie(122, 739, 1.33, expr="content", bras="bas", regard=(1, 1), penche=45))
+    S.add(mouvement(559, 606, 0.55))
     for k in range(3):
         S.add(ding(330 + k * 100, 656, 0.3, regard=(-1, 0), ondes_=False))
     S.add(texte(440, 420, "gratt, gratt…", 46, "#e8590c", contour="#fff"))
@@ -237,9 +254,9 @@ def p11():
     S = Scene()
     jardin(S, "#ffc078", "#fff4e6", 600, 5)
     S.add(maison(660, 600, 0.9, "#ffe8cc", "#5f3dc4", lumiere=True))
-    S.add(velo(440, 740, 1.2, "#e64980"))
+    S.add(velo_sonnette(440, 740, 1.2))
     S.add(lucie(250, 760, 1.15, expr="content", bras="coucou", regard=(1, -1)))
-    S.add(hugo(110, 760, 1.05, expr="rire"))
+    S.add(hugo(110, 760, 1.05, expr="rire", bras="salut", flip=True))
     S.add(ding(560, 330, 1.2, expr="content", regard=(-1, 0)))
     S.add(texte(560, 200, "À demain !", 50, "#f59f00", contour="#fff"))
     return S

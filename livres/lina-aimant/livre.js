@@ -47,7 +47,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/07-sous-la-table.svg",
-      description: "Sous la planche, une main déplace l'aimant ; sur la planche, le trombone se promène.",
+      description: "Lina tient l'aimant sous la planche. Juste au-dessus, le trombone glisse sur le bois.",
       texte: "Lina pose un trombone sur une planche et glisse l'aimant par-dessous. Le trombone se promène tout seul ! La force de l'aimant traverse le bois.",
     },
     {
@@ -57,7 +57,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/09-peche.svg",
-      description: "Lina pêche des poissons en papier avec une canne terminée par un aimant ; son frère Tom applaudit.",
+      description: "Lina pêche des poissons en papier avec une canne terminée par un aimant ; un poisson rose sort de l’eau sous les yeux de Tom qui applaudit.",
       texte: "Lina et son frère Tom inventent une pêche : un trombone sur chaque poisson en papier, un aimant au bout du fil. Chacun son tour !",
     },
     {
@@ -92,7 +92,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/16-tresor.svg",
-      description: "Dans le jardin, Lina ouvre un coffre en fer plein de pièces d'or en chocolat.",
+      description: "Une boussole dans une main et la carte dans l'autre, Lina rit devant le coffre ouvert, plein de pièces d'or en chocolat.",
       texte: "Le lendemain, boussole en main, Lina suit la carte au trésor de grand-père : dix pas vers le nord… Trouvé ! Un coffre en fer, bien sûr.",
     },
 

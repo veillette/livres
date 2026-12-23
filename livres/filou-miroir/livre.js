@@ -11,7 +11,7 @@ Bibliotheque.ajouter({
     "lumière.",
 
   pages: [
-    { type: "couverture", image: "images/couverture.svg", description: "Filou le renard sourit à son reflet dans un miroir, dans la forêt." },
+    { type: "couverture", image: "images/couverture.svg", description: "Filou le renard lève la patte et sourit à son reflet dans un miroir, dans la forêt." },
 
     { type: "titre", image: "images/filou-seul.svg", texte: "Pour les enfants qui font des grimaces dans les miroirs." },
 
@@ -37,7 +37,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/05-lac.svg",
-      description: "Les montagnes, les sapins et les nuages se reflètent à l'envers dans le lac calme.",
+      description: "Les montagnes et les sapins se reflètent à l'envers dans le lac calme.",
       texte: "Quand l'eau est bien calme, le lac devient un miroir. Les montagnes, les sapins et les nuages s'y reflètent… la tête en bas !",
     },
     {
@@ -57,7 +57,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/09-periscope.svg",
-      description: "Caché derrière un buisson, Filou regarde Lapin grâce à un périscope à deux miroirs.",
+      description: "Filou regarde par le bas du périscope. Deux miroirs lui permettent de voir Lapin, perché sur une souche de l'autre côté du buisson.",
       texte: "Avec deux miroirs dans un long tube, Filou fabrique un périscope. Caché derrière le buisson, il voit par-dessus… Coucou, Lapin !",
     },
     {
@@ -82,7 +82,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/14-arc-en-ciel.svg",
-      description: "Un rayon de soleil traverse un prisme de verre et ressort en arc-en-ciel.",
+      description: "Un rayon blanc entre dans le prisme par la gauche. À droite, les couleurs se séparent, du rouge en haut au violet en bas.",
       texte: "Un rayon de soleil traverse un morceau de verre taillé… et un arc-en-ciel apparaît sur le mur ! La lumière blanche cache toutes les couleurs.",
     },
     {

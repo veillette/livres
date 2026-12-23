@@ -41,6 +41,7 @@ def portique(x, y_haut, y_sol, l=420, couleur="#e8590c"):
     for sgn in (-1, 1):
         m.append(poly([(x - 10, y_haut), (x + 10, y_haut), (x + sgn * l / 2 + 14, y_sol), (x + sgn * l / 2 - 14, y_sol)], couleur))
     m.append(rect(x - l * 0.28, y_haut + h * 0.55, l * 0.56, 16, couleur, rx=6))
+    m.append(rect(x - 108, y_haut - 9, 216, 18, couleur, rx=7))
     m.append(cercle(x, y_haut, 22, _fonce(couleur)))
     return g(m)
 
@@ -51,22 +52,26 @@ def _fonce(c):
 
 
 def siege(x, y_haut, longueur, angle=0, passager="", couleur="#fab005", opacity=None, ecart=70):
-    """Cordes + planche accrochées en (x, y_haut), inclinées de `angle` degrés.
-
-    `passager` est dessiné en coordonnées locales, la planche étant en (0, longueur).
-    """
-    m = [trait(-ecart, 0, -ecart, longueur, "#495057", 6), trait(ecart, 0, ecart, longueur, "#495057", 6)]
+    """Deux attaches fixes et deux cordes parallèles de même longueur."""
+    dx = longueur * math.sin(math.radians(angle))
+    dy = longueur * math.cos(math.radians(angle))
+    # L'écart entre les mains se mesure perpendiculairement aux cordes.
     if passager:
-        m.append(passager)
-    m.append(rect(-ecart - 20, longueur - 8, 2 * ecart + 40, 22, couleur, rx=8))
-    a = {"opacity": opacity} if opacity is not None else {}
-    return g([place(m, x, y_haut, rot=-angle)], **a)
+        ecart /= math.cos(math.radians(angle))
+    m = []
+    for cote in (-ecart, ecart):
+        m.append(trait(cote, 0, cote + dx, dy, "#495057", 6))
+        m.append(cercle(cote, 0, 8, "#343a40"))
+    if passager:
+        m.append(place(place(passager, 0, -longueur), dx, dy, rot=-angle))
+    m.append(rect(dx - ecart - 20, dy - 8, 2 * ecart + 40, 22, couleur, rx=8))
+    return g(place(m, x, y_haut), **({"opacity": opacity} if opacity is not None else {}))
 
 
 def assis(longueur, s=1.0, quoi=None, **k):
     """Un personnage assis sur la planche (jambes sous la planche)."""
     quoi = quoi or basile
-    return quoi(0, longueur + 70 * s, s, bras="haut", **k)
+    return quoi(0, longueur + 35 * s, s, bras="haut", ombre=False, **k)
 
 
 def ecrou(x, y, s=1.0, couleur="#adb5bd"):
@@ -99,7 +104,6 @@ def arc_fleche(x, y, r, a0, a1, couleur="#f76707", sw=6):
     x0, y0 = pt(a0)
     x1, y1 = pt(a1)
     sens = 0 if a1 > a0 else 1
-    direction = math.degrees(math.atan2(-(math.sin(math.radians(a1)) * (1 if a1 < a0 else -1)), math.cos(math.radians(a1)) * (1 if a1 > a0 else -1)))
     d = f"M {x0:.1f} {y0:.1f} A {r} {r} 0 0 {sens} {x1:.1f} {y1:.1f}"
     # tangente au point d'arrivée
     t = math.radians(a1)
@@ -128,16 +132,16 @@ def couverture():
     S = Scene()
     parc(S, 2)
     S.add(portique(400, 170, 700, 460))
-    S.add(siege(400, 170, 360, angle=28, passager=assis(360, 1.25, expr="rire")))
-    S.add(mouvement(180, 520, 1.2, rot=200))
-    S.add(texte(620, 300, "Youpi !", 76, "#e8590c", contour="#fff", rot=8))
+    S.add(siege(400, 170, 360, angle=28, passager=assis(360, 1.25, expr="rire"), ecart=88))
+    S.add(mouvement(351, 481, 1.2, rot=200))
+    S.add(texte(156, 290, "Youpi !", 76, "#e8590c", contour="#fff", rot=8))
     return S
 
 
 def vignette():
     S = Scene(400, 270)
     S.add(trait(80, 12, 320, 12, "#e8590c", 14))
-    S.add(siege(200, 12, 150, angle=0, passager=assis(150, 0.62, expr="content"), ecart=40))
+    S.add(siege(200, 12, 150, angle=0, passager=assis(150, 0.62, expr="content"), ecart=43))
     return S
 
 
@@ -145,8 +149,8 @@ def p01():
     S = Scene()
     parc(S, 1)
     S.add(portique(400, 170, 700, 460))
-    S.add(siege(400, 170, 360, angle=-30, passager=assis(360, 1.2, expr="rire")))
-    S.add(texte(230, 320, "Plus haut !", 64, "#e8590c", contour="#fff", rot=-6))
+    S.add(siege(400, 170, 360, angle=-30, passager=assis(360, 1.2, expr="rire"), ecart=84))
+    S.add(texte(623, 325, "Plus haut !", 53, "#e8590c", contour="#fff", rot=-6))
     return S
 
 
@@ -154,7 +158,7 @@ def p02():
     S = Scene()
     parc(S, 3)
     S.add(portique(400, 150, 700, 460))
-    S.add(fantomes(lambda a, o: siege(400, 150, 360, a, assis(360, 1.0, expr="joie"), opacity=o), [-32, 32, 0]))
+    S.add(fantomes(lambda a, o: siege(400, 150, 360, a, assis(360, math.cos(math.radians(a)), expr="joie"), opacity=o, ecart=70 * math.cos(math.radians(a))), [-32, 32, 0]))
     S.add(arc_fleche(400, 150, 470, -32, 32), arc_fleche(400, 150, 500, 32, -32, "#1c7ed6"))
     S.add(texte(160, 720, "aller", 56, "#f76707"), texte(650, 720, "retour", 56, "#1c7ed6"))
     return S
@@ -164,7 +168,7 @@ def p03():
     S = Scene()
     parc(S, 4)
     S.add(portique(400, 170, 700, 460))
-    S.add(siege(400, 170, 360, 0, assis(360, 1.2, expr="inquiet")))
+    S.add(siege(400, 170, 360, 0, assis(360, 1.2, expr="inquiet"), ecart=84))
     for k, a in enumerate([30, 18, 8]):
         S.add(arc_fleche(400, 170, 520 + k * 14, -a, a, "#adb5bd", 5))
     S.add(texte(650, 300, "Oh…", 64, "#868e96", contour="#fff"))
@@ -175,10 +179,10 @@ def p04():
     S = Scene()
     parc(S, 5)
     S.add(portique(430, 170, 700, 460))
-    S.add(siege(430, 170, 360, -30, assis(360, 1.15, expr="rire")))
-    S.add(rosalie(150, 780, 1.1, expr="concentre", bras="donne", regard=(1, -0.3)))
-    S.add(fleche(250, 520, 360, 470, "#e8590c", 8, 26))
-    S.add(texte(560, 300, "Hop !", 70, "#e8590c", contour="#fff"))
+    S.add(siege(430, 170, 390, -17, assis(390, 1.15, expr="rire"), ecart=80))
+    S.add(rosalie(116, 651, 1.15, expr="concentre", bras="donne", regard=(1, -0.3)))
+    S.add(fleche(245, 617, 365, 652, "#e8590c", 8, 26))
+    S.add(texte(648, 320, "Hop !", 64, "#e8590c", contour="#fff"))
     return S
 
 
@@ -186,27 +190,31 @@ def p05():
     S = Scene()
     parc(S, 6)
     S.add(portique(400, 170, 700, 460))
-    S.add(siege(400, 170, 360, 40, assis(360, 1.15, expr="fier")))
+    S.add(siege(400, 170, 360, 40, assis(360, 1.15, expr="fier"), ecart=81))
     S.add(rosalie(680, 780, 0.9, expr="rire", bras="haut"))
-    S.add(texte(560, 290, "Tout seul !", 60, "#e8590c", contour="#fff", rot=6))
+    S.add(texte(162, 292, "Tout seul !", 47, "#e8590c", contour="#fff", rot=6))
     S.add(mouvement(470, 560, 1.0, rot=10))
     return S
 
 
-def support(S, x0=150, x1=650, y=180):
-    """Crayon posé entre deux piles de livres, d'où pendent les ficelles."""
-    S.add(livres_pile(x0, 560, 1.4), livres_pile(x1, 560, 1.4))
-    S.add(rect(x0 - 20, 560 - 360, 40, 360, "#c68642"), rect(x1 - 20, 560 - 360, 40, 360, "#c68642"))
-    S.add(rect(x0 - 30, y - 12, x1 - x0 + 60, 18, "#ffd43b", rx=6), poly([(x1 + 30, y - 12), (x1 + 60, y - 3), (x1 + 30, y + 6)], "#f3d9b1"))
+def support(S):
+    """Le crayon repose sur deux piles de livres posées sur le plateau."""
+    for x in (185, 615):
+        for k in range(4):
+            S.add(livres_pile(x, 635 - 108 * k, 1.5))
+    S.add(rect(138, 186, 510, 18, "#ffd43b", rx=6),
+          rect(138, 186, 24, 18, "#ff8787", rx=3),
+          poly([(648, 186), (678, 195), (648, 204)], "#f3d9b1"),
+          poly([(668, 192), (678, 195), (668, 198)], ENCRE))
 
 
 def p06():
     S = Scene()
     salon(S)
     S.add(table(400, 790, 700, 140, "#a0693a"))
-    support(S, 200, 600, 200)
+    support(S)
     S.add(fantomes(lambda a, o: pendule(400, 200, 330, a, opacity=o), [-25, 25, 0]))
-    S.add(basile(680, 780, 0.9, expr="joie", bras="montre", regard=(-1, -0.4)))
+    S.add(basile(696, 777, 0.85, expr="joie", bras="montre", flip=True, regard=(-1, -0.4)))
     return S
 
 
@@ -214,7 +222,7 @@ def p07():
     S = Scene()
     fond(S, "#fff9db")
     S.add(rect(397, 60, 6, 680, "#dee2e6"))
-    for x, amp, mot in [(200, 12, "petit élan"), (600, 35, "grand élan")]:
+    for x, amp, mot in [(200, 12, "petit élan"), (600, 28, "grand élan")]:
         S.add(trait(x - 120, 140, x + 120, 140, "#a0693a", 14))
         S.add(fantomes(lambda a, o, x=x: pendule(x, 140, 330, a, opacity=o), [-amp, amp, 0]))
         S.add(arc_fleche(x, 140, 380, -amp, amp, "#f76707", 5))
@@ -291,9 +299,14 @@ def p12():
     S = Scene()
     salon(S)
     S.add(table(220, 790, 300, 160, "#a0693a"))
-    S.add(metronome(220, 612, 0.9, 20), place(metronome(0, 0, 0.9, -20), 220, 612), )
+    S.add(metronome(220, 612, 0.9, 20))
+    S.add(g([trait(220, 585, 149, 390, "#495057", 5),
+             place(rect(-13, -13, 26, 26, "#495057"), 172, 454, rot=-20)], opacity=0.28))
     S.add(basile(540, 760, 1.2, expr="chante", bras="large"))
     S.add(tambour(540, 790, 1.2))
+    for cote, (x, y) in zip((-1, 1), mains(540, 760, 1.2, "large")):
+        bout = (540 + cote * 32, 670 if cote == 1 else 629)
+        S.add(trait(x, y, *bout, "#a0693a", 8), cercle(*bout, 11, "#ffd43b"))
     S.add(notes(420, 260, 1.2, "#e8590c"), texte(620, 300, "boum !", 50, "#e03131", contour="#fff"))
     return S
 
@@ -302,10 +315,13 @@ def p13():
     S = Scene()
     ciel(S, "#c3fae8", "#ebfbee")
     S.add(rect(0, 0, 800, 120, "#2f9e44"), g([cercle(k * 90, 110, 70, "#37b24d") for k in range(10)]))
-    S.add(place([chemin("M 0 0 L 0 380", stroke="#2b8a3e", sw=10), perso("singe", 0, 590, 1.0, expr="rire", bras="haut")], 220, 110, rot=-25))
-    S.add(place([chemin("M 0 0 L 0 330", stroke="#2b8a3e", sw=10)], 560, 110, rot=15))
-    S.add(basile(600, 640, 0.95, expr="joie", bras="haut", rot=-12))
-    S.add(arc_fleche(220, 110, 560, -30, 10, "#f76707", 6))
+    # Les lianes rejoignent les mains dans le repère de chaque singe.
+    for x, angle, taille, singe in [(220, -18, 1, lambda *a, **k: perso("singe", *a, **k)),
+                                    (640, 14, 0.95, basile)]:
+        prise = mains(0, 550, taille, "haut")[0]
+        liane = trait(0, 0, *prise, "#2b8a3e", 10)
+        S.add(place([liane, singe(0, 550, taille, expr="rire", bras="haut", ombre=False)], x, 110, rot=angle))
+    S.add(arc_fleche(220, 110, 560, -20, 10, "#f76707", 6))
     S.add(g([herbe(60 + k * 120, 790, 1.4) for k in range(7)]))
     S.cachette(730, 260, "air")
     return S
@@ -325,10 +341,13 @@ def p14():
 def p15():
     S = Scene()
     parc(S, 15)
-    S.add(trait(70, 170, 730, 170, "#e8590c", 22))
-    for x, quoi, extra in [(170, rosalie, {}), (400, basile, {}), (630, lambda *a, **k: perso("cochon", *a, **k), {})]:
-        S.add(siege(x, 170, 340, -22, assis(340, 0.9, quoi=quoi, expr="rire", **extra), ecart=60))
-    S.add(texte(400, 120, "Tous ensemble !", 56, "#e8590c", contour="#fff"))
+    for x in (45, 755):
+        S.add(rect(x - 10, 170, 20, 515, "#c2410c", rx=6))
+    S.add(trait(35, 170, 765, 170, "#e8590c", 22))
+    for x, quoi, extra in [(206, rosalie, {}), (425, basile, {}), (644, lambda *a, **k: perso("cochon", *a, **k), {})]:
+        S.add(siege(x, 170, 340, -10, assis(340, 0.9, quoi=quoi, expr="rire", **extra), ecart=63))
+    S.cachette(395, 752)
+    S.add(texte(400, 109, "Tous ensemble !", 48, "#e8590c", contour="#fff"))
     return S
 
 
@@ -339,9 +358,9 @@ def p16():
     S.add(lune(650, 120, 45))
     sol(S, 640, "#2b8a3e")
     S.add(arbre(110, 660, 1.1, "#2f9e44", "#2b8a3e", detail=True), arbre(690, 660, 1.1, "#2f9e44", "#2b8a3e", detail=True))
-    S.add(chemin("M 140 420 Q 400 640 660 420", stroke="#fff4e6", sw=6))
+    S.add(chemin("M 110 402 L 160 430 Q 400 640 640 430 L 690 402", stroke="#fff4e6", sw=6))
     S.add(chemin("M 160 430 Q 400 700 640 430 Q 400 610 160 430 Z", "#ff922b"))
-    S.add(place(basile(0, 0, 0.8, expr="dort"), 400, 590, rot=0))
+    S.add(place(basile(0, 0, 0.8, expr="dort", ombre=False), 400, 557, rot=0))
     S.add(chemin("M 160 430 Q 400 700 640 430 Q 400 650 160 430 Z", "#ff922b"))
     S.add(zzz(520, 380, 1.2, "#fff3bf"))
     return S

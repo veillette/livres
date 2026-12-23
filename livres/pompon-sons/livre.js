@@ -47,7 +47,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/07-bouteilles.svg",
-      description: "Six bouteilles remplies d'eau colorée, de plus en plus pleines.",
+      description: "Pompon tape avec une cuillère sur la dernière de cinq bouteilles. De gauche à droite, il y a de moins en moins d'eau et les notes sont de plus en plus aiguës.",
       texte: "Pompon verse plus ou moins d'eau dans des bouteilles. Il tape avec une cuillère : do, ré, mi ! Chaque bouteille a sa note.",
     },
     {
@@ -92,7 +92,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/16-concert.svg",
-      description: "Sur une scène, Pompon, Souris et Hérisson donnent un concert.",
+      description: "Sur une scène, Pompon, Souris, Hérisson et Ours donnent un concert.",
       texte: "Le soir, Pompon et ses amis donnent un grand concert.\n\nBoum, ting, laaa !",
     },
 

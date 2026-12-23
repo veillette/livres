@@ -53,8 +53,17 @@ def vignette():
 
 def page_phase(graine, eclairee, croissante, expr, regard=(0.6, -1), extra=None, lune_xy=(560, 220), lune_r=110):
     S = Scene()
-    decor(S, graine)
-    S.add(lune_phase(*lune_xy, lune_r, eclairee, croissante))
+    if 0 < eclairee < 0.2 and not croissante:
+        decor(S, graine, "#182548", "#ffbc91", nb=18)
+    else:
+        decor(S, graine)
+    # Seule la zone d'ombre change de côté. Les cratères restent en place
+    # et les étoiles derrière le disque ne transparaissent jamais.
+    S.add(lune_phase(*lune_xy, lune_r, halo=eclairee == 1))
+    if eclairee < 1:
+        nuit_lunaire = "#63536a" if eclairee < 0.2 else CIEL_SOMBRE
+        S.add(lune_phase(*lune_xy, lune_r + 1, 1 - eclairee, not croissante,
+                         clair=nuit_lunaire, halo=False, crateres=False))
     branche(S)
     S.add(petit_hibou(300, 610, 1.7, expr=expr, regard=regard))
     if extra:
@@ -63,7 +72,7 @@ def page_phase(graine, eclairee, croissante, expr, regard=(0.6, -1), extra=None,
 
 
 def p01():
-    S = page_phase(1, 1.0, True, "content", regard=(1, -1))
+    S = page_phase(1, 1.0, True, "surpris", regard=(1, -1))
     S.cachette(670, 730, "air")
     return S
 
@@ -105,9 +114,9 @@ def p05():
 def schema_phases(cx, cy, R=150):
     """Le Soleil éclaire toujours une moitié de la Lune ; depuis la Terre on en voit plus ou moins."""
     m = [cercle(cx, cy, R, "none", stroke="#adb5bd", stroke_width=3, stroke_dasharray="8 10")]
-    m.append(soleil(cx - R - 110, cy, 44))
-    for k in range(3):
-        m.append(trait(cx - R - 50, cy - 60 + k * 60, cx - R + 10, cy - 60 + k * 60, "#fcc419", 5, stroke_dasharray="12 8"))
+    m.append(soleil(166, cy, 44))
+    for dy in (-54, 0, 54):
+        m.append(fleche(250, cy + dy, 350, cy + dy, "#ffe066", 5, 14))
     m.append(boule_eclairee(cx, cy, 34, "#4dabf7", "#1c2a52", 180))
     m.append(ellipse(cx - 8, cy - 6, 14, 10, "#51cf66"))
     for a in (0, 90, 180, 270):
@@ -119,9 +128,9 @@ def schema_phases(cx, cy, R=150):
 def p06():
     S = Scene()
     decor(S, 6)
-    S.add(rect(30, 30, 740, 360, "#fff9db", rx=40, stroke="#fcc419", stroke_width=5))
+    S.add(rect(30, 30, 740, 360, "#172447", rx=40, stroke="#fcc419", stroke_width=5))
     S.add(schema_phases(520, 210, 125))
-    S.add(texte(165, 290, "Soleil", 30, "#e67700"), texte(520, 290, "Terre", 26, "#1c7ed6"), texte(700, 160, "Lune", 26, "#868e96"))
+    S.add(texte(166, 315, "Soleil", 32, "#ffe066"), texte(520, 283, "Terre", 28, "#a5d8ff"), texte(691, 161, "Lune", 28, "#fff3bf"))
     branche(S, 700, -20, 760)
     S.add(chouette(580, 700, 1.5, expr="sourire", regard=(-1, 0), ailes="ouvertes", **MAMIE))
     S.add(petit_hibou(260, 700, 1.25, expr="bouche_bee", regard=(1, -1)))
@@ -138,21 +147,21 @@ def p07():
     for k, f in enumerate((0.25, 0.5, 0.8)):
         S.add(lune_phase(130 + k * 110, 90, 34, f, True, sombre="#2a3563", halo=False))
     S.add(fleche(90, 150, 400, 150, "#ffe066", 5, 16))
-    S.add(lune_phase(600, 330, 70, 0.12, True, sombre="#3c3f78"))
+    S.add(lune_phase(600, 330, 70, 0.04, True, sombre="#3c3f78"))
     r = random.Random(7)
     for k in range(11):
         x = k * 80 + r.uniform(-20, 20)
         S.add(place(poly([(-50, 0), (0, -r.uniform(170, 260)), (50, 0)], "#101733"), x, 700))
     S.add(rect(0, 690, 800, 110, "#0c1229"))
     branche(S)
-    S.add(petit_hibou(300, 610, 1.7, expr="rire", regard=(1, -0.5)))
+    S.add(petit_hibou(300, 610, 1.7, expr="surpris", regard=(1, -0.5)))
     S.cachette(670, 730, "air")
     return S
 
 
 def p08():
     S = page_phase(8, 1.0, True, "rire", regard=(1, -1), lune_xy=(560, 230), lune_r=130)
-    S.add(chouette(120, 612, 1.1, expr="content", **MAMIE))
+    S.add(chouette(102, 612, 1.36, expr="content", **MAMIE))
     S.cachette(670, 730, "air")
     return S
 

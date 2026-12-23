@@ -17,12 +17,12 @@ Bibliotheque.ajouter({
 
     {
       image: "images/01-pleine-lune.svg",
-      description: "Petit Hibou sur sa branche, sous la pleine lune.",
+      description: "Sur sa branche, Petit Hibou ouvre de grands yeux ronds devant la pleine lune.",
       texte: "Chaque soir, Petit Hibou ouvrait ses grands yeux ronds pour dire bonsoir à la Lune.\n\nCe soir-là, elle était toute ronde.",
     },
     {
       image: "images/02-gibbeuse.svg",
-      description: "Il manque un petit morceau à la Lune.",
+      description: "À droite du disque de la Lune, une fine bande est sombre.",
       texte: "Mais quelques nuits plus tard, il manquait un morceau.\n\n« Qui a croqué la Lune ? » demanda Petit Hibou.",
     },
     {
@@ -32,7 +32,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/04-croissant.svg",
-      description: "Un mince croissant de lune ; Petit Hibou a l'air inquiet.",
+      description: "À l'aube, le bord gauche de la Lune forme un mince croissant. Petit Hibou a l'air inquiet.",
       texte: "Puis ce ne fut plus qu'un tout petit croissant. Petit Hibou était bien inquiet.",
     },
     {
@@ -43,12 +43,12 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/06-grand-maman.svg",
-      description: "Grand-Maman Chouette explique que le Soleil éclaire la Lune.",
+      description: "Grand-Maman Chouette montre un schéma. Aux quatre positions autour de la Terre, le Soleil éclaire la moitié gauche de la Lune.",
       texte: "« La Lune ne s'en va jamais, dit Grand-Maman Chouette. Le Soleil l'éclaire, et nous n'en voyons qu'une partie. Patience ! »",
     },
     {
       image: "images/07-croissant-revient.svg",
-      description: "Un croissant, une demi-lune, puis une lune presque pleine.",
+      description: "Petit Hibou guette le fin croissant du soir. En haut, trois dessins montrent la partie éclairée qui grandit à partir de la droite.",
       texte: "Petit Hibou attendit, sans fermer l'œil. Et le lendemain, un fin croissant réapparut ! Nuit après nuit, la Lune grandit, grandit…",
     },
     {

@@ -69,7 +69,7 @@ def couverture():
     S = Scene()
     pre(S, "#ffc078", "#fff4e6", 640, 2)
     soleil_bas(S, 90, 520)
-    avec_ombre(S, 240, 730, 1.3, 2.2, 1, expr="rire", bras="haut")
+    avec_ombre(S, 240, 730, 1.3, 1.93, 1, expr="rire", bras="haut")
     return S
 
 
@@ -83,9 +83,9 @@ def vignette():
 def p01():
     S = Scene()
     pre(S, "#ffa94d", "#fff4e6", 600, 3)
-    soleil_bas(S, 80, 470)
+    soleil_bas(S, 80, 340)
     S.add(maison(110, 600, 0.75, "#ffe8cc", "#e8590c"))
-    avec_ombre(S, 240, 730, 1.25, 2.0, 1, expr="bouche_bee", regard=(1, 1))
+    avec_ombre(S, 240, 730, 1.25, 1.97, 1, expr="bouche_bee", regard=(1, 1))
     S.add(bulle(500, 160, 330, 80, "Je suis un géant !", 38, pointe=(330, 420)))
     return S
 
@@ -103,17 +103,17 @@ def p02():
 def p03():
     S = Scene()
     pre(S, "#74c0fc", "#e7f5ff", 600, 5)
-    sx, sy = 90, 300
-    S.add(soleil(sx, sy, 50, visage=True))
+    # La droite qui frôle les cheveux en (372, 479) rejoint le sol en (686, 730).
+    sx, sy = 90, 253
     x, y, s = 330, 730, 1.25
-    tete_y = y - 210 * s
-    L = 1.5
-    bout = x + L * 210 * s
-    S.add(rayons_soleil(sx + 60, sy + 20, 760, 620, nb=1))
-    S.add(trait(sx + 55, sy + 30, bout, y, "#fcc419", 5, stroke_dasharray="14 10"))
-    S.add(trait(sx + 60, sy + 50, x - 20, y - 60, "#fcc419", 5, stroke_dasharray="14 10"))
-    avec_ombre(S, x, y, s, L, 1, expr="sourire", regard=(-1, -1))
-    S.add(texte(580, 680, "l'ombre", 44, "#495057", contour="#fff"))
+    bout = 686
+    S.add(trait(sx, sy, bout, y, "#fcc419", 5, stroke_dasharray="14 10"))
+    for dx, dy in [(-14, 17), (-28, 34)]:
+        S.add(trait(sx + dx, sy + dy, x, sy + dy + (x - sx - dx) * 0.8,
+                    "#fcc419", 5, stroke_dasharray="14 10"))
+    S.add(soleil(sx, sy, 50, visage=True))
+    avec_ombre(S, x, y, s, (bout - x) / (210 * s), expr="sourire", regard=(-1, -1))
+    S.add(texte(610, 603, "l'ombre", 44, "#495057", contour="#fff"))
     S.add(texte(560, 200, "La lumière ne passe pas", 32, "#e8590c", contour="#fff"))
     S.add(texte(560, 240, "à travers Léon.", 32, "#e8590c", contour="#fff"))
     return S
@@ -122,11 +122,11 @@ def p03():
 def p04():
     S = Scene()
     cour(S, "#91a7ff", "#e7f5ff", graine=2)
-    soleil_bas(S, 90, 380)
-    S.add(trace_craie(S, 250, 720, 1.2, 1.6, 1))
-    S.add(croix(250, 722))
-    avec_ombre(S, 250, 720, 1.2, 1.6, 1, expr="concentre", regard=(1, 1))
-    maman = personne(620, 760, 1.25, **MAMAN, expr="sourire", bras="montre", regard=(-1, 1), flip=True)
+    soleil_bas(S, 90, 315)
+    S.add(trace_craie(S, 400, 720, 1.2, 1.43, 1))
+    S.add(croix(400, 722))
+    avec_ombre(S, 400, 720, 1.2, 1.43, 1, expr="concentre", regard=(1, 1))
+    maman = personne(158, 760, 1.25, **MAMAN, expr="sourire", bras="montre", regard=(1, 1))
     S.add(maman)
     S.add(horloge(680, 110, 48, heure=9))
     return S
@@ -136,10 +136,10 @@ def p05():
     S = Scene()
     cour(S, "#339af0", "#d0ebff", graine=3)
     S.add(soleil(400, 90, 55, visage=True))
-    S.add(trace_craie(S, 330, 720, 1.2, 1.6, 1))
-    S.add(croix(330, 722))
-    S.add(ellipse(330, 728, 46, 13, "#1b1f3b", opacity=0.35))
-    S.add(leon(330, 720, 1.2, expr="surpris", regard=(0, 1)))
+    S.add(trace_craie(S, 400, 720, 1.2, 1.43, 1))
+    S.add(croix(400, 722))
+    S.add(ellipse(400, 728, 46, 13, "#1b1f3b", opacity=0.35))
+    S.add(leon(400, 720, 1.2, expr="surpris", regard=(0, 1)))
     S.add(horloge(680, 110, 48, heure=12))
     return S
 
@@ -149,8 +149,9 @@ def p06():
     cour(S, "#adb5bd", "#e9ecef", graine=4)
     S.add(soleil(430, 110, 50))
     S.add(nuage(430, 130, 1.7, "#ced4da", ombre="#adb5bd"))
-    S.add(ombre_portee(S, leon(0, 0, 1.2), 330, 720, 0.3, 1, alpha=0.1))
-    S.add(leon(330, 720, 1.2, expr="inquiet", regard=(1, 1), bras="joues"))
+    S.add(trace_craie(S, 400, 720, 1.2, 1.43))
+    S.add(croix(400, 722))
+    avec_ombre(S, 400, 720, 1.2, 0.3, -1, alpha=0.1, expr="inquiet", regard=(1, 1), bras="joues")
     S.add(texte(600, 520, "?", 90, "#495057", contour="#fff"))
     return S
 
@@ -159,9 +160,9 @@ def p07():
     S = Scene()
     cour(S, "#f76707", "#ffd8a8", graine=5)
     soleil_bas(S, 720, 400)
-    S.add(trace_craie(S, 400, 720, 1.2, 1.6, 1))
+    S.add(trace_craie(S, 400, 720, 1.2, 1.43, 1))
     S.add(croix(400, 722))
-    avec_ombre(S, 400, 720, 1.2, 1.6, -1, expr="rire", regard=(-1, 1))
+    avec_ombre(S, 400, 720, 1.2, 1.43, -1, expr="rire", regard=(-1, 1))
     S.add(horloge(90, 110, 48, heure=5))
     return S
 
@@ -171,9 +172,9 @@ def p08():
     pre(S, "#ffc078", "#fff4e6", 600, 6)
     soleil_bas(S, 720, 380)
     rose = lambda x=0, y=0, s=1.0, **k: personne(x, y, s, **{**ROSE_, **k})
-    avec_ombre(S, 560, 700, 1.15, 1.4, -1, qui=rose, expr="rire", bras="haut")
-    avec_ombre(S, 170, 740, 1.15, 1.4, -1, expr="rire", bras="course", regard=(1, 1))
-    S.add(bulle(380, 140, 420, 80, "Je marche sur ton ombre !", 32, pointe=(220, 430)))
+    avec_ombre(S, 635, 700, 1.15, 1.4, -1, qui=rose, expr="rire", bras="haut")
+    avec_ombre(S, 305, 710, 1.15, 1.12, -1, expr="rire", bras="course", regard=(1, 1))
+    S.add(bulle(380, 140, 420, 80, "Je marche sur ton ombre !", 32, pointe=(305, 455)))
     return S
 
 
@@ -197,10 +198,11 @@ def p10():
     S.add(rect(0, 600, 800, 200, "#495057"))
     # lampadaire à gauche ; la lumière vient d'en haut à gauche
     lx = 150
-    S.add(poly([(lx + 40, 160), (lx - 90, 720), (lx + 330, 720)], "#fff3bf", opacity=0.22))
+    S.add(poly([(lx + 55, 206), (10, 750), (760, 750)], "#fff3bf", opacity=0.22))
     S.add(rect(lx - 8, 160, 16, 560, "#343a40"), rect(lx - 8, 160, 70, 14, "#343a40", rx=6))
     S.add(chemin(f"M {lx + 30} 172 L {lx + 80} 172 L {lx + 70} 200 L {lx + 40} 200 Z", "#343a40"), cercle(lx + 55, 206, 14, "#ffe066"))
-    avec_ombre(S, 360, 730, 1.25, 1.1, 1, alpha=0.55, expr="rire", bras="salut")
+    S.lumiere(lx + 55, 206, 130)
+    avec_ombre(S, 360, 730, 1.25, 0.65, 1, alpha=0.55, expr="rire", bras="salut")
     S.add(bulle(560, 260, 260, 80, "La revoilà !", 38, pointe=(480, 470)))
     return S
 

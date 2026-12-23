@@ -22,12 +22,12 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/02-saut.svg",
-      description: "Max saute ; son ombre reste sur l'herbe, juste en dessous.",
+      description: "Max saute ; son ombre reste sur l'herbe, en contrebas à droite.",
       texte: "Max court : la tache court aussi. Max saute : elle l'attend sur l'herbe.\n\nMax prend son courage : « Qui es-tu ? »",
     },
     {
       image: "images/03-mistigri.svg",
-      description: "Mistigri le chat, sur la clôture, regarde Max au soleil.",
+      description: "Sur la clôture, Mistigri regarde Max. Un rayon de soleil frôle l’oreille du chiot et rejoint le bout de son ombre.",
       texte: "« C'est ton ombre, dit Mistigri le chat. Ton corps arrête la lumière du soleil. Derrière toi, il fait un peu noir. Pas de quoi avoir peur ! »",
     },
     {

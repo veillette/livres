@@ -13,7 +13,7 @@ from contes import chaise
 ID = "zoe-ampoule"
 ZOE = dict(peau="brune", cheveux="noir", coiffure="boucles", habit="#f59f00", jambes="#364fc7", robe=False)
 LEO = dict(peau="brune", cheveux="noir", coiffure="courts", habit="#20c997", jambes="#1864ab", robe=False)
-PAPI = dict(peau="brune", cheveux="blanc", coiffure="chauve_cote", barbe="#e9ecef", habit="#2f9e44",
+PAPI = dict(peau="brune", cheveux="blanc", coiffure="chauve_cote", barbe="#e9ecef", stature="ancien", habit="#2f9e44",
             jambes="#495057", robe=False, acc=("lunettes",))
 ROUGE, NOIR = "#e03131", "#343a40"
 JAUNE = "#ffd43b"
@@ -207,6 +207,7 @@ def p02():
     S.add(zoe(650, 650, 1.05, expr="surpris", bras="bas", regard=(-1, 0.5)))
     S.add(table(400, 790, 640, 170, "#c68642", nappe="#fff9db"))
     S.add(lampe_poche(230, 590, 1.6, rot=0))
+    S.cachette(710, 170, "air")
     S.add(pile(420, 585, 0.6))
     S.add(ampoule(560, 610, 0.55))
     S.add(chemin("M 300 610 q 10 -20 20 0 q 10 20 20 0 q 10 -20 20 0 q 10 20 20 0", stroke="#adb5bd", sw=5))
@@ -257,10 +258,10 @@ def p06():
                dict(peau="rosee", cheveux="blond", coiffure="herisses", habit="#69db7c"),
                dict(peau="brune", cheveux="noir", coiffure="boucles", habit="#f59f00", robe=False, jambes="#364fc7"),
                dict(peau="claire", cheveux="chatain", coiffure="courts", habit="#9775fa")]
-    xs = [90, 200, 310, 490, 600, 710]
+    xs = [78, 196, 314, 486, 604, 722]
     for k, (e, x) in enumerate(zip(enfants, xs)):
         expr = "surpris" if k in (2, 3) else "rire"
-        S.add(personne(x, 720 - (30 if k in (0, 5) else 0), 0.95, expr=expr, bras="large", **e))
+        S.add(personne(x, 710, 0.95, expr=expr, bras="large", **e))
     S.add(texte(400, 470, "!", 110, ROUGE, contour="#fff"))
     S.cachette(730, 210, "air")
     return S
@@ -281,10 +282,10 @@ def p07():
 def p08():
     S = Scene()
     fond(S, "#fff9db")
-    obj = g([trait(180, 420, 180, 440, "#868e96", 6), trait(180, 500, 180, 520, "#868e96", 6),
-             trombone(180, 470, 1.6, rot=90)])
+    # Les deux boucles du trombone touchent les contacts en (180, 420) et (180, 520).
+    obj = trombone(200, 482, 1.47)
     S.add(circuit(True, trou="ouvert", objet=obj, fleches=False))
-    S.add(cle(560, 740, 1.3, rot=-20), cuillere(700, 760, 1.0, rot=30), trombone(440, 760, 1.4))
+    S.add(cle(560, 740, 1.3, rot=-20), cuillere(700, 724, 1.0, rot=30), trombone(440, 746, 1.4))
     S.add(coche(70, 470), texte(400, 110, "Le métal laisse passer !", 50, "#2b8a3e", contour="#fff"))
     S.cachette(370, 730, "air")
     return S
@@ -293,7 +294,7 @@ def p08():
 def p09():
     S = Scene()
     fond(S, "#f1f3f5")
-    S.add(circuit(False, trou="ouvert", objet=gomme(180, 470, 1.0), fleches=False))
+    S.add(circuit(False, trou="ouvert", objet=place(gomme(0, 0), 180, 470, rot=90), fleches=False))
     S.add(bouchon(520, 750, 1.0), ficelle(690, 750, 1.0))
     S.add(coche(70, 470, ok=False))
     # un fil coupé : le cuivre au milieu, le plastique autour
@@ -338,7 +339,8 @@ def p12():
     S.add(papi(560, 760, 1.4, expr="neutre", bras="salut", regard=(-1, 0)))
     # pile bouton
     S.add(cercle(400, 680, 34, "#ced4da", stroke="#868e96", stroke_width=4), texte(400, 694, "+", 40, "#868e96"))
-    S.add(coche(450, 640, ok=False, s=0.7))
+    S.add(cercle(400, 680, 43, "none", stroke=ROUGE, stroke_width=7),
+          trait(370, 650, 430, 710, ROUGE, 7), trait(370, 710, 430, 650, ROUGE, 7))
     return S
 
 
@@ -374,7 +376,12 @@ def p15():
     S.add(poly([(260, 410), (440, 290), (620, 410)], "#c98f4a"), rect(280, 410, 320, 220, "#d9a066"))
     S.add(rect(310, 450, 100, 90, "#fff3bf"), cercle(360, 495, 60, JAUNE, opacity=0.35))
     S.add(rect(470, 520, 70, 110, "#a0693a"), trait(310, 495, 410, 495, "#d9a066", 6), trait(360, 450, 360, 540, "#d9a066", 6))
-    S.add(fil([(560, 640), (650, 640), (650, 470), (580, 470)], ROUGE, 6), pile(680, 610, 0.45, rot=-90))
+    # Les fils de l'ampoule sortent par deux œillets du mur, un par borne.
+    S.add(fil([(575, 470), (733, 470), (733, 615), (725, 615)], ROUGE, 6),
+          fil([(575, 540), (622, 540), (622, 615), (635, 615)], NOIR, 6))
+    for y in (470, 540):
+        S.add(cercle(575, y, 8, "#75472d"), cercle(575, y, 4, "#ced4da"))
+    S.add(pile(680, 615, 0.45))
     S.add(zoe(140, 790, 1.2, expr="fier", bras="montre", regard=(1, -0.3)))
     return S
 

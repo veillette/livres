@@ -17,7 +17,7 @@ Bibliotheque.ajouter({
 
     {
       image: "images/01-etang.svg",
-      description: "Coin-Coin sur l'étang, avec un point d'interrogation.",
+      description: "Coin-Coin flotte, les pattes sous l'eau. Dans sa bulle, une feuille, un caillou, une pomme, une clé et un point d'interrogation.",
       texte: "Au bord de l'étang, Coin-Coin le caneton se pose une grande question : qu'est-ce qui flotte, et qu'est-ce qui coule ?",
     },
     {
@@ -42,7 +42,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/06-grenouille.svg",
-      description: "Grenouille, sur son nénuphar, explique à Coin-Coin.",
+      description: "Depuis son nénuphar, Grenouille montre le bois, la feuille et la pomme à la surface. Le caillou, la clé et le clou sont au fond.",
       texte: "« Ce n'est pas la taille qui compte, dit Grenouille. C'est la matière de l'objet : le bois et les fruits flottent, le fer et la pierre coulent. »",
     },
     {
@@ -52,7 +52,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/08-glou-glou.svg",
-      description: "Trop chargé, le bateau coule ; Coin-Coin flotte.",
+      description: "Chargé de six cailloux, le bateau coule ; Coin-Coin flotte.",
       texte: "Quatre, cinq, six… glou glou ! Trop lourd, le bateau coule.\n\nEt Coin-Coin ? Lui, il flotte toujours !",
     },
 

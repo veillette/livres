@@ -27,12 +27,12 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/03-pourquoi.svg",
-      description: "Des pointillés jaunes partent du soleil, à gauche : certains touchent Léon, l'un passe juste au-dessus de sa tête et arrive au bout de son ombre, à droite. « La lumière ne passe pas à travers Léon. »",
+      description: "Des pointillés jaunes partent du soleil, à gauche : certains touchent Léon, l'un frôle ses cheveux et arrive au bout de son ombre, à droite. « La lumière ne passe pas à travers Léon. »",
       texte: "Pourquoi ? Le soleil envoie sa lumière, mais elle ne peut pas traverser Léon.\n\nDerrière lui, la lumière n'arrive pas : c'est son ombre. Elle est toujours du côté opposé au soleil.",
     },
     {
       image: "images/04-la-craie.svg",
-      description: "Dans la cour, à neuf heures (une horloge l'indique), Léon est debout sur une croix blanche. Maman a colorié à la craie le tour de sa longue ombre, qui part vers la droite.",
+      description: "Dans la cour, à neuf heures (une horloge l'indique), Léon est debout sur une croix blanche. À gauche de Léon, maman a colorié à la craie le tour de sa longue ombre, qui part vers la droite.",
       texte: "Maman a une idée. Léon se met debout sur une croix, et elle colorie son ombre à la craie.\n\nIl est neuf heures du matin.",
     },
     {
@@ -42,7 +42,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/06-le-nuage.svg",
-      description: "Un gros nuage gris cache le soleil. Léon, inquiet, cherche son ombre, devenue toute pâle.",
+      description: "Un gros nuage gris cache le soleil. Léon, inquiet, cherche son ombre, devenue toute pâle près du tracé blanc du matin.",
       texte: "Oh ! Un gros nuage passe devant le soleil.\n\nL'ombre de Léon devient pâle, pâle… presque partie ! « Où es-tu ? »",
     },
     {

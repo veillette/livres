@@ -87,7 +87,7 @@ def p02():
     interieur(S, "#fff4e6", "#e8c39e", y=600)
     S.add(tambour(520, 760, 1.4, vibre=True))
     S.add(ondes(520, 520, 60, 3, 40, -90, 90, ONDE, 6))
-    S.add(pompon(230, 770, 1.7, expr="rire", bras="donne", regard=(1, 0)))
+    S.add(pompon(260, 769, 1.7, expr="rire", bras="montre", regard=(1, 0)))
     S.add(texte(560, 220, "BOUM !", 90, ONDE, contour="#fff", rot=-6))
     return S
 
@@ -130,8 +130,8 @@ def p05():
     S = Scene()
     interieur(S, "#f3f0ff", "#e8c39e", y=600)
     S.add(table(400, 780, 600, 140, "#c68642"))
-    S.add(boite_elastique(330, 640, 1.4, 9, flou=True))
-    S.add(pompon(660, 800, 1.6, expr="content", bras="montre", flip=True, regard=(-1, 0)))
+    S.add(boite_elastique(330, 622, 1.34, 9, flou=True))
+    S.add(pompon(650, 775, 1.7, expr="content", bras="tient", flip=True, regard=(-1, 0)))
     S.add(texte(360, 300, "Twang !", 80, "#e64980", contour="#fff", rot=-4))
     return S
 
@@ -141,8 +141,8 @@ def p06():
     fond(S, "#fff5f5")
     # gros élastique : vibration lente, ondes longues (grave) ; fin élastique tendu : ondes courtes (aigu)
     S.add(rect(40, 110, 340, 280, "#e7f5ff", rx=24), rect(420, 110, 340, 280, "#fff0f6", rx=24))
-    S.add(sinus(70, 260, 280, 60, 280, "#1c7ed6", 8))
-    S.add(sinus(450, 260, 280, 22, 40, "#e64980", 5))
+    S.add(sinus(70, 260, 280, 43, 280, "#1c7ed6", 8))
+    S.add(sinus(450, 260, 280, 43, 40, "#e64980", 5))
     S.add(texte(210, 170, "bôôm", 56, "#1c7ed6"), texte(590, 170, "ting !", 56, "#e64980"))
     S.add(texte(210, 360, "grave", 40, "#1c7ed6"), texte(590, 360, "aigu", 40, "#e64980"))
     S.add(boite_elastique(210, 620, 0.85, 16, couleur="#1c7ed6"), boite_elastique(590, 620, 0.85, 4, couleur="#e64980"))
@@ -159,10 +159,10 @@ def p07():
     cols = ["#fa5252", "#ff922b", "#fcc419", "#51cf66", "#339af0"]
     # la bouteille la plus remplie vibre le plus lentement : c'est la plus grave
     for k in range(5):
-        S.add(bouteille(110 + k * 110, 640, 0.62 - k * 0.11, cols[k], 0.95, notes_[k]))
-    S.add(pompon(710, 800, 1.35, expr="rire", bras="montre", flip=True, regard=(-1, 0)))
-    hx, hy = min(mains(710, 800, 1.35, "montre", True), key=lambda p: p[1])
-    S.add(trait(hx, hy, 570, 500, "#adb5bd", 8), ellipse(566, 494, 14, 18, "#adb5bd"))
+        S.add(bouteille(88 + k * 108, 642, 0.62 - k * 0.11, cols[k], 0.95, notes_[k]))
+    S.add(pompon(690, 770, 1.35, expr="rire", bras="montre", flip=True, regard=(-1, 0)))
+    hx, hy = min(mains(690, 770, 1.35, "montre", True), key=lambda p: p[1])
+    S.add(trait(hx, hy, 563, 506, "#868e96", 9), ellipse(561, 495, 14, 19, "#adb5bd", stroke="#868e96", stroke_width=3))
     S.add(notes(420, 200, 1.2, "#e64980"))
     S.add(texte(110, 120, "grave", 40, "#868e96"), texte(560, 120, "aigu", 40, "#868e96"))
     S.add(fleche(190, 108, 490, 108, "#868e96", 5))
@@ -177,7 +177,7 @@ def p08():
     S.add(texte(160, 440, "chut…", 44, "#74c0fc"))
     S.add(perso("ours", 560, 760, 1.8, expr="furieux", bras="ouverts", regard=(-1, 0)))
     S.add(ondes(560, 470, 90, 4, 50, -90, 110, ONDE, 10))
-    S.add(texte(560, 150, "OUAAAH !", 80, ONDE, contour="#fff"))
+    S.add(texte(540, 150, "OUAAAH !", 74, ONDE, contour="#fff"))
     S.add(pompon(330, 770, 1.1, expr="oups", bras="tete", regard=(1, 0)))
     S.cachette(730, 250, "air")
     return S
@@ -186,11 +186,11 @@ def p08():
 def p09():
     S = Scene()
     pre(S, 9)
-    S.add(ellipse(430, 690, 330, 100, "#1c7ed6"), ellipse(430, 686, 310, 88, "#4dabf7"))
+    S.add(ellipse(485, 690, 290, 100, "#1c7ed6"), ellipse(485, 686, 270, 88, "#4dabf7"))
     for k in range(4):
         S.add(ellipse(470, 690, 40 + k * 60, 12 + k * 17, "none", stroke="#e7f5ff", stroke_width=5, opacity=0.9 - k * 0.18))
     S.add(goutte(460, 630, 1.0, "#a5d8ff"), goutte(490, 620, 0.8, "#a5d8ff"))
-    S.add(pompon(120, 700, 1.3, expr="rire", bras="salut", regard=(1, 1)))
+    S.add(pompon(124, 700, 1.13, expr="rire", bras="salut", regard=(1, 1)))
     S.add(texte(560, 230, "Plouf !", 80, "#1c7ed6", contour="#fff"))
     S.cachette(70, 260, "air")
     return S
@@ -199,11 +199,11 @@ def p09():
 def p10():
     S = Scene()
     pre(S, 10)
-    S.add(ondes(360, 610, 70, 6, 55, 0, 360, ONDE, 5, 0.7, cercles=True))
+    S.add(ondes(360, 565, 70, 6, 55, 0, 360, ONDE, 5, 0.7, cercles=True))
     S.add(tambour(360, 700, 0.9, vibre=True))
     S.add(perso("souris", 110, 780, 1.0, expr="content", regard=(1, 0), **SOURIS))
     S.add(perso("herisson", 690, 780, 1.1, expr="content", regard=(-1, 0)))
-    S.add(pompon(490, 780, 0.95, expr="rire", bras="donne", flip=True, regard=(-1, 0)))
+    S.add(pompon(505, 705, 1.05, expr="rire", bras="montre", flip=True, regard=(-1, 0)))
     return S
 
 
@@ -211,12 +211,12 @@ def p11():
     S = Scene()
     pre(S, 11)
     S.add(arbre(400, 620, 0.7))
-    S.add(pompon(120, 770, 1.3, expr="rire", bras="bouche", regard=(1, 0)))
-    S.add(perso("souris", 690, 770, 1.2, expr="surpris", bras="joues", regard=(-1, 0), **SOURIS))
+    S.add(pompon(120, 770, 1.3, expr="chante", bras="tient", regard=(1, 0)))
+    S.add(perso("souris", 690, 770, 1.2, expr="surpris", bras="tient", flip=True, regard=(-1, 0), **SOURIS))
     pot = lambda x, sgn: place(g([poly([(-22, -30), (22, -30), (16, 30), (-16, 30)], "#fff", stroke="#ced4da", stroke_width=3)]), x, 0, rot=sgn * 90)
-    S.add(place(pot(0, -1), 175, 610), place(pot(0, 1), 640, 610))
-    S.add(trait(205, 610, 610, 610, "#495057", 3))
-    S.add(ondes(300, 610, 10, 3, 14, 0, 70, ONDE, 3), ondes(460, 610, 10, 3, 14, 0, 70, ONDE, 3))
+    S.add(place(pot(0, -1), 208, 588), place(pot(0, 1), 608, 588))
+    S.add(trait(238, 588, 578, 588, "#495057", 3))
+    S.add(ondes(300, 588, 10, 3, 14, 0, 70, ONDE, 3), ondes(460, 588, 10, 3, 14, 0, 70, ONDE, 3))
     S.add(texte(330, 480, "Allô ?", 60, "#7048e8", contour="#fff"))
     return S
 
@@ -227,8 +227,8 @@ def p12():
     for k, x in enumerate((560, 640, 720)):
         S.add(cheval(x, 600, 0.45, ["#8d5524", "#495057", "#c68642"][k], flip=True))
     S.add(g([chemin(f"M {540 - k * 90} {640 + k * 25} q 10 -12 20 0 q 10 12 20 0", stroke="#a0693a", sw=4) for k in range(4)]))
-    S.add(place(pompon(0, 0, 1.3, expr="concentre", bras="bas"), 250, 700, rot=-80))
-    S.add(texte(595, 480, "tagada, tagada…", 42, "#a0693a", contour="#fff"))
+    S.add(place(pompon(0, 0, 1.26, expr="concentre", bras="bas", ombre=False), 436, 693, rot=-82))
+    S.add(texte(602, 450, "tagada, tagada…", 37, "#a0693a", contour="#fff"))
     return S
 
 
@@ -239,8 +239,8 @@ def p13():
     S.add(poly([(560, 120), (620, 180), (590, 240), (540, 220)], "#fff"))
     sol(S, 680, "#8ce99a", bosse=6)
     S.add(pompon(160, 760, 1.4, expr="chante", bras="bouche", regard=(1, 0)))
-    S.add(fleche(250, 420, 490, 330, "#7048e8", 6), texte(330, 330, "Coucou !", 50, "#7048e8", contour="#fff"))
-    S.add(fleche(490, 400, 260, 500, "#b197fc", 4), texte(380, 520, "…coucou…", 36, "#b197fc", contour="#fff"))
+    S.add(fleche(247, 500, 508, 375, "#7048e8", 6), texte(333, 345, "Coucou !", 50, "#7048e8", contour="#fff"))
+    S.add(fleche(508, 375, 262, 551, "#b197fc", 4), texte(387, 562, "…coucou…", 36, "#7950bd", contour="#fff"))
     return S
 
 
@@ -269,7 +269,7 @@ def p15():
     S.add(maison(170, 700, 0.8, lumiere=True))
     S.add(pompon(360, 780, 1.4, expr="concentre", bras="montre", regard=(1, -1)))
     S.add(texte(180, 300, "1… 2… 3…", 50, "#fff"))
-    S.add(texte(600, 700, "BRRROUM !", 64, "#ffe066", contour="#343a40", rot=-4))
+    S.add(texte(583, 697, "BRRROUM !", 54, "#ffe066", contour="#343a40", rot=-4))
     return S
 
 
@@ -284,7 +284,7 @@ def p16():
     S.add(perso("herisson", 280, 740, 1.0, expr="rire", bras="haut"))
     S.add(pompon(420, 740, 1.4, expr="chante", bras="ouverts"))
     S.add(perso("souris", 570, 740, 1.0, expr="rire", bras="haut", **SOURIS))
-    S.add(perso("ours", 690, 740, 1.2, expr="chante", bras="ouverts"))
+    S.add(perso("ours", 704, 740, 1.06, expr="chante", bras="haut"))
     S.add(notes(300, 200, 1.3, "#ffe066"), notes(520, 260, 1.1, "#ffe066"))
     S.cachette(240, 330, "air")  # pas sur le tambour rouge
     return S

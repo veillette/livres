@@ -118,8 +118,9 @@ def jardin(S, y=640, graine=1):
 def couverture():
     S = Scene()
     jardin(S, 660, 2)
-    S.add(bonds(130, 700, [180, 130, 90], [180, 170, 150]))
-    S.add(balle(630, 700, 40, ROUGE, ecrase=0.35))
+    S.cachette(70, 500, "air")
+    S.add(bonds(325, 674, [185, 112, 60], [166, 128, 94]))
+    S.add(balle(713, 700, 40, ROUGE, ecrase=0.35))
     S.add(pirouette(230, 790, 1.35, expr="rire", bras="haut", regard=(1, 0)))
     S.add(texte(560, 330, "Boing !", 96, ROUGE, contour="#fff", rot=-8))
     return S
@@ -147,10 +148,10 @@ def p02():
     S = Scene()
     salon(S, 600)
     carrelage(S, 0, 800, 600)
-    S.add(pirouette(220, 790, 1.2, expr="rire", bras="tient", regard=(1, -1)))
-    S.add(trajectoire("M 305 600 Q 370 560 420 640 Q 470 560 530 380"))
-    S.add(balle(420, 642, 34, ROUGE, ecrase=0.3), balle_air(530, 330, 34, ROUGE))
-    S.add(texte(640, 230, "Boing !", 80, ROUGE, contour="#fff", rot=-8))
+    S.add(pirouette(213, 769, 1.83, expr="rire", bras="haut", regard=(1, 0)))
+    S.add(trajectoire("M 376 467 Q 425 467 474 618 Q 519 501 564 501"))
+    S.add(balle(474, 642, 34, ROUGE, ecrase=0.3), balle_air(564, 501, 34, ROUGE))
+    S.add(texte(548, 358, "Boing !", 74, ROUGE, contour="#fff", rot=-8))
     return S
 
 
@@ -158,8 +159,8 @@ def p03():
     S = Scene()
     salon(S, 600)
     carrelage(S, 0, 800, 600)
-    S.add(pate(260, 690, 1.3, ecrasee=True), texte(260, 560, "Splotch !", 58, "#1c7ed6", contour="#fff"))
-    S.add(mousse(570, 650, 34), trajectoire("M 570 610 Q 590 560 600 610"))
+    S.add(pate(260, 690, 1.3, ecrasee=True), texte(220, 505, "Splotch !", 52, "#1c7ed6", contour="#fff"))
+    S.add(trajectoire("M 493 656 Q 570 540 647 656"), mousse(570, 598, 34))
     S.add(texte(580, 520, "Pof.", 58, "#f08c00", contour="#fff"))
     S.add(pirouette(420, 790, 0.9, expr="surpris", bras="joues"))
     S.add(texte(400, 300, "Elle reste écrasée !", 48, "#1c7ed6", contour="#fff"))
@@ -199,13 +200,13 @@ def p06():
     S = Scene()
     salon(S, 640)
     carrelage(S, 0, 800, 640)
-    S.add(rect(0, 214, 800, 4, "#7048e8", opacity=0.5), texte(470, 200, "jamais plus haut que le départ", 30, "#7048e8"))
-    S.add(balle_air(100, 250, 26, ROUGE), trajectoire("M 100 280 L 130 640"))
-    S.add(bonds(130, 640, [330, 220, 140, 80, 40], [170, 140, 115, 90, 65]))
-    S.add(balle(730, 640, 26, ROUGE))
+    S.add(rect(0, 222, 800, 4, "#7048e8", opacity=0.5), texte(283, 174, "jamais plus haut que le départ", 29, "#7048e8", contour="#fff"))
+    S.add(balle_air(100, 250, 26, ROUGE), trajectoire("M 100 250 Q 115 250 130 614"))
+    S.add(bonds(130, 614, [300, 195, 120, 68, 34], [170, 138, 108, 81, 58]))
+    S.add(balle(685, 640, 26, ROUGE))
     for x, y, t in ((215, 290, "Boing !"), (370, 400, "Boing !"), (497, 480, "boing…")):
         S.add(texte(x, y, t, 34, ROUGE, contour="#fff"))
-    S.add(pirouette(620, 790, 0.7, expr="surpris", bras="joues"))
+    S.add(pirouette(740, 788, 0.64, expr="surpris", bras="joues"))
     return S
 
 
@@ -226,9 +227,9 @@ def p08():
     jardin(S, 640, 4)
     S.add(arbre(110, 660, 0.9))
     S.add(trampoline(430, 740, 440, creux=6))
-    S.add(pirouette(430, 380, 1.1, expr="rire", bras="saute", pieds_haut=True), mouvement(380, 410, 1.0, rot=-90))
+    S.add(pirouette(430, 500, 1.1, expr="rire", bras="saute", pieds_haut=True), mouvement(380, 530, 1.0, rot=-90))
     S.add(chiot(720, 780, 0.75, expr="rire", bras="haut"))
-    S.add(texte(560, 150, "Encore plus haut !", 54, "#ae3ec9", contour="#fff"))
+    S.add(texte(400, 134, "Encore plus haut !", 44, "#ae3ec9", contour="#fff"))
     return S
 
 
@@ -261,9 +262,9 @@ def p11():
     S.add(rect(60, 140, 30, 560, "#fff", stroke="#868e96", stroke_width=3))
     for k in range(8):
         S.add(trait(60, 160 + k * 70, 90, 160 + k * 70, "#868e96", 3))
-    S.add(trait(90, 200, 760, 200, "#7048e8", 4, stroke_dasharray="10 10"), texte(560, 180, "Tout le monde lâche d'ici !", 32, "#7048e8"))
+    S.add(trait(90, 200, 760, 200, "#7048e8", 4, stroke_dasharray="10 10"), texte(492, 161, "Tout le monde lâche d'ici !", 32, "#7048e8"))
     for x, haut, c in ((240, 360, ROUGE), (450, 520, JAUNE), (650, 300, BLEU)):
-        S.add(balle_air(x, haut, 26, c), trajectoire(f"M {x} 230 L {x} 640"))
+        S.add(trajectoire(f"M {x} 226 L {x} 614"), balle_air(x, haut, 26, c))
     S.add(pirouette(160, 790, 0.7, expr="rire", bras="haut"), chiot(380, 790, 0.65, expr="surpris", bras="joues"), souris(560, 790, 0.55, expr="rire", bras="haut"))
     S.add(texte(720, 720, "Bravo !", 40, "#ae3ec9", contour="#fff"))
     return S
