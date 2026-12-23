@@ -23,21 +23,35 @@ PEAU = "#c9b38a"
 
 # --- Personnages ------------------------------------------------------------
 
+def ecaille(x, y, largeur, hauteur, couleur):
+    """Plaque bombée à bord clair, avec un fin anneau de croissance."""
+    fond = lineaire([eclaircir(couleur, 0.26), couleur, _assombrir(couleur, 0.78)])
+    contour = "M -20 0 Q -17 -9 -10 -15 Q 0 -18 10 -15 Q 17 -9 20 0 L 11 14 Q 0 18 -11 14 Z"
+    return g([chemin(contour, fond, stroke=eclaircir(couleur, 0.48), sw=1.6),
+              chemin("M -13 0 L -7 -9 Q 0 -12 7 -9 L 13 0", stroke="#fff6cf", sw=1.8, opacity=0.42)],
+             transform=f"translate({x} {y}) scale({largeur / 40} {hauteur / 32})")
+
+
 def tortue_nage(x, y, s=1.0, flip=False, rot=0, expr="sourire", regard=(1, 0), couleur=CARAPACE, peau=PEAU):
     """Tortue de mer qui nage, de profil, tête à droite ; (x, y) = centre."""
     ys, bs, ss = EXPRESSIONS[expr]
     fonce = _assombrir(couleur, 0.8)
     m = [chemin("M -70 10 Q -120 20 -150 50 Q -110 50 -70 30 Z", peau),
          chemin("M 40 10 Q 30 60 -40 120 Q 10 110 70 30 Z", _assombrir(peau, 0.9)),
-         chemin("M -110 10 Q -110 -80 0 -86 Q 100 -86 110 10 Z", couleur),
-         rect(-116, 2, 232, 18, eclaircir(couleur, 0.5), rx=9)]
-    for px, py in [(-60, -34), (0, -56), (60, -34), (-30, -10), (30, -10)]:
-        m.append(poly([(px - 24, py), (px - 12, py - 20), (px + 12, py - 20), (px + 24, py), (px + 12, py + 18), (px - 12, py + 18)],
-                      fonce, opacity=0.5))
+         chemin("M -110 10 Q -110 -80 0 -86 Q 100 -86 110 10 Z",
+                lineaire([eclaircir(couleur, 0.4), couleur, fonce]))]
+    for px, py, largeur, hauteur in [(0, -58, 58, 44), (-53, -38, 45, 37), (53, -38, 45, 37),
+                                     (-26, -14, 49, 32), (26, -14, 49, 32)]:
+        m.append(ecaille(px, py, largeur, hauteur, couleur))
+    m.append(rect(-116, 2, 232, 18, lineaire([eclaircir(couleur, 0.68), couleur]), rx=9))
+    for px in range(-90, 91, 30):
+        m.append(trait(px, 4, px + 4, 17, fonce, 2, opacity=0.55))
     m.append(chemin("M 100 0 Q 130 -20 150 -20 Q 190 -18 192 6 Q 190 30 150 28 Q 120 26 100 14 Z", peau))
-    for px, py in [(140, -6), (156, 12), (172, -10)]:
-        m.append(cercle(px, py, 5, _assombrir(peau, 0.85)))
     m.append(chemin("M 50 14 Q 60 70 10 150 Q 60 130 96 30 Z", peau))
+    m.append(occuper(-150, -86, 192, 150))
+    m.append(chemin("M 56 24 Q 64 70 26 131", stroke="#fff4d4", sw=3, opacity=0.55))
+    for px, py in [(126, 5), (139, -6), (145, 12), (62, 39), (77, 45), (60, 57), (54, 75)]:
+        m.append(cercle(px, py, 5, _assombrir(peau, 0.85)))
     m.append(oeil(166, -4, ys, regard, taille=0.8))
     m.append(joue(178, 12, 0.6))
     m.append(place(bouche(0, 0, bs, 0.5), 184, 14))
@@ -54,11 +68,19 @@ def tortue_dessus(x, y, s=1.0, rot=0, couleur=CARAPACE, peau=PEAU, expr="sourire
     for sgn in (-1, 1):
         m.append(chemin(f"M {sgn * 40} -30 Q {sgn * 120} -60 {sgn * 150} -10 Q {sgn * 110} -16 {sgn * 50} 10 Z", peau))
         m.append(ellipse(sgn * 46, 74, 30, 16, peau, rot=sgn * 40))
-    m.append(ellipse(0, 10, 72, 92, couleur))
-    for px, py in [(0, -30), (0, 20), (0, 66), (-40, -10), (40, -10), (-40, 44), (40, 44)]:
-        m.append(poly([(px - 18, py), (px - 9, py - 16), (px + 9, py - 16), (px + 18, py), (px + 9, py + 16), (px - 9, py + 16)],
-                      fonce, opacity=0.5))
+        for px, py, rayon in [(84, -21, 6), (99, -28, 5), (112, -22, 4), (65, 83, 5)]:
+            m.append(cercle(sgn * px, py, rayon, _assombrir(peau, 0.76)))
+    m.append(occuper(-150, -134, 150, 102))
+    m.append(ellipse(0, 10, 72, 92, radial([couleur, fonce], fx=0.32, fy=0.3),
+                     stroke=eclaircir(couleur, 0.4), stroke_width=4))
     m.append(ellipse(0, -100, 30, 34, peau))
+    for px in (-9, 9):
+        m.append(cercle(px, -122, 3, _assombrir(peau, 0.7)))
+    for py in (-43, -7, 29, 65):
+        m.append(ecaille(0, py, 40, 34, couleur))
+    for signe in (-1, 1):
+        for px, py in [(35, -27), (40, 10), (35, 47)]:
+            m.append(ecaille(signe * px, py, 34, 34, couleur))
     if ys in ("heureux", "fermes"):
         m.append(oeil(-14, -106, ys, (0, 0), taille=0.6) + oeil(14, -106, ys, (0, 0), taille=0.6))
     else:
@@ -94,6 +116,28 @@ def tas_oeufs(cx, cy, nb=24, graine=1, s=1.0):
     return g(m)
 
 
+def rides(S, y):
+    """Petites crêtes discontinues sous l’horizon."""
+    r = random.Random(23)
+    for _ in range(26):
+        x = r.randrange(800)
+        S.add(chemin(f"M {x} {y + r.randrange(8, 65)} q 10 4 {r.randrange(18, 54)} 0",
+                     stroke="#defaff", sw=r.choice([2, 3, 4]), opacity=0.48))
+
+
+def rivage(S, y, **options):
+    plage(S, y, **options)
+    rides(S, y - 110)
+    # Quelques coquilles en éventail sur le sable sec.
+    for x, dy, angle in [(69, 93, -26), (749, 184, 32), (91, 235, 15)]:
+        coquille = [ellipse(0, 3, 21, 6, "#654329", opacity=0.28),
+                    chemin("M 0 5 L -20 -13 Q -16 -24 -9 -21 Q 0 -32 9 -21 Q 16 -24 20 -13 Z",
+                           lineaire(["#ffe6c1", "#c97a63"]))]
+        for dx in (-13, -5, 5, 13):
+            coquille.append(trait(0, 2, dx, -19, "#ad6252", 1.8, opacity=0.7))
+        S.add(place(coquille, x, y + dy, 0.85, rot=angle))
+
+
 def coupe_plage(S, y=330, nuit_=False):
     """Coupe de la plage : sable en dessous, ciel et mer au-dessus."""
     if nuit_:
@@ -103,6 +147,7 @@ def coupe_plage(S, y=330, nuit_=False):
         S.add(rect(0, 0, 800, y, S.degrade(["#74c0fc", "#fff3bf"])))
     S.add(rect(0, y - 90, 800, 80, "#1c7ed6" if not nuit_ else "#1b2a5c"))
     S.add(rect(0, y - 14, 800, 820 - y, S.degrade(["#f4d58d", "#d9a441"]) if not nuit_ else "#8c7b55"))
+    rides(S, y - 90)
     r = random.Random(7)
     for _ in range(40):
         S.add(cercle(r.uniform(0, 800), r.uniform(y, 800), r.uniform(2, 4), "#c99a3a" if not nuit_ else "#6d6044"))
@@ -112,7 +157,7 @@ def coupe_plage(S, y=330, nuit_=False):
 
 def couverture():
     S = Scene()
-    plage(S, 520, haut="#74c0fc", bas="#fff3bf")
+    rivage(S, 520, haut="#74c0fc", bas="#fff3bf")
     S.add(tortue_dessus(300, 680, 0.95, rot=-30, expr="content"))
     for x, y, r in [(520, 640, -20), (610, 710, -10), (470, 740, -35), (690, 620, 0)]:
         S.add(tortue_dessus(x, y, 0.32, rot=r, bebe=True, expr="rire"))
@@ -122,7 +167,7 @@ def couverture():
 
 def vignette():
     S = Scene(400, 270)
-    S.add(tortue_nage(190, 140, 0.9, expr="content"))
+    S.add(tortue_nage(180, 109, 0.95, expr="content"))
     return S
 
 
@@ -130,8 +175,8 @@ def p01():
     S = Scene()
     ocean(S, "#4dabf7", "#1864ab", y_sable=700)
     S.add(algue(80, 720, 1.2), corail(700, 720, 1.2), algue(620, 720, 0.9, "#37b24d", graine=4))
-    S.add(tortue_nage(380, 380, 1.4, rot=-8, expr="content"))
-    S.add(poisson_simple(150, 220, 0.8), poisson_simple(200, 260, 0.6), poisson_simple(640, 560, 0.7, flip=True))
+    S.add(tortue_nage(351, 361, 1.85, rot=-8, expr="content"))
+    S.add(poisson_simple(101, 150, 0.8), poisson_simple(158, 185, 0.6), poisson_simple(640, 560, 0.7, flip=True))
     return S
 
 
@@ -144,18 +189,21 @@ def p02():
     S.add(chemin("M 0 300 q 25 -10 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0",
                  stroke="#d0ebff", sw=6))
     S.add(texte(620, 170, "Pfff !", 60, "#1864ab", contour="#fff"))
-    S.add(bulles_eau(260, 560, 1.4))
+    S.add(bulles_eau(163, 560, 1.4))
     S.cachette(730, 380, "poisson")
     return S
 
 
 def p03():
     S = Scene()
-    plage(S, 470, nuit_=True, lune_=560)
-    S.add(tortue_dessus(330, 640, 1.1, rot=-170, expr="concentre"))
+    rivage(S, 470, nuit_=True, lune_=560)
     for k in range(5):
-        S.add(chemin(f"M {300 - 30 + (k % 2) * 60} {500 - k * 0} l 0 0", stroke="#6d6044", sw=1))
-    S.add(g([trait(300 + (k % 2) * 60, 500 - k * 26 + 260, 300 + (k % 2) * 60 + 10, 512 - k * 26 + 260, "#6d6044", 6) for k in range(6)]))
+        for signe in (-1, 1):
+            x = 300 + k * 6 + signe * 84
+            y = 482 + k * 27
+            S.add(chemin(f"M {x} {y} q {signe * 30} 14 {signe * 48} 5",
+                         stroke="#675437", sw=8, opacity=0.7))
+    S.add(tortue_dessus(330, 640, 1.1, rot=-170, expr="concentre"))
     return S
 
 
@@ -173,7 +221,7 @@ def p04():
 
 def p05():
     S = Scene()
-    plage(S, 470, nuit_=True, lune_=400)
+    rivage(S, 470, nuit_=True, lune_=400)
     S.add(tortue_dessus(400, 600, 0.9, rot=0, expr="content"))
     S.add(ellipse(400, 760, 90, 24, "#a39470"))
     S.add(texte(400, 290, "Au revoir !", 50, "#fff3bf"))
@@ -198,22 +246,28 @@ def p06():
 def p07():
     S = Scene()
     coupe_plage(S, 420, nuit_=True)
-    S.add(lune(640, 100, 36))
+    S.camera(1.55, 400, 435)
+    S.add(lune(596, 235, 26))
     S.add(chemin("M 300 420 Q 300 640 400 650 Q 500 640 500 420 Z", "#6d6044"))
     S.add(tas_oeufs(400, 600, 8, 3, 0.9))
+    for x, y in [(367, 580), (410, 612), (428, 571)]:
+        S.add(chemin(f"M {x} {y} l 8 6 7 -8 11 5 Q {x + 15} {y + 30} {x} {y} Z",
+                     "#fff9f0", stroke="#d6c29d", sw=2))
     for x, y, r in [(360, 540, -10), (440, 520, 20), (400, 470, 0), (330, 410, -20), (470, 400, 25), (400, 360, 5)]:
         S.add(tortue_dessus(x, y, 0.3, rot=r, bebe=True, expr="rire"))
-    S.add(texte(400, 250, "Hop ! Hop !", 50, "#fff3bf"))
+    S.dessus(texte(400, 128, "Hop ! Hop !", 54, "#fff3bf"))
+    S.cachette(610, 476, "air")
     return S
 
 
 def p08():
     S = Scene()
-    plage(S, 470, nuit_=True, lune_=420)
+    rivage(S, 470, nuit_=True, lune_=420)
     S.add(fleche(400, 760, 400, 520, "#fff3bf", 7, 24))
-    r = random.Random(8)
-    for k in range(10):
-        S.add(tortue_dessus(120 + k * 62 + r.uniform(-10, 10), 560 + r.uniform(0, 200), 0.3, rot=r.uniform(-25, 25), bebe=True, expr="content"))
+    for x, y, angle in [(144, 592, 12), (213, 714, -8), (255, 548, 20), (313, 643, -12),
+                        (135, 743, 11), (482, 573, -14), (509, 710, 8), (603, 630, 6),
+                        (694, 546, -18), (666, 735, -9)]:
+        S.add(tortue_dessus(x, y, 0.32, rot=angle, bebe=True, expr="content"))
     return S
 
 
@@ -223,6 +277,9 @@ def p09():
     S.add(rect(0, 0, 800, 70, "#1b2a5c"))
     S.add(chemin("M 0 70 q 25 -10 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0",
                  stroke="#d0ebff", sw=6))
+    for x in (95, 157, 430, 589):
+        S.add(chemin(f"M {x} 78 h 32 l -55 670 h -155 Z",
+                     lineaire([(0, "#bcf4ff", 0.2), (1, "#bcf4ff", 0)])))
     for x, y, r in [(200, 250, -10), (420, 380, 5), (620, 220, -15), (330, 560, 10), (560, 620, -5)]:
         S.add(tortue_nage(x, y, 0.45, rot=r, expr="rire", couleur="#495057", peau="#6c757d"))
     S.add(bulles_eau(700, 450, 1.0))
@@ -232,13 +289,13 @@ def p09():
 
 def p10():
     S = Scene()
-    plage(S, 470)
+    rivage(S, 470)
     S.add(soleil(660, 110, 50))
     S.add(enfant(250, 760, 1.5, expr="content", bras="porte", habit="#12b886", jambes="#364fc7", coiffure="tresses",
                  objet=sac_plastique(0, -70, 0.8)))
     S.add(enfant(520, 760, 1.4, expr="sourire", bras="tient", habit="#fab005", jambes="#e8590c",
                  objet=g([rect(52, -150, 34, 44, "#868e96", rx=6)])))
-    S.add(meduse(680, 360, 0.9), sac_plastique(130, 330, 0.8))
+    S.add(meduse(685, 399, 0.76), sac_plastique(566, 399, 0.66))
     S.add(texte(400, 210, "On ramasse !", 50, "#099268", contour="#fff"))
     return S
 

@@ -72,6 +72,7 @@ def effraie(x, y, s=1.0, flip=False, expr="sourire", regard=(0, 0), dos=False, a
             m.append(cercle(px, py, 3.5, GRIS))
     else:
         m.append(ellipse(0, -90, 50, 80, "#fff9f0"))
+        m.append(plumage(ellipse(0, -90, 50, 80, "#000"), "#f5d9ab", -50, -120, 50, -10, pas_=18))
         for px, py in [(-14, -90), (16, -70), (-6, -50), (10, -110)]:
             m.append(cercle(px, py, 2.5, DORE_F))
         if ailes == "bas":
@@ -92,6 +93,8 @@ def effraie_vol(x, y, s=1.0, rot=0, expr="sourire", regard=(0, 1), serres=False)
         aile = (f"M {sgn * 20} -30 Q {sgn * 120} -110 {sgn * 250} -70 Q {sgn * 240} -50 {sgn * 250} -30 "
                 f"Q {sgn * 210} -30 {sgn * 210} -10 Q {sgn * 170} -16 {sgn * 160} 10 Q {sgn * 110} 0 {sgn * 30} 20 Z")
         m.append(chemin(aile, DORE))
+        debut, fin = (20, 250) if sgn > 0 else (-250, -20)
+        m.append(plumage(chemin(aile, "#000"), DORE, debut, -85, fin, 20, pas_=24, opacite=0.48))
         m.append(chemin(f"M {sgn * 40} 6 Q {sgn * 120} -50 {sgn * 220} -48", stroke="#fff9f0", sw=16, opacity=0.6))
         for k in range(4):
             m.append(trait(sgn * (90 + k * 36), -62 + k * 2, sgn * (100 + k * 36), -30 + k * 4, GRIS, 3))
@@ -101,8 +104,7 @@ def effraie_vol(x, y, s=1.0, rot=0, expr="sourire", regard=(0, 1), serres=False)
             m.append(trait(sgn * 14, 60, sgn * 20, 96, "#f8f9fa", 9))
             for k in (-1, 0, 1):
                 m.append(trait(sgn * 20, 96, sgn * 20 + k * 10, 108, "#868e96", 3.5))
-    head = place(g([ellipse(0, -172, 60, 54, DORE)] + _visage(expr, regard)), 0, 130, 0.8)
-    m.append(head)
+    m.append(place([ellipse(0, -172, 60, 54, DORE)] + _visage(expr, regard), 0, 130, 0.8))
     return place(m, x, y, s, rot=rot)
 
 

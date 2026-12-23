@@ -376,6 +376,10 @@ def personne(x=0, y=0, s=1.0, peau="rosee", cheveux="chatain", coiffure="longs",
         forme = "M -26 -106 Q 0 -112 26 -106 L 32 -74 Q 60 -34 66 -12 Q 0 2 -66 -12 Q -60 -34 -32 -74 Z"
         c.append(chemin(forme, cylindre(habit, 0.24, 0.78)))
         c.append(tissu(chemin(forme, "#000"), habit, -68, -112, 68, 2))
+        # Les deux côtés des plis accrochent la lumière au-dessus de l’ourlet.
+        for sens in (-1, 1):
+            c.append(place(chemin("M 15 -69 Q 23 -41 32 -14 L 43 -16 Z",
+                                  eclaircir(habit, 0.5), opacity=0.34), flip=sens < 0))
         # ourlet piqué et petit volant au bas de la robe
         c.append(couture("M -60 -18 Q 0 -4 60 -18", habit))
         if motif_robe:
@@ -419,8 +423,15 @@ def personne(x=0, y=0, s=1.0, peau="rosee", cheveux="chatain", coiffure="longs",
                 cercle(-0.5, -76, 2.8, eclaircir(habit, 0.5), stroke=fonce_h, stroke_width=1.2),
                 couture("M -38 -48 Q 0 -40 38 -48", habit),
                 rect(-38, -62, 76, 10, ceinture or _assombrir(habit, 0.75), rx=5)]
+        if not tenue:
+            # Poche plaquée avec rabat et surpiqûre, sous le bras et les objets.
+            haut += [chemin("M 10 -88 h 19 v 16 l -9 5 -10 -5 Z", _assombrir(habit, 0.86)),
+                     chemin("M 10 -88 h 19 v 6 l -9 3 -10 -3 Z", eclaircir(habit, 0.28)),
+                     couture("M 12 -80 v 7 l 8 4 7 -4 v -7", habit, 1.2)]
         if ceinture:
-            haut.append(rect(-8, -64, 16, 14, OR, rx=3))
+            haut += [rect(-8, -64, 16, 14, OR, rx=3),
+                     rect(-5, -61, 10, 8, ceinture, rx=1),
+                     trait(1, -57, 7, -57, OR, 2)]
     if c:
         m.append(corps(c))
     if not sirene:
@@ -1113,9 +1124,14 @@ def ocean(S, haut="#1c7ed6", bas="#0b4f8a", sable="#f4d58d", y_sable=660, rayons
     _cachettes_sol(S, y_sable, 20, nature="eau")
     S.add(rect(0, 0, S.w, S.h, S.degrade([haut, bas])))
     if rayons:
-        for k in range(4):
-            x0 = 80 + k * 200
-            S.add(poly([(x0, 0), (x0 + 70, 0), (x0 + 160, y_sable), (x0 + 40, y_sable)], "#ffffff", opacity=0.06))
+        # Faisceaux irréguliers qui s’estompent avec la profondeur.
+        lumiere = lineaire([(0, "#e3faff", 0.19), (1, "#e3faff", 0)])
+        for x0, largeur in ((48, 86), (149, 14), (284, 41), (458, 105), (584, 23), (710, 54)):
+            S.add(poly([(x0, 0), (x0 + largeur, 0), (x0 + largeur + 102, y_sable),
+                        (x0 + 34, y_sable)], lumiere))
+        r = random.Random(7)
+        for _ in range(35):
+            S.add(cercle(r.uniform(0, S.w), r.uniform(0, y_sable), r.uniform(1, 3), "#d3f9ff", opacity=0.44))
     S.add(chemin(f"M 0 {y_sable} Q 200 {y_sable - 30} 400 {y_sable} T 800 {y_sable - 10} L 800 800 L 0 800 Z", terrain(sable)))
     for k in range(18):
         S.add(cercle(30 + (k * 91) % 760, y_sable + 30 + (k * 47) % 110, 3, "#e8c170"))
@@ -1127,7 +1143,9 @@ def algue(x, y, s=1.0, couleur="#40c057", h=220, graine=1):
     for k in range(3):
         dx = (k - 1) * 18
         hh = h * r.uniform(0.7, 1.1)
-        m.append(chemin(f"M {dx} 0 Q {dx - 30} {-hh * 0.25} {dx} {-hh * 0.5} Q {dx + 30} {-hh * 0.75} {dx} {-hh}", stroke=couleur if k != 1 else _assombrir(couleur, 0.85), sw=14))
+        tige = f"M {dx} 0 Q {dx - 30} {-hh * 0.25} {dx} {-hh * 0.5} Q {dx + 30} {-hh * 0.75} {dx} {-hh}"
+        m.append(chemin(tige, stroke=couleur if k != 1 else _assombrir(couleur, 0.85), sw=14))
+        m.append(chemin(tige, stroke=eclaircir(couleur, 0.55), sw=3, opacity=0.65, transform="translate(-3 0)"))
     return place(m, x, y, s)
 
 

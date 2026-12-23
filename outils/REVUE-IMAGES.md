@@ -2,7 +2,7 @@
 
 Revue du 29 septembre 2026 : **86 livres, 1 426 pages et 1 234 illustrations SVG**.
 Catalogue actuel : **272 livres, 4 222 pages et 3 635 illustrations SVG**
-(cache hors ligne `v41`).
+(cache hors ligne `v43`).
 
 [Voir des exemples avant/après](revue-images-comparaison.png) ou ouvrir
 [la revue interactive](revue-images.html).
@@ -1179,3 +1179,41 @@ identiques. Contrôle rapproché de la pièce de Papi Jo et du prince
 grenouille. Les doigts ont leur propre zone réservée pour conserver les
 cachettes au sol. Deux générations identiques, aucune petite bête manquante,
 aucune erreur de vérification, 87 tests JavaScript et 11 tests Python réussis.
+
+## Retouche du 22 décembre 2026 — Les bébés tortues de mer
+
+Les plaques des carapaces ont un liseré clair et les nageoires sont tachetées.
+Les traces restent derrière la tortue, la flèche vers la mer est dégagée et
+le sac flotte dans l’eau près de la méduse. Le gros plan sur le nid révèle
+les coquilles brisées. Des rides sur la mer, des coquillages sur la plage
+et des rayons sous l’eau complètent les décors.
+
+Comparaison des 12 images avant et après retouche dans Inkscape. Après
+régénération complète, seules leurs empreintes changent. Les 3 635 SVG
+passent la vérification sans erreur et les 87 tests JavaScript réussissent.
+Le cache hors ligne passe à `v42`.
+
+## Ajout du 22 décembre 2026 — détails des illustrations des neuf rayons
+
+Après la retouche des tortues, cette passe commune change 3 416 empreintes
+dans les 272 livres. Le catalogue conserve ses 4 222 pages et ses 3 635 SVG.
+Le cache hors ligne passe à `v43`.
+
+- Visages et vêtements — iris et reflets proportionnés aux yeux, langue
+  contenue dans le sourire, poches cousues, boucles de ceinture et plis
+  des robes. Le pelage forme des mèches et les plumes se chevauchent.
+- Décors — cirrus effilés, nuages au contour continu, étoiles scintillantes,
+  feuilles par paires, joints du parquet décalés, embrasses de rideaux et
+  veinage des tables. Les reflets suivent la couleur des sols et des nuages.
+- Animaux — plis des oreilles de l’éléphant, fourrure du kangourou, plumage
+  de l’effraie, écailles et crête du caméléon, mouchetures de la baleine et
+  ventouses du poulpe. Les fonds marins, la savane et la banquise gagnent
+  des détails adaptés à leur milieu.
+
+Comparaison automatique dans Chromium à 220 × 220 pixels. Dans chaque livre,
+au moins une illustration change visiblement. Sur les 3 416 paires, neuf
+restent sous le seuil de cinq niveaux de gris à cette taille. Revue visuelle
+de planches des neuf rayons, puis contrôle ciblé des scènes de nuit, de
+Petit Nuage, des arbres et des animaux. Deux générations complètes donnent
+les mêmes empreintes. Aucune petite bête manquante, aucune erreur de
+vérification, 87 tests JavaScript et 11 tests Python réussis.

@@ -41,6 +41,10 @@ def baleine(x, y, s=1.0, flip=False, rot=0, expr="sourire", couleur=DOS, gueule=
         corps = ("M 310 -14 Q 296 -64 220 -72 Q 60 -94 -80 -66 Q -200 -40 -280 -8 L -280 8 "
                  "Q -180 30 -40 52 Q 120 70 250 40 Q 312 20 310 -14 Z")
     m.append(chemin(corps, couleur))
+    # Éclat de la peau mouillée sur le dos et mouchetures de la queue.
+    m.append(chemin("M -173 -34 Q -39 -80 115 -69 Q -32 -71 -173 -34 Z", "#d0ebff", opacity=0.38))
+    for px, py in [(-357, -41), (-343, -29), (-336, -14), (-360, 38), (-347, 26), (-330, 14)]:
+        m.append(ellipse(px, py, 6, 3, CLAIR, rot=30 if py < 0 else -30, opacity=0.65))
     # ventre clair et sillons de la gorge
     cid = uid("bl")
     m.append(el("clipPath", chemin(corps, "#000"), id=cid))

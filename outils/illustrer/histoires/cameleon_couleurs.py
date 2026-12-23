@@ -43,12 +43,20 @@ def cameleon(x, y, s=1.0, flip=False, rot=0, corps=VERT, bandes="#94d82d", ventr
     deco = [ellipse(0, -40, 130, 26, ventre)]
     for k in range(6):
         deco.append(chemin(f"M {-90 + k * 36} -150 Q {-80 + k * 36} -100 {-96 + k * 36} -50", stroke=bandes, sw=12))
+    # Petites écailles le long des bandes, découpées par le contour du dos.
+    for i in range(5):
+        for j in range(4):
+            deco.append(cercle(-72 + 36 * i + (j % 2) * 5, -130 + 17 * j, 4,
+                               eclaircir(corps, 0.52), opacity=0.78))
     m.append(g(deco, clip_path=f"url(#{cid})"))
     if gonfle:
         m.insert(3, chemin("M -110 -120 Q 0 -230 100 -130", stroke=fonce, sw=16))
-    # crête
-    for k in range(8):
-        m.append(poly([(-100 + k * 26, -150 + (k - 4) ** 2 * 0.4), (-88 + k * 26, -168 + (k - 4) ** 2 * 0.4), (-76 + k * 26, -150 + (k - 4) ** 2 * 0.4)], fonce))
+    # La crête épouse le dos, y compris quand le caméléon se gonfle.
+    hauteurs = (-141, -160, -173, -181, -184, -181, -170, -155) if gonfle else (
+        -122, -139, -151, -157, -160, -159, -155, -146)
+    for k, hauteur in enumerate(hauteurs):
+        px = -91 + k * 24
+        m.insert(0, poly([(px - 14, hauteur + 21), (px, hauteur - 14), (px + 14, hauteur + 21)], fonce))
     # tête avec casque
     m.append(chemin("M 80 -150 Q 110 -200 150 -170 Q 200 -150 200 -110 Q 190 -76 140 -74 Q 96 -76 80 -110 Z", corps))
     m.append(chemin("M 82 -150 Q 120 -210 150 -172", stroke=fonce, sw=6))

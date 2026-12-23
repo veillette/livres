@@ -774,6 +774,9 @@ def details_ciel(S, haut, bas, moment):
             m.append(cercle(n(x), n(y), n(r.uniform(0.7, 1.7) * e), "#ffffff", opacity=round(r.uniform(0.25, 0.7), 2)))
         for _ in range(4):
             x, y, k = r.uniform(30, S.w - 30), r.uniform(20, S.h * 0.4), r.uniform(4, 7) * e
+            m.append(chemin(f"M {n(x)} {n(y - 3*k)} q {n(k/4)} {n(3*k)} {n(2*k)} {n(3*k)} "
+                            f"q {n(-2*k)} 0 {n(-2*k)} {n(3*k)} q 0 {n(-3*k)} {n(-2*k)} {n(-3*k)} "
+                            f"q {n(2*k)} 0 {n(2*k)} {n(-3*k)}", "#fff9db", opacity=0.52))
             m.append(chemin(f"M {n(x - k)} {n(y)} H {n(x + k)} M {n(x)} {n(y - k)} V {n(y + k)}", stroke="#ffffff", sw=1.2 * e, opacity=0.55))
             m.append(cercle(n(x), n(y), n(1.6 * e), "#ffffff", opacity=0.85))
     else:
@@ -781,10 +784,13 @@ def details_ciel(S, haut, bas, moment):
         for k in range(3):
             x, y = (k + r.uniform(0.15, 0.85)) * S.w / 3, r.uniform(0.05, 0.24) * S.h
             L = r.uniform(110, 190) * e
-            for j in range(3):
-                dx, dy = r.uniform(-0.3, 0.3) * L, (j - 1) * 7 * e
-                m.append(ellipse(n(x + dx), n(y + dy), n(L * r.uniform(0.35, 0.6)), n(r.uniform(3.5, 6) * e), voile,
-                                 opacity=round(r.uniform(0.3, 0.5), 2), rot=-4))
+            # Cirrus effilés en mèches, plus épais au vent.
+            m.append(place([
+                chemin("M -96 8 Q -59 4 -36 -6 Q -20 -14 -3 -10 Q 12 -21 40 -15 L 86 -16 "
+                       "Q 58 -13 30 -7 Q -20 5 -96 8 Z", voile, opacity=0.54),
+                chemin("M -57 13 Q -26 4 5 3 Q 46 0 95 -11 Q 55 4 11 7 Z", voile, opacity=0.38),
+                chemin("M -76 0 Q -35 -20 5 -19 Q -27 -16 -42 -8 Z", voile, opacity=0.32)
+            ], x, y, L / 165, flip=k == 1, rot=-4))
     S.add(sans_relief(m))
 
 
@@ -1222,10 +1228,10 @@ def nuit(S, haut="#1c2a52", bas="#4c5b9a"):
 
 
 def nuage(x, y, s=1.0, couleur="#ffffff", ombre=None, opacity=None):
-    forme = (
-        cercle(-55, 10, 38, couleur) + cercle(-15, -18, 50, couleur) + cercle(40, -8, 42, couleur)
-        + cercle(78, 18, 30, couleur) + rect(-95, 5, 200, 50, couleur, rx=25)
-    )
+    # Une silhouette continue évite les coutures entre les lobes du nuage.
+    forme = chemin("M -73 55 C -111 51 -99 -3 -84 -6 Q -78 -33 -58 -28 "
+                   "C -44 -83 17 -79 30 -46 Q 76 -58 82 -12 C 116 -8 119 47 85 49 "
+                   "Q 61 58 35 52 Q 5 61 -26 53 Q -43 58 -73 55 Z", couleur)
     m = []
     if ombre:
         m.append(g(forme.replace(f'fill="{couleur}"', f'fill="{ombre}"'), "translate(0 8)"))
@@ -1233,8 +1239,32 @@ def nuage(x, y, s=1.0, couleur="#ffffff", ombre=None, opacity=None):
     # modelé : dessus éclairé, ventre du nuage dans l'ombre
     modele = lineaire([(0, "#ffffff", 0.5), (0.4, "#ffffff", 0), (0.62, "#1c2a52", 0), (1, "#1c2a52", 0.16)], 0, -68, 0, 55, espace="userSpaceOnUse")
     m.append(forme.replace(f'fill="{couleur}"', f'fill="{modele}"'))
-    m.append(ellipse(-22, -46, 22, 9, "#ffffff", opacity=0.55, rot=-12))
+    m.append(chemin("M -54 -14 Q -43 -65 -6 -58 Q -36 -53 -54 -14 "
+                    "M 15 -19 Q 54 -66 72 -12 Q 52 -44 15 -19", eclaircir(couleur, 0.45), opacity=0.62))
+    m.append(chemin("M -83 20 Q -69 -12 -44 -5 Q -62 -5 -83 20 "
+                    "M 53 13 Q 69 -10 94 10 Q 72 -1 53 13", "#829ab7", opacity=0.24))
     return place(g(m, opacity=opacity), x, y, s)
+
+
+def _rameaux(x, y, rayon, couleur):
+    """Feuilles en amande, par paires sur les bords de la couronne."""
+    paire = "q -17 0 -17 -13 q 15 0 17 13 q 2 -17 17 -17 q -1 14 -17 17 Z"
+    echelle = min(rayon / 90, 1.1)
+    if echelle <= 0:
+        return ""
+    distance = rayon / (90 * echelle)
+    clairs = [(-43, -23), (-11, -63), (39, -38)]
+    sombres = [(-50, 38), (16, 57), (60, 12)]
+    if rayon > 130:
+        clairs += [(-39, -54), (17, -60), (-12, -17)]
+        sombres += [(-18, 51), (44, 42), (18, 15)]
+
+    def rangee(points, teinte, opacite):
+        d = " ".join(f"M {n(u * distance)} {n(v * distance)} {paire}" for u, v in points)
+        return chemin(d, teinte, opacity=opacite)
+
+    return place([rangee(clairs, eclaircir(couleur, 0.54), 0.64),
+                  rangee(sombres, _assombrir(couleur, 0.63), 0.46)], x, y, echelle)
 
 
 def arbre(x, y, s=1.0, feuillage="#51cf66", feuillage2="#40c057", tronc="#8d5524", fruits=None):
@@ -1254,6 +1284,10 @@ def arbre(x, y, s=1.0, feuillage="#51cf66", feuillage2="#40c057", tronc="#8d5524
     # ombre portée de la couronne sur elle-même et touches de feuilles
     m.append(ombrage(g([cercle(cx, cy, rr, "#000") for cx, cy, rr, _ in couronne]),
                      sombre=[(30, -132, 110, 40)], clair=[(-30, -250, 34, 18, -20)], opacite=0.14))
+    for cx, cy, rr, c in couronne:
+        m.append(_rameaux(cx, cy, rr, c))
+    m.append(chemin("M -4 -83 C -12 -70 3 -55 4 -73 Q 3 -84 -4 -83 Z M -3 -77 q 4 6 1 9",
+                    stroke=fonce, sw=2, opacity=0.65))
     feuilles = _assombrir(feuillage, 0.78)
     touffe = "q 3 -7 8 -4 q 4 -6 9 -1"
     m.append(chemin(" ".join(f"M {fx} {fy} {touffe}" for fx, fy in ((-50, -190), (16, -226), (34, -180), (-80, -146), (60, -140), (-16, -160), (-30, -124), (40, -118))),
@@ -1638,8 +1672,8 @@ def feuillage(boules, opacite=None):
     m = [cercle(x, y, r, volume(c, 0.28, 0.72)) for x, y, r, c in boules]
     m.append(ombrage(g([cercle(x, y, r, "#000") for x, y, r, _ in boules]),
                      sombre=[(x + r * 0.3, y + r * 0.75, r * 0.95, r * 0.4) for x, y, r, _ in boules], opacite=0.1))
-    touffe = "q 4 -9 10 -5 q 5 -8 11 -1"
     for x, y, r, c in boules:
+        m.append(_rameaux(x, y, r, c))
         k = r / 90
         m.append(chemin(" ".join(f"M {n(x + dx * r)} {n(y + dy * r)} q {n(4 * k)} {n(-9 * k)} {n(10 * k)} {n(-5 * k)} q {n(5 * k)} {n(-8 * k)} {n(11 * k)} {n(-1 * k)}"
                                  for dx, dy in [(-0.45, 0.05), (0.15, -0.35), (0.05, 0.4), (-0.15, -0.6)]),
@@ -1844,10 +1878,17 @@ def interieur(S, mur="#fff4e6", plancher="#e8c39e", y=560, papier=None, plinthe=
     h = S.h - y
     for k in range(1, 6):
         yy = y + h * (k / 6) ** 1.35
-        S.add(trait(0, n(yy), S.w, n(yy), "#000", 2, opacity=0.06))
+        S.add(trait(0, n(yy), S.w, n(yy), "#000", 2, opacity=0.12))
+        S.add(trait(0, yy + 2, S.w, yy + 2, eclaircir(plancher, 0.35), 1.5, opacity=0.42))
     mx, e = S.w / 2, S.w / 800
-    d = " ".join(f"M {n(mx + i * 70 * e)} {y} L {n(mx + i * 70 * e * 2.4)} {S.h}" for i in range(-7, 8))
-    S.add(chemin(d, stroke="#000", sw=1.5, opacity=0.05))
+    # Joints en quinconce entre les lames, avec le même point de fuite.
+    joints = []
+    for rang in range(6):
+        a, b = (rang / 6) ** 1.35, ((rang + 1) / 6) ** 1.35
+        for i in range(-3, 4):
+            dx = (i * 160 + (rang % 2) * 80) * e
+            joints.append(f"M {n(mx + dx * (1 + 1.4*a))} {n(y + h*a)} L {n(mx + dx * (1 + 1.4*b))} {n(y + h*b)}")
+    S.add(chemin(" ".join(joints), stroke="#000", sw=2, opacity=0.13))
     details_interieur(S, mur, plancher, y)
     S.add(rect(0, y, S.w, 18 * e + 6, lineaire([(0, "#000", 0.16), (1, "#000", 0)])))
     S.add(rect(0, y - 14, S.w, 16, plinthe))
@@ -2013,6 +2054,15 @@ def fenetre(x, y, w=160, h=150, dehors="#a5d8ff", cadre="#ffffff", nuit_=False, 
         m.append(chemin(f"M {x - 6} {y - 10} Q {x - 10} {y + h / 2} {x - 4} {y + h + 18} M {x + 10} {y - 10} Q {x + 2} {y + h / 2} {x + 12} {y + h + 18} "
                         f"M {x + w + 6} {y - 10} Q {x + w + 10} {y + h / 2} {x + w + 4} {y + h + 18} M {x + w - 10} {y - 10} Q {x + w - 2} {y + h / 2} {x + w - 12} {y + h + 18}",
                         stroke=fonce, sw=2.5, opacity=0.5))
+        # Embrasses et galon suivent les deux pans du rideau.
+        for bord, sens in ((x, 1), (x + w, -1)):
+            m.append(place([chemin("M -15 0 Q 0 7 15 0", stroke=fonce, sw=9),
+                            chemin("M -15 -2 Q 0 5 15 -2", stroke=eclaircir(rideaux, 0.5), sw=3),
+                            chemin("M 12 5 q 9 13 3 23", stroke=fonce, sw=3),
+                            chemin("M 15 23 l -7 14 q 8 4 14 0 Z", fonce)],
+                           bord, y + h / 2, flip=sens < 0))
+            m.append(trait(bord - 16 * sens, y + h + 11, bord + 24 * sens, y + h + 11,
+                           eclaircir(rideaux, 0.55), 3))
         m.append(rect(x - 30, y - 22, w + 60, 12, cylindre("#adb5bd", 0.4, 0.75, vertical=True), rx=6))
     return g(m)
 
@@ -2038,6 +2088,17 @@ def table(x, y, w=260, h=130, couleur="#c68642", nappe=None):
          rect(x - w / 2 + 6, y - h + 4, w - 12, 10, "#000", opacity=0.15),
          rect(x - w / 2, y - h - 18, w, 22, lineaire([(0, eclaircir(couleur, 0.3)), (0.35, couleur), (1, _assombrir(couleur, 0.75))]) if _rvb(couleur) else couleur, rx=6),
          trait(x - w / 2 + 8, y - h - 15, x + w / 2 - 8, y - h - 15, eclaircir(couleur, 0.5), 2, opacity=0.7)]
+    if not nappe and w >= 100:
+        # Fil du bois sur la tranche et chevilles au sommet des pieds.
+        for cote in (-1, 1):
+            px = x + cote * (w / 2 - 22)
+            m.append(cercle(px, y - h - 6, 3.5, _assombrir(couleur, 0.62)))
+        nb = math.ceil((w - 60) / 160)
+        pas = (w - 60) / nb
+        veine = chemin("M -38 0 Q -18 -5 0 0 T 38 0 M -3 0 q 7 -6 15 0 q -8 5 -15 0",
+                       stroke=_assombrir(couleur, 0.6), sw=1.5, opacity=0.5)
+        for i in range(nb):
+            m.append(place(veine, x + (i - (nb - 1) / 2) * pas, y - h - 7, pas / 80, flip=i % 2, sy=1))
     if nappe:
         m.append(chemin(f"M {x - w / 2 - 10} {y - h - 20} L {x + w / 2 + 10} {y - h - 20} L {x + w / 2 + 16} {y - h + 30} L {x - w / 2 - 16} {y - h + 30} Z",
                         lineaire([(0, nappe), (1, _assombrir(nappe, 0.88))]) if _rvb(nappe) else nappe))
@@ -2260,6 +2321,10 @@ def pelage(forme, c, cx, cy, rx, ry, nb=36, graine=1, long=8, r_min=0.0, eviter=
         cour = r.uniform(-0.3, 0.3) * lg
         d = (f"M {n(px)} {n(py)} q {n(dx * lg * 0.5 - dy * cour)} {n(dy * lg * 0.5 + dx * cour)} "
              f"{n(dx * lg)} {n(dy * lg)}")
+        # Une seconde pointe plus courte pour les mèches du bord.
+        if ox * ox + oy * oy > 0.55:
+            d += (f" M {n(px - dy * sw * 1.8)} {n(py + dx * sw * 1.8)}"
+                  f" l {n(dx * lg * 0.62 + dy * sw)} {n(dy * lg * 0.62 - dx * sw)}")
         (clairs if (ox + oy < -0.6 and r.random() < 0.6) else fonces).append(d)
     m = []
     if fonces:
@@ -2278,7 +2343,9 @@ def plumage(forme, c, x0, y0, x1, y1, pas_=14, opacite=0.32):
         while xx < x1 + pas_:
             arcs.append(f"M {n(xx - pas_ / 2)} {n(yy)} q {n(pas_ / 2)} {n(pas_ * 0.6)} {n(pas_)} 0")
             xx += pas_
-    return _decoupe(chemin(" ".join(arcs), stroke=_assombrir(c, 0.72), sw=1.5, opacity=opacite), forme)
+    d = " ".join(arcs)
+    return _decoupe([g(chemin(d, stroke=eclaircir(c, 0.65), sw=1.6, opacity=opacite), "translate(0 -1.7)"),
+                     chemin(d, stroke=_assombrir(c, 0.65), sw=1.5, opacity=opacite)], forme)
 
 
 def ecailles_peau(forme, c, cx, cy, rx, ry, nb=14, graine=1, r=3.2):
@@ -2539,12 +2606,15 @@ def oeil(x, y, style="normal", regard=(0, 0), sclere=False, taille=1.0, paupiere
             facteur = 5.5 * t * k / distance
             dx, dy = dx * facteur, dy * facteur
         m.append(cercle(x, y, 12 * t * k, "#fff", stroke=ENCRE, stroke_width=1.5))
-        m.append(cercle(x + dx * 4, y + dy * 4, 6.5 * t * k, ENCRE))
-        m.append(cercle(x + dx * 4 + 2, y + dy * 4 - 2.5, 2 * t, "#fff"))
-    else:
-        m.append(ellipse(x + dx * 3, y + dy * 3, 6.5 * t * k, 8.5 * t * k, ENCRE))
-        m.append(cercle(x + dx * 3 + 2, y + dy * 3 - 3, 2.2 * t * k, "#fff"))
-        m.append(cercle(x + dx * 3 - 2.2 * t, y + dy * 3 + 3.6 * t, 1.1 * t * k, "#fff", opacity=0.75))
+    # Iris sombre, pupille et deux reflets qui suivent aussi la taille de l’œil.
+    px, py = x + dx * (4 if sclere else 3), y + dy * (4 if sclere else 3)
+    e = t * k
+    ry = 6.5 if sclere else 8.5
+    m.append(ellipse(px, py, 6.5 * e, ry * e, ENCRE))
+    m.append(ellipse(px, py + 0.6 * e, 5.3 * e, (ry - 1.4) * e, "#735045"))
+    m.append(ellipse(px, py - 0.6 * e, 4.5 * e, (ry - 2.4) * e, "#231d30"))
+    m.append(cercle(px + 2 * e, py - ry * 0.38 * e, 2.2 * e, "#fff"))
+    m.append(cercle(px - 2.2 * e, py + ry * 0.42 * e, 1.1 * e, "#fff", opacity=0.78))
     return "".join(m)
 
 
@@ -2567,8 +2637,10 @@ def bouche(x, y, style="sourire", l=1.0):
     if style == "petit_sourire":
         return chemin(f"M {n(x - 7 * L)} {y + 1} Q {x} {y + 7} {n(x + 7 * L)} {y + 1}", stroke=ENCRE, sw=3.5)
     if style == "ouverte":
-        return (chemin(f"M {n(x - 13 * L)} {y - 2} Q {x} {y + 22} {n(x + 13 * L)} {y - 2} Z", ROUGE_BOUCHE, stroke=ENCRE, sw=3)
-                + ellipse(x, y + 9, 6 * L, 3.5, "#ff8787"))
+        # La langue reste à l’intérieur du sourire, même sur les petits visages.
+        return place([chemin("M -13 -2 H 13 Q 0 23 -13 -2 Z", ROUGE_BOUCHE),
+                      chemin("M -8 6 Q 0 1 8 6 Q 0 15 -8 6 Z", "#ff8787"),
+                      chemin("M -13 -2 H 13 Q 0 23 -13 -2 Z", stroke=ENCRE, sw=3)], x, y, L, sy=1)
     if style == "triste":
         return chemin(f"M {n(x - 11 * L)} {y + 7} Q {x} {y - 4} {n(x + 11 * L)} {y + 7}", stroke=ENCRE, sw=3.8)
     if style == "boude":

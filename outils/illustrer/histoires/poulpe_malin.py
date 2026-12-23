@@ -45,7 +45,9 @@ def _bras(x0, y0, angle, L, courbe, couleur, ventouses=True, ep=22, k=0):
             L2 = math.hypot(dx, dy) or 1
             nx, ny = -dy / L2, dx / L2
             w = ep * (1 - i / 16)
-            m.append(cercle(xa + nx * w * 0.35, ya + ny * w * 0.35, w * 0.22, "#ffe3e3"))
+            vx, vy = xa + nx * w * 0.35, ya + ny * w * 0.35
+            m.append(cercle(vx, vy, w * 0.24, "#ffe3e3"))
+            m.append(cercle(vx, vy, w * 0.12, _assombrir(couleur, 0.75)))
     return m
 
 
@@ -68,7 +70,8 @@ def poulpe_(x, y, s=1.0, rot=0, couleur=PEAU, expr="sourire", regard=(0, 0), pos
         for k in range(8):
             a = 90 + (k - 3.5) * 18
             m += _bras(0, 60, a, 110, (k - 3.5) * 30, couleur if k % 2 else fonce, ep=20)
-    m.append(ellipse(0, -20, 74, 96, couleur))
+    m.append(ellipse(0, -20, 74, 96, volume(couleur, 0.32, 0.76)))
+    m.append(ecailles_peau(ellipse(0, -20, 74, 96, "#000"), couleur, 0, -49, 71, 66, nb=32))
     m.append(ellipse(-24, -60, 22, 34, eclaircir(couleur, 0.25), opacity=0.6))
     if texture:
         r = random.Random(4)

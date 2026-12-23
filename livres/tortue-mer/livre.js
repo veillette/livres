@@ -17,7 +17,7 @@ Bibliotheque.ajouter({
 
     {
       image: "images/01-dans-la-mer.svg",
-      description: "Une tortue de mer nage au-dessus des algues et des coraux ; de petits poissons passent.",
+      description: "Vue de près, une tortue de mer à la carapace brune bordée de clair nage au-dessus des algues et des coraux ; de petits poissons passent.",
       texte: "Dans la mer chaude nage une grande tortue. Ses pattes sont des nageoires, plates comme des rames. Elle ne peut pas rentrer sa tête dans sa carapace, comme la tortue du jardin.",
     },
     {
@@ -27,7 +27,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/03-la-plage.svg",
-      description: "La nuit, sous la lune, la tortue sort de l'eau et rampe sur le sable de la plage.",
+      description: "La nuit, sous la lune, la tortue sort de l'eau et laisse deux rangées de traces dans le sable derrière elle.",
       texte: "Une nuit, la tortue sort de la mer. Elle revient sur la plage où elle est née, il y a très longtemps. Sur le sable, elle avance lentement, lourdement.",
     },
     {
@@ -47,7 +47,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/07-l-eclosion.svg",
-      description: "La nuit, les bébés tortues sortent de leurs œufs et remontent tous ensemble à la surface du sable.",
+      description: "Gros plan de nuit sur le nid. Au-dessus des coquilles brisées, les bébés tortues remontent ensemble à la surface du sable.",
       texte: "Une nuit, crac, crac, les œufs s'ouvrent ! Les bébés tortues grimpent les uns sur les autres et sortent du sable tous ensemble.",
     },
     {
@@ -57,7 +57,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/09-dans-les-vagues.svg",
-      description: "Sous l'eau, les petites tortues nagent vers le large.",
+      description: "Sous l’eau, les petites tortues nagent vers le large dans les rayons de lune.",
       texte: "Plouf ! Les petites tortues nagent, nagent vers le large. Elles grandiront dans l'océan… et dans vingt ou trente ans, les femelles reviendront pondre sur cette plage.",
     },
     {

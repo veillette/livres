@@ -76,7 +76,9 @@ def elephant(x, y, s=1.0, flip=False, expr="sourire", trompe="bas", bebe=False, 
     # oreille (devant la tête), qui peut s'écarter comme un éventail
     oreille_d = "M 120 -330 Q 30 -350 26 -260 Q 22 -170 90 -150 Q 110 -160 112 -190 Q 140 -230 120 -330 Z"
     dedans = "M 110 -316 Q 44 -330 40 -260 Q 38 -190 88 -168 Q 102 -180 100 -200 Q 124 -236 110 -316 Z"
-    T.append(g([chemin(oreille_d, c), chemin(dedans, "#f3c4c4", opacity=0.5)],
+    T.append(g([chemin(oreille_d, c), chemin(dedans, "#f3c4c4", opacity=0.5),
+                chemin("M 105 -265 Q 82 -288 59 -282 M 103 -261 Q 70 -264 57 -236 "
+                       "M 100 -256 Q 76 -236 86 -200", stroke=fonce, sw=3, opacity=0.55)],
                transform=f"rotate({-oreille} 112 -260)" if oreille else None))
     T.append(oeil(172, -272, ys, regard, taille=1.0))
     T.append(joue(190, -232, 1.0))

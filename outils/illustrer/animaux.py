@@ -98,6 +98,7 @@ def acacia(x, y, s=1.0, feuillage="#82c91e", feuillage2="#74b816", tronc="#7c4a1
 def savane(S, y=560, haut="#74c0fc", bas="#fff3bf", sol_c="#f4d58d", graine=2, arbres=True):
     """Savane africaine : ciel chaud, herbe sèche, acacias au loin."""
     S.add(rect(0, 0, S.w, S.h, S.degrade([haut, bas])))
+    details_ciel(S, haut, bas, "jour")
     # trois plans : collines lointaines fondues dans la brume, plaine, sol
     S.add(chemin(f"M 0 {y - 70} Q 120 {y - 150} 260 {y - 96} Q 420 {y - 40} 560 {y - 120} Q 680 {y - 170} 800 {y - 90} L 800 {y} L 0 {y} Z",
                  melange("#e9d8a6", bas, 0.5), opacity=0.7))
@@ -111,6 +112,9 @@ def savane(S, y=560, haut="#74c0fc", bas="#fff3bf", sol_c="#f4d58d", graine=2, a
         x, yy = r.uniform(10, 790), r.uniform(y + 20, 790)
         # herbes sèches plus grandes et plus contrastées au premier plan
         k = 0.6 + 0.9 * (yy - y) / max(800 - y, 1)
+        if k > 1:
+            S.add(place(chemin("M 0 -19 Q -11 -25 -8 -33 Q -3 -31 0 -25 Q 2 -34 8 -35 Q 10 -24 0 -19 Z",
+                               "#cc8a31", opacity=0.85), x, yy, k))
         S.add(chemin(f"M {n(x - 8 * k)} {n(yy)} L {n(x - 12 * k)} {n(yy - 20 * k)} M {n(x)} {n(yy)} L {n(x)} {n(yy - 26 * k)} M {n(x + 8 * k)} {n(yy)} L {n(x + 13 * k)} {n(yy - 19 * k)}",
                      stroke=melange("#e9c46a", "#b07d2b", min(k - 0.5, 1)), sw=3.5 * k ** 0.5))
 
@@ -128,6 +132,10 @@ def banquise(S, y=520, haut="#a5d8ff", bas="#e7f5ff", mer=True, nuit_=False, gra
     if mer:
         mer_c = "#1c7ed6" if not nuit_ else "#1b2a5c"
         S.add(rect(0, y - 44, 800, 60, lineaire([eclaircir(mer_c, 0.3), mer_c, _assombrir(mer_c, 0.8)])))
+        for x, dy, k in [(28, 25, 0.6), (193, 17, 0.9), (504, 26, 0.56), (684, 12, 1)]:
+            S.add(place([chemin("M -52 0 L -39 -9 L 25 -12 L 52 -2 L 34 5 L -30 6 Z", glace_loin),
+                         chemin("M -52 0 L -39 -9 L 25 -12 L 52 -2 L -12 1 Z", "#fff", opacity=0.76),
+                         trait(-28, 11, 39, 9, glace_loin, 3, opacity=0.56)], x, y - 44 + dy, k))
     blanc = "#f8f9fa" if not nuit_ else "#bac8ff"
     ombre_ = "#d0ebff" if not nuit_ else "#91a7ff"
     S.add(chemin(f"M 0 {y} Q 200 {y - 14} 400 {y} T 800 {y - 4} L 800 800 L 0 800 Z", lineaire([(0, blanc), (0.5, blanc), (1, ombre_)])))

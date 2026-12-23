@@ -89,7 +89,7 @@ voiture ou en vacances : ouvrir avant de partir les livres qu'on emporte).
 - Dans la bibliothèque, une couverture n'est chargée et dessinée qu'en
   approchant de l'écran (`loading="lazy"`, `content-visibility`).
 - **Après l'ajout d'un livre ou la modification d'images**, augmenter `VERSION`
-  en haut de `sw.js` (aujourd'hui `"v41"`, donc `"v41"` → `"v42"`) pour que le
+  en haut de `sw.js` (aujourd'hui `"v43"`, donc `"v43"` → `"v44"`) pour que le
   nouveau livre et les nouvelles images soient aussi disponibles hors ligne.
   Les fichiers inchangés sont seulement revalidés, pas re-téléchargés.
 - Sur `localhost`, tout est demandé au réseau d'abord : les images régénérées
@@ -266,8 +266,8 @@ générées par un petit outil Python, sans aucune dépendance, dans
   petite ombre au sol, une tête légèrement penchée selon l'expression et des
   textures : pelage (`pelage()`), rayures du chat, taches de la grenouille,
   plis de l'éléphant ; queues et grandes oreilles qui suivent l'humeur ;
-  trame du tissu (`tissu()`), coutures (`couture()`), boutons, semelles,
-  sourcils, boucles et tresses entrelacées ; plumes (`plumage()`) des oiseaux et
+  trame du tissu (`tissu()`), coutures (`couture()`), poches, boutons, semelles,
+  iris et reflets, sourcils, boucles et tresses entrelacées ; plumes (`plumage()`) des oiseaux et
   écailles du dragon, peau grenue (`ecailles_peau()`) de la tortue ; les paramètres
   `pas=` (`"marche"`, `"pointe"`, `"saute"`), `penche=` (degrés) et `ombre=`
   permettent de les régler. Un livre qui dessine de vraies ombres portées
@@ -282,10 +282,10 @@ générées par un petit outil Python, sans aucune dépendance, dans
   fabriquent des dégradés partagés (identifiant tiré de la définition, ajoutés
   aux `<defs>` de la page qui les emploie). Ciel avec brume d'horizon, sol plus
   sombre et texturé au premier plan, collines précédées d'une chaîne lointaine
-  à demi fondue dans le ciel (trois plans), arbres, sapins, maisons (tuiles,
+  à demi fondue dans le ciel (trois plans), arbres aux feuilles par paires, sapins, maisons (tuiles,
   bardage, linteaux, appuis, ombre sous le toit), châteaux (pierres, tuiles),
-  montagnes (`pic()`, versant à l'ombre), intérieurs (parquet en perspective,
-  pénombre des coins), fenêtres, portes et meubles en relief ;
+  montagnes (`pic()`, versant à l'ombre), intérieurs (parquet à joints décalés,
+  embrasses de rideaux, pénombre des coins), fenêtres, portes et meubles en relief ;
 - détails des arrière-plans, posés d'office par les décors partagés :
   nuages d'altitude effilochés le jour et le soir, poussière d'étoiles la
   nuit (`details_ciel()`) ; vergers, lignes de champs et haies sur les

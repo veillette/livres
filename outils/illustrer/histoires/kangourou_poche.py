@@ -43,6 +43,7 @@ def kangourou(x, y, s=1.0, flip=False, expr="sourire", regard=(1, 0), petit=None
         m.append(ellipse(-20, -66, 52, 44, c, rot=-20))
     # corps
     m.append(ellipse(14, -150, 52, 96, c, rot=18))
+    m.append(pelage(ellipse(14, -150, 52, 96, "#000", rot=18), c, 14, -150, 59, 96, nb=64, long=11, sw=2.5))
     m.append(ellipse(30, -132, 30, 66, CLAIR, rot=18))
     # poche
     m.append(chemin("M 6 -120 Q 30 -96 66 -128", stroke=fonce, sw=5))
@@ -89,6 +90,7 @@ def kangourou_saut(x, y, s=1.0, flip=False, rot=0, expr="rire", regard=(1, 0), c
          chemin("M -186 80 L -262 96", stroke=fonce, sw=16),
          ellipse(-50, 14, 52, 38, c, rot=20),
          ellipse(10, 0, 96, 50, c, rot=-12),
+         pelage(ellipse(10, 0, 96, 50, "#000", rot=-12), c, 10, 0, 96, 55, nb=64, long=11, sw=2.5),
          ellipse(24, 18, 62, 24, CLAIR, rot=-12),
          chemin("M 70 20 Q 96 40 104 60", stroke=c, sw=12) + cercle(104, 62, 8, fonce)]
     if not sans_tete:

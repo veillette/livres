@@ -79,10 +79,18 @@ class TestDessin(unittest.TestCase):
 
     def test_pupille(self):
         for style in ("normal", "grand", "bas"):
-            svg = base.oeil(0, 0, style, (1, 1), True, 0.84)
-            blanc, pupille, reflet = ElementTree.fromstring(base.g(svg))
-            distance = math.hypot(float(pupille.get("cx")), float(pupille.get("cy")))
-            self.assertLessEqual(distance + float(pupille.get("r")), float(blanc.get("r")) + 0.15)
+            for taille in (0.4, 0.84, 1.5):
+                svg = base.oeil(0, 0, style, (1, 1), True, taille)
+                blanc, bord, iris, pupille, *reflets = ElementTree.fromstring(base.g(svg))
+                self.assertEqual(len(reflets), 2)
+                for forme in (bord, iris, pupille, *reflets):
+                    distance = math.hypot(float(forme.get("cx")), float(forme.get("cy")))
+                    rayon = float(forme.get("r") or forme.get("rx"))
+                    self.assertLessEqual(distance + rayon, float(blanc.get("r")) + 0.15)
+                for reflet in reflets:
+                    dx, dy = (float(reflet.get(a)) - float(bord.get(a)) for a in ("cx", "cy"))
+                    self.assertLessEqual(math.hypot(dx, dy) + float(reflet.get("r")),
+                                         float(bord.get("rx")) + 0.15)
 
     def test_eau(self):
         S = base.Scene(1200, 540)

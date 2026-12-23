@@ -4,6 +4,13 @@
  * d'après l'historique git : ne pas le modifier à la main.
  */
 window.NOUVEAUTES = [
+  { id: "baleine-bosse", date: "2026-12-23", etat: "revu" },
+  { id: "chouette-effraie", date: "2026-12-23", etat: "revu" },
+  { id: "elephant-famille", date: "2026-12-23", etat: "revu" },
+  { id: "tortue-mer", date: "2026-12-23", etat: "revu" },
+  { id: "kangourou-poche", date: "2026-12-23", etat: "revu" },
+  { id: "cameleon-couleurs", date: "2026-12-23", etat: "revu" },
+  { id: "poulpe-malin", date: "2026-12-23", etat: "revu" },
   { id: "alouette", date: "2026-12-23", etat: "revu" },
   { id: "sami-legumes", date: "2026-12-23", etat: "revu" },
   { id: "papas-cerf-volant", date: "2026-12-23", etat: "revu" },
@@ -17,11 +24,4 @@ window.NOUVEAUTES = [
   { id: "fanfare-gouttes", date: "2026-11-26", etat: "nouveau" },
   { id: "ruban-cerisier", date: "2026-11-26", etat: "nouveau" },
   { id: "voile-jaune", date: "2026-11-26", etat: "nouveau" },
-  { id: "chateau-maree", date: "2026-11-26", etat: "nouveau" },
-  { id: "derniere-lampe", date: "2026-11-26", etat: "nouveau" },
-  { id: "manteau-erable", date: "2026-11-26", etat: "nouveau" },
-  { id: "pommes-de-travers", date: "2026-11-26", etat: "nouveau" },
-  { id: "facteur-neige", date: "2026-11-26", etat: "nouveau" },
-  { id: "patinoire-debutants", date: "2026-11-26", etat: "nouveau" },
-  { id: "pinceau-magique", date: "2026-10-19", etat: "nouveau" },
 ];
