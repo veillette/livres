@@ -1260,6 +1260,9 @@ def arbre(x, y, s=1.0, feuillage="#51cf66", feuillage2="#40c057", tronc="#8d5524
                     stroke=feuilles, sw=2.5, opacity=0.45))
     if fruits:
         for fx, fy in [(-40, -200), (35, -230), (55, -170), (-10, -160), (10, -265)]:
+            m.append(ellipse(fx + 2, fy + 4, 11, 10, fonce, opacity=0.23))
+            m.append(trait(fx, fy - 6, fx + 3, fy - 14, fonce, 2.5))
+            m.append(ellipse(fx - 4, fy - 12, 7, 3.5, feuilles, rot=25))
             m.append(cercle(fx, fy, 10, volume(fruits, 0.45, 0.75)))
             m.append(cercle(fx - 3, fy - 4, 2.5, "#ffffff", opacity=0.7))
     return place(m, x, y, s)
@@ -1283,19 +1286,40 @@ def sapin(x, y, s=1.0, couleur="#2f9e44", couleur2="#37b24d", neige=False):
             a, b = w * (yy - 110 - yh) / -110, w * (yy - 110 - yh - 16) / -110
             m.append(poly([(-a, yh), (a, yh), (b, yh + 16), (-b, yh + 16)], "#000", opacity=0.16))
         if neige:
-            m.append(poly([(-w * 0.35, yy - 72), (0, yy - 110), (w * 0.35, yy - 72)], "#fff"))
-            m.append(poly([(w * 0.1, yy - 72), (0, yy - 110), (w * 0.35, yy - 72)], "#dbe4ff"))
+            # La pointe des étages inférieurs disparaît sous le suivant.
+            # Déposer la neige sur le bord visible des branches.
+            if k == len(etages) - 1:
+                m.append(chemin("M -21 -236 L 0 -280 L 21 -236 Q 10 -242 6 -231 Q -3 -241 -9 -233 Z", "#fff"))
+            nappe = f"M {-w} {yy} L {n(-0.84*w)} {yy-18} Q 0 {yy-8} {n(0.84*w)} {yy-18} L {w} {yy}"
+            for i in range(8):
+                nappe += f" q {n(-w/8)} {9 + i%3*2} {n(-w/4)} 0"
+            m.append(chemin(nappe + " Z", lineaire([(0, "#ffffff"), (1, "#cedffa")])))
+        else:
+            for cote in (-1, 1):
+                m.append(place(chemin(f"M 4 {yy-45} Q {n(w*0.22)} {yy-30} {n(w*0.64)} {yy-17} "
+                                      f"M 5 {yy-27} Q {n(w*0.16)} {yy-17} {n(w*0.29)} {yy-14}",
+                                      stroke=eclaircir(c, 0.48), sw=3, opacity=0.45), flip=cote < 0))
     return place(m, x, y, s)
 
 
 def fleur(x, y, s=1.0, couleur="#ff6b6b", coeur="#ffd43b", tige=60):
-    m = [trait(0, 0, 0, -tige, "#40c057", 5),
-         ellipse(10, -tige * 0.45, 12, 5, "#51cf66", rot=-30)]
+    m = []
+    if tige:
+        m.append(chemin(f"M 0 0 Q -4 {n(-tige * 0.5)} 0 {-tige}", stroke="#329849", sw=5))
+        if tige >= 36:
+            feuille = [chemin("M 0 0 Q 2 -16 24 -15 Q 20 2 0 0 Z", "#51bf59"),
+                       chemin("M 0 0 Q 9 -8 19 -12", stroke="#26833b", sw=1.7)]
+            m.append(place(feuille, -2, -tige * 0.34))
+            m.append(place(feuille, -2, -tige * 0.19, 0.78, flip=True, rot=12))
     petale = volume(couleur, 0.35, 0.8)
     for k in range(5):
         a = k * 2 * math.pi / 5
         m.append(cercle(math.cos(a) * 11, -tige + math.sin(a) * 11, 10, petale))
+        m.append(trait(math.cos(a) * 8, -tige + math.sin(a) * 8,
+                       math.cos(a) * 15, -tige + math.sin(a) * 15, _assombrir(couleur, 0.72), 1.8, opacity=0.5))
     m.append(cercle(0, -tige, 8, volume(coeur, 0.5, 0.75)))
+    for dx, dy in ((-3, 1), (2, -3), (3, 3)):
+        m.append(cercle(dx, dy - tige, 1.3, _assombrir(coeur, 0.63)))
     return place(m, x, y, s)
 
 
@@ -1311,9 +1335,17 @@ def buisson(x, y, s=1.0, couleur="#40c057", couleur2="#51cf66", baies=None):
     boules = [(-45, -30, 38, couleur), (45, -30, 38, couleur), (0, -55, 48, couleur2)]
     m.append(rect(-80, -32, 160, 32, _assombrir(couleur, 0.9)))
     m += [cercle(cx, cy, rr, volume(c, 0.3, 0.8)) for cx, cy, rr, c in boules]
-    m.append(chemin("M -56 -40 q 3 -7 8 -4 q 4 -6 9 -1 M -8 -78 q 3 -7 8 -4 q 4 -6 9 -1 M 30 -46 q 3 -7 8 -4 q 4 -6 9 -1", stroke=_assombrir(couleur, 0.75), sw=3, opacity=0.5))
+    # Quelques pousses accrochent la lumière sur le pourtour et au pied.
+    for bx, by, angle, teinte in ((-63, -38, -35, couleur), (-32, -68, -24, couleur2),
+                                  (6, -86, 18, couleur2), (32, -56, 40, couleur2),
+                                  (61, -36, 28, couleur), (8, -23, -10, couleur2), (-40, -18, 15, couleur)):
+        m.append(place([chemin("M 0 0 Q -13 1 -15 -11 Q -3 -12 0 0 M 0 0 Q 0 -14 13 -16 Q 16 -3 0 0",
+                               eclaircir(teinte, 0.36), opacity=0.82),
+                        chemin("M -10 -7 L 0 1 L 9 -10 M 0 1 L 1 6", stroke=_assombrir(teinte, 0.7), sw=1.8)],
+                       bx, by, rot=angle))
     if baies:
         for bx, by in [(-40, -45), (-5, -75), (30, -50), (55, -25), (-20, -20)]:
+            m.append(ellipse(bx + 2, by + 3, 8, 7, "#142b20", opacity=0.2))
             m.append(cercle(bx, by, 7, volume(baies, 0.5, 0.75)))
             m.append(cercle(bx - 2, by - 2.5, 1.8, "#ffffff", opacity=0.7))
     return place(m, x, y, s)
@@ -1660,34 +1692,47 @@ def pic(x0, y0, xs, ys, x1, y1, c, neige=True):
     """Montagne en relief : versant gauche éclairé, versant droit dans l'ombre,
     arêtes et calotte de neige ombrée elle aussi."""
     m = [poly([(x0, y0), (xs, ys), (x1, y1)], lineaire([(0, eclaircir(c, 0.12)), (1, c)]) if _rvb(c) else c)]
-    # versant à l'ombre : de la crête jusqu'à un pied décalé vers la droite
-    pied = xs + (x1 - xs) * 0.25
-    m.append(poly([(xs, ys), (x1, y1), (pied, y1)], "#1c2a52", opacity=0.2))
-    h = y0 - ys
-    m.append(chemin(f"M {n(xs)} {n(ys)} L {n(xs - (xs - x0) * 0.18)} {n(ys + h * 0.45)} M {n(xs + (x1 - xs) * 0.12)} {n(ys + h * 0.3)} L {n(xs + (x1 - xs) * 0.3)} {n(ys + h * 0.7)}",
-                    stroke=_assombrir(c, 0.75) if _rvb(c) else "#000", sw=2.5, opacity=0.4))
+    # Coordonnées barycentriques, y compris si les pieds ne sont pas de niveau.
+    def flanc(u, v):
+        return (xs + u*(x0-xs) + v*(x1-xs), ys + u*(y0-ys) + v*(y1-ys))
+
+    def pan(points, couleur, opacite=1):
+        return poly([flanc(u, v) for u, v in points], couleur, opacity=opacite)
+
+    m.append(pan([(0, 0), (0, 1), (0.38, 0.62), (0.16, 0.39), (0.14, 0.25)], "#1c2a52", 0.23))
+    m.append(pan([(0, 0), (0.54, 0.17), (0.28, 0.14), (0.31, 0.24)], "#ffffff", 0.22))
+    m.append(pan([(0, 0.16), (0.05, 0.39), (0.06, 0.72)], "#1c2a52", 0.14))
+    m.append(pan([(0.35, 0.11), (0.77, 0.17), (0.54, 0.16)], "#1c2a52", 0.13))
     if neige:
-        hh, fx, fx2 = h * 0.28, (xs - x0) * 0.28, (x1 - xs) * 0.28
-        m.append(poly([(xs - fx, ys + hh), (xs, ys), (xs + fx2, ys + hh), (xs + fx2 * 0.4, ys + hh * 0.8),
-                       (xs, ys + hh * 1.05), (xs - fx * 0.5, ys + hh * 0.8)], "#ffffff"))
-        m.append(poly([(xs, ys), (xs + fx2, ys + hh), (xs + fx2 * 0.4, ys + hh * 0.8), (xs + fx2 * 0.1, ys + hh * 0.95)], "#a5b4fc", opacity=0.45))
+        m.append(pan([(0, 0), (0.28, 0), (0.18, 0.04), (0.23, 0.11), (0.12, 0.12),
+                      (0.14, 0.25), (0.066, 0.16), (0, 0.28)], "#ffffff"))
+        m.append(pan([(0, 0), (0, 0.28), (0.066, 0.16), (0.14, 0.25)], "#a5b4fc", 0.45))
     return g(m)
 
 
 def eau(S, y, couleur="#4dabf7", couleur2="#74c0fc", vagues=True):
     S.add(rect(0, y, S.w, S.h - y, lineaire([(0, eclaircir(couleur, 0.25)), (0.3, couleur), (1, _assombrir(couleur, 0.78))]) if _rvb(couleur) else couleur))
     if vagues:
-        for k in range(8):
-            yy = y + 30 + k * 35
-            if yy > S.h:
-                break
-            x0 = (k % 2) * 60
-            d = " ".join(f"M {x0 + i * 120} {yy} q 20 -12 40 0" for i in range(8))
-            S.add(chemin(d, stroke=couleur2, sw=5))
+        # Rides fines à l'horizon, plus espacées et larges au premier plan.
         r = random.Random(int(y) + 7)
-        reflets = " ".join(f"M {n(r.uniform(0, S.w))} {n(yy)} h {n(r.uniform(10, 26))}"
-                           for yy in [r.uniform(y + 12, S.h - 8) for _ in range(14)])
-        S.add(chemin(reflets, stroke="#ffffff", sw=3, opacity=0.45))
+        yy = y + 12
+        while yy < S.h - 4:
+            k = min(1, (yy - y) / 300)
+            largeur = 22 + 36*k
+            x = r.uniform(-largeur, largeur)
+            rides, reflets = [], []
+            while x < S.w:
+                w = largeur * r.uniform(0.65, 1.28)
+                h = w * r.uniform(0.08, 0.21)
+                v = yy + r.uniform(-4, 4)
+                rides.append(f"M {n(x)} {n(v)} q {n(w/2)} {n(-h)} {n(w)} 0")
+                if r.random() < 0.34:
+                    reflets.append(f"M {n(x+w*0.34)} {n(v+4)} h {n(w*0.56)}")
+                x += w + r.uniform(0.55, 2.1)*largeur
+            S.add(chemin(" ".join(rides), stroke=couleur2, sw=2+2*k, opacity=0.82))
+            if reflets:
+                S.add(chemin(" ".join(reflets), stroke="#ffffff", sw=1.5+1.5*k, opacity=0.55))
+            yy += 16 + 28*k
 
 
 def pluie(S, nb=60, graine=5, zone=(0, 0, 800, 800), couleur="#4dabf7"):
@@ -1973,7 +2018,17 @@ def fenetre(x, y, w=160, h=150, dehors="#a5d8ff", cadre="#ffffff", nuit_=False, 
 
 
 def tapis(x, y, rx=220, ry=45, couleur="#ffc9c9", bord="#ff8787"):
-    return g([ellipse(x, y, rx, ry, bord), ellipse(x, y, rx - 14, ry - 8, couleur)])
+    """Tapis tissé, avec un galon piqué et une rosace ton sur ton."""
+    m = [ellipse(x, y, rx, ry, bord),
+         ellipse(x, y, rx - 7, ry - 4, "none", stroke=eclaircir(bord, 0.68),
+                 stroke_width=2.4, stroke_dasharray="7 6"),
+         ellipse(x, y, rx - 14, ry - 8, couleur),
+         ellipse(x, y, rx * 0.85, ry * 0.67, "none", stroke=bord, stroke_width=2, opacity=0.6)]
+    rosace = []
+    for angle in range(0, 360, 45):
+        rosace.append(place(chemin("M 0 0 Q 16 -15 38 0 Q 16 15 0 0", bord), rot=angle))
+    m.append(place(g(rosace, opacity=0.36), x, y, rx / 150, sy=ry / 85))
+    return g(m)
 
 
 def table(x, y, w=260, h=130, couleur="#c68642", nappe=None):
@@ -2003,6 +2058,19 @@ def lit(x, y, w=360, couleur="#74c0fc", couverture="#4dabf7", bois="#c68642", mo
                 stroke=_assombrir(couverture, 0.78), sw=2.5, opacity=0.6),
          rect(x - w / 2 + 110, y - 125, w - 110, 10, "#fff", rx=5, opacity=0.35),
          rect(x - w / 2, y - 50, w, 30, lineaire([(0, eclaircir(bois, 0.2)), (1, _assombrir(bois, 0.75))]) if _rvb(bois) else bois, rx=6)]
+    # Revers de drap et surpiqûres du boutis, dans les limites de la couverture.
+    largeur = w - 110
+    if largeur >= 48:
+        plis = []
+        for pivot in range(-60, int(largeur) + 60, 46):
+            plis.append(f"M {pivot} 0 l 60 75 M {pivot} 0 l -60 75")
+        piqure = chemin(" ".join(plis), stroke=_assombrir(couverture, 0.65), sw=1.6,
+                        stroke_dasharray="4 3", opacity=0.5)
+        m.append(place([_decoupe(piqure, rect(0, 0, largeur, 75, "#000", rx=16)),
+                        rect(0, 0, 32, 74, couleur, rx=10),
+                        couture("M 23 6 V 68", couleur, 2.2, 0.9),
+                        trait(32, 9, 32, 67, _assombrir(couverture, 0.72), 3, opacity=0.65)],
+                       x - w / 2 + 110, y - 125))
     for bx in (x - w / 2, x + w / 2):
         m.append(cercle(bx, y - 232 if bx < x else y - 172, 16, volume(bois, 0.35, 0.72)))
     return g(m)
@@ -2258,6 +2326,9 @@ ESPECES = {
     "castor": dict(c="#8f5b34", c2="#d9b48f", pieds="#5c3a1e", ventre=True),
     "panda": dict(c="#ffffff", c2="#ffffff", pieds="#343a40", ventre=False),
     "ecureuil": dict(c="#d9692b", c2="#fff0dc", pieds="#b4531c", ventre=True, interieur="#ffd8a8"),
+    "loutre": dict(c="#986348", c2="#ffe1b4", pieds="#654333", ventre=True),
+    "raton": dict(c="#94969b", c2="#fff4de", pieds="#403c47", ventre=True),
+    "panda_roux": dict(c="#ce5832", c2="#fff1d4", pieds="#493137", ventre=False),
     # animaux des fables
     "loup": dict(c="#868e96", c2="#f1f3f5", pieds="#495057", ventre=True),
     "lion": dict(c="#fcc419", c2="#fff3bf", pieds="#e8a200", ventre=True, criniere="#e8590c"),
@@ -2273,6 +2344,12 @@ ESPECES = {
 
 # Position des mains (gauche, droite) pour chaque pose, et coudes éventuels.
 POSES = {
+    "ecoute": ((-40, -50), (54, -153)),
+    "appelle": ((-31, -121), (31, -121)),
+    "scrute": ((-40, -50), (24, -178)),
+    "berce": ((17, -67), (-12, -55)),
+    "cueille": ((-34, -62), (87, -178)),
+    "patine": ((-103, -72), (98, -138)),
     "bas": ((-52, -40), (52, -40)),
     "haut": ((-70, -165), (70, -165)),
     "salut": ((-52, -40), (72, -160)),
@@ -2330,6 +2407,12 @@ POSES = {
     "gratte": ((-52, -40), (46, -198)),
 }
 COUDES = {
+    "ecoute": ((-66, -74), (82, -100)),
+    "appelle": ((-70, -84), (70, -84)),
+    "scrute": ((-66, -74), (81, -139)),
+    "berce": ((-49, -53), (46, -58)),
+    "cueille": ((-66, -78), (66, -124)),
+    "patine": ((-74, -88), (69, -112)),
     "haut": ((-84, -124), (84, -124)),
     "course": ((-84, -94), (70, -82)),
     "hanches": ((-66, -74), (66, -74)),
@@ -2362,7 +2445,7 @@ COUDES = {
     "mains_basses": ((-50, -62), (50, -64)),
     "gratte": (None, (86, -136)),
 }
-DEVANT_VISAGE = {"joues", "yeux", "bouche", "pense", "tete", "chut", "gratte"}
+DEVANT_VISAGE = {"ecoute", "appelle", "scrute", "joues", "yeux", "bouche", "pense", "tete", "chut", "gratte"}
 # Poses dont les mains passent derrière le corps : bras dessinés avant lui.
 DANS_LE_DOS = {"dos"}
 # Pose choisie d'après l'humeur quand le script n'en donne pas (bras=None) :
@@ -2398,7 +2481,7 @@ def pose_humeur(expr, *cle):
     h = int(hashlib.md5(repr(cle).encode()).hexdigest()[:6], 16)
     return choix[h % len(choix)]
 # Pas des pieds associé par défaut à une pose de bras.
-PAS_POSE = {"course": "court", "marche": "marche", "danse": "pointe", "victoire": "saute",
+PAS_POSE = {"cueille": "pointe", "patine": "court", "course": "court", "marche": "marche", "danse": "pointe", "victoire": "saute",
             "court": "court", "saute": "saute", "lance": "marche", "pousse": "marche", "equilibre": "pointe"}
 # Inclinaison de la tête (en degrés) selon l'expression : un peu de vie.
 # Inclinaison du corps (en degrés) selon la pose : on se penche en avant pour
@@ -2438,18 +2521,23 @@ EXPRESSIONS = {
 }
 
 
-def oeil(x, y, style="normal", regard=(0, 0), sclere=False, taille=1.0):
+def oeil(x, y, style="normal", regard=(0, 0), sclere=False, taille=1.0, paupiere=ENCRE):
     dx, dy = regard
     t = taille
     if style == "heureux":
-        return chemin(f"M {n(x - 8 * t)} {n(y + 3)} Q {n(x)} {n(y - 9 * t)} {n(x + 8 * t)} {n(y + 3)}", stroke=ENCRE, sw=3.8 * t)
+        return chemin(f"M {n(x - 8 * t)} {n(y + 3)} Q {n(x)} {n(y - 9 * t)} {n(x + 8 * t)} {n(y + 3)}", stroke=paupiere, sw=3.8 * t)
     if style == "fermes":
-        return chemin(f"M {n(x - 8 * t)} {n(y - 1)} Q {n(x)} {n(y + 7 * t)} {n(x + 8 * t)} {n(y - 1)}", stroke=ENCRE, sw=3.8 * t)
+        return chemin(f"M {n(x - 8 * t)} {n(y - 1)} Q {n(x)} {n(y + 7 * t)} {n(x + 8 * t)} {n(y - 1)}", stroke=paupiere, sw=3.8 * t)
     if style == "bas":
         dy = dy + 1.2
     k = 1.3 if style == "grand" else 1.0
     m = []
     if sclere:
+        # Même dans le petit œil du côté éloigné, la pupille reste dans le blanc.
+        distance = math.hypot(dx, dy) * 4
+        if distance > 5.5 * t * k:
+            facteur = 5.5 * t * k / distance
+            dx, dy = dx * facteur, dy * facteur
         m.append(cercle(x, y, 12 * t * k, "#fff", stroke=ENCRE, stroke_width=1.5))
         m.append(cercle(x + dx * 4, y + dy * 4, 6.5 * t * k, ENCRE))
         m.append(cercle(x + dx * 4 + 2, y + dy * 4 - 2.5, 2 * t, "#fff"))
@@ -2460,7 +2548,7 @@ def oeil(x, y, style="normal", regard=(0, 0), sclere=False, taille=1.0):
     return "".join(m)
 
 
-def yeux_trois_quarts(ex, ey, style, regard, sclere=False, tourne=0, taille=1.0):
+def yeux_trois_quarts(ex, ey, style, regard, sclere=False, tourne=0, taille=1.0, paupiere=ENCRE):
     """Les deux yeux ; en trois quarts (tourne ≠ 0), l'œil le plus loin est un
     peu plus petit et plus proche du nez."""
     k = min(abs(tourne) / 10, 1) * 0.16
@@ -2468,7 +2556,7 @@ def yeux_trois_quarts(ex, ey, style, regard, sclere=False, tourne=0, taille=1.0)
     m = []
     for sgn in (-1, 1):
         f = 1 - k if (tourne and sgn == loin) else 1
-        m.append(oeil(sgn * ex * f, ey, style, regard, sclere, taille * f))
+        m.append(oeil(sgn * ex * f, ey, style, regard, sclere, taille * f, paupiere))
     return "".join(m)
 
 
@@ -2572,9 +2660,41 @@ def _bras(x0, y0, main, coude, couleur, largeur=15, bord=None, poignet=None):
     return "".join(m)
 
 
-def _main(hx, hy, r, couleur, bord=None):
+def _geste(bras, droite):
+    """La main libre s'ouvre ou pointe dans la direction de l'action."""
+    if droite and bras in ("montre", "designe", "leve_doigt", "chut"):
+        return bras
+    if bras in ("haut", "surprise", "saute", "ouverts") or (droite and bras in ("salut", "coucou")):
+        return "paume"
+    return None
+
+
+def _main(hx, hy, r, couleur, bord=None, geste=None, espece=None):
     """Main (ou patte) ronde avec un petit pouce tourné vers le corps."""
     sgn = 1 if hx >= 0 else -1
+    if geste == "paume" and espece is None:
+        # Le pouce reste du côté du visage. La paume recouvre le bout de la manche.
+        forme = ("M -7 7 Q -10 4 -14 -3 C -16 -8 -12 -10 -8 -5 L -10 -14 "
+                 "C -11 -18 -6 -19 -5 -15 L -3 -8 L -3 -18 C -3 -22 2 -22 2 -18 "
+                 "L 2 -8 L 5 -16 C 7 -20 11 -18 10 -14 L 8 -6 L 11 -10 "
+                 "C 14 -13 17 -10 15 -7 L 10 4 Q 6 14 -7 7 Z")
+        return place([occuper(-16, -22, 16, 10), chemin(forme, couleur, bord, 1.8),
+                      chemin("M -8 -4 Q -2 -4 -1 3 M 1 -3 Q 4 -1 7 -3", stroke=bord, sw=1.5, opacity=0.7)],
+                     hx, hy, r / 11, flip=sgn < 0, rot=sgn * 15)
+    if geste == "paume" and espece in ("chat", "chien", "lion", "loup", "renard", "ours", "panda", "panda_roux", "raton"):
+        coussinet = "#f19795" if luminance(couleur) < 0.4 else "#9b5358"
+        patte = [ellipse(0, 0, 11, 10, couleur, stroke=bord, stroke_width=2),
+                 chemin("M -6 5 Q -7 2 -3 0 Q 0 -4 3 0 Q 7 2 6 5 Q 5 7 0 6 Q -5 7 -6 5", coussinet)]
+        for x, y in ((-7, -3), (-2.5, -6), (2.5, -6), (7, -3)):
+            patte.append(ellipse(x, y, 1.8, 2.5, coussinet, rot=x * 3))
+        return place(patte, hx, hy, r / 11, rot=sgn * 20)
+    if geste in ("montre", "designe", "leve_doigt", "chut") and espece is None:
+        angle = {"montre": 63, "designe": 81, "leve_doigt": 0, "chut": -12}[geste]
+        forme = ("M -8 6 Q -13 1 -9 -6 L -6 -9 L -6 -20 C -6 -25 1 -25 1 -20 "
+                 "L 1 -9 Q 6 -11 7 -6 Q 13 -5 10 3 Q 8 11 0 10 Q -5 10 -8 6 Z")
+        return place([occuper(-11, -25, 11, 11), chemin(forme, couleur, bord, 2),
+                      chemin("M -9 -4 Q 2 -11 3 -5 Q 4 -2 -3 0 M 3 -1 L 10 -1 M 2 4 L 9 4",
+                             stroke=bord, sw=1.6, opacity=0.85)], hx, hy, r / 11, rot=angle)
     a = dict(stroke=bord, stroke_width=2) if bord else {}
     m = (ellipse(n(hx - sgn * r * 0.72), n(hy - r * 0.5), r * 0.45, r * 0.55, couleur, rot=sgn * -30, **a)
          + cercle(hx, hy, r, couleur, **a))
@@ -2645,11 +2765,18 @@ def ombrage(forme, sombre=(), clair=(), opacite=0.11, reflets=()):
 
 def mains(x, y, s=1.0, bras="bas", flip=False):
     """Position (dans la page) des mains gauche et droite d'un personnage."""
+    return _placer_mains(POSES[bras], x, y, s, flip, INCLINE.get(bras, 0), -16)
+
+
+def _placer_mains(points, x, y, s, flip, angle, pivot):
+    """Même rotation autour des hanches que le dessin, avant le miroir."""
+    a = math.radians(angle)
+    co, si = math.cos(a), math.sin(a)
     out = []
-    for hx, hy in POSES[bras]:
-        if flip:
-            hx = -hx
-        out.append((x + hx * s, y + hy * s))
+    for hx, hy in points:
+        if angle:
+            hx, hy = hx*co - (hy-pivot)*si, pivot + hx*si + (hy-pivot)*co
+        out.append((x + (-hx if flip else hx) * s, y + hy * s))
     if flip:
         out.reverse()
     return out
@@ -2720,6 +2847,7 @@ ETENDUE = {
     "ours": (-63, 85, -215), "lapin": (-63, 85, -278), "souris": (-79, 98, -223), "renard": (-64, 119, -228),
     "chat": (-64, 92, -228), "chien": (-77, 85, -215), "cochon": (-63, 85, -214), "mouton": (-76, 76, -219),
     "herisson": (-84, 85, -234), "grenouille": (-63, 85, -215), "fourmi": (-70, 92, -254), "elephant": (-117, 117, -208),
+    "loutre": (-74, 136, -215), "raton": (-79, 128, -228), "panda_roux": (-79, 137, -228),
     "castor": (-63, 98, -215), "panda": (-63, 85, -215), "ecureuil": (-64, 118, -246), "loup": (-64, 119, -228),
     "lion": (-90, 95, -232), "lievre": (-63, 85, -308), "rat": (-71, 98, -215), "ane": (-70, 95, -275),
     "chevre": (-90, 90, -239), "boeuf": (-93, 95, -240), "cigale": (-98, 98, -232), "cerf": (-92, 92, -324),
@@ -2827,6 +2955,22 @@ def perso(espece, x=0, y=0, s=1.0, flip=False, expr="sourire", bras=None, regard
         m.append(ellipse(42, -42, 40, 32, _assombrir(c, 0.85), rot=-25))
         for sgn in (-1, 1):
             m.append(chemin(f"M {sgn * 30} -60 Q {sgn * 62} -62 {sgn * 70} -36", stroke=pieds, sw=7))
+    elif espece == "loutre":
+        queue = "M 17 -52 C 65 -52 64 -4 123 -36 Q 141 -45 126 -25 C 86 17 36 -21 17 -21 Z"
+        m.append(chemin(queue, c))
+        m.append(pelage(chemin(queue, "#000"), c, 71, -28, 60, 22, long=12))
+        m.append(chemin("M 48 -34 Q 80 -7 114 -27", stroke=eclaircir(c, 0.28), sw=4))
+    elif espece in ("raton", "panda_roux"):
+        # Anneaux découpés dans le panache, plus haut chez le panda roux.
+        roux = espece == "panda_roux"
+        queue = ("M 18 -49 C 99 -50 58 -164 110 -164 C 163 -164 125 -1 22 -19 Z" if roux else
+                 "M 18 -49 C 71 -49 79 -115 111 -96 C 153 -71 94 -3 18 -19 Z")
+        forme = chemin(queue, "#000")
+        m.append(chemin(queue, c))
+        bandes = ("M 41 -66 l 27 61 M 68 -84 l 46 29 M 74 -112 l 62 10 M 79 -150 l 61 7" if roux else
+                  "M 44 -58 l 12 48 M 64 -75 l 30 54 M 83 -100 l 44 47")
+        m.append(_decoupe(chemin(bandes, stroke="#ffb35e" if roux else pieds, sw=17), forme))
+        m.append(pelage(forme, c, 79, -77, 57, 90, 65, long=11))
     elif espece == "castor":
         m.append(ellipse(40, -16, 30, 50, "#5c3a1e", rot=60))
         # queue plate du castor : écailles en quadrillage
@@ -2924,6 +3068,7 @@ def perso(espece, x=0, y=0, s=1.0, flip=False, expr="sourire", bras=None, regard
                     m.append(chemin(f"M {sgn * 24} -42 l {sgn * 5} -4 l {sgn * -1} 6", stroke=_assombrir(c2, 0.85), sw=2))
         if espece == "panda" and not habit:
             m.append(ellipse(0, -62, 42, 52, "#fff"))
+            m.append(pelage(corps, "#ffffff", 0, -45, 37, 35, 22, graine=14, long=7))
             m.append(chemin("M -40 -80 Q 0 -60 40 -80 L 36 -104 Q 0 -118 -36 -104 Z", "#343a40"))
     # modelé : côté droit plus sombre, ombre de la tête, reflet
     m.append(ombrage(ellipse(0, -62, 42, 52, "#000"), sombre=[(40, -46, 34, 62), (0, -104, 36, 14), (0, -6, 40, 12)],
@@ -2948,8 +3093,9 @@ def perso(espece, x=0, y=0, s=1.0, flip=False, expr="sourire", bras=None, regard
         return _bras(x0, -96, main, coude, manche, bord=bord_manche, poignet=poignet)
 
     bras_svg = un_bras(-32, main_g, coude_g) + un_bras(32, main_d, coude_d)
-    mains_svg = _main(*main_g, 11.5, peau_main, bord_main) + _main(*main_d, 11.5, peau_main, bord_main)
-    devant = bras in DEVANT_VISAGE
+    mains_svg = "".join(_main(*main, 11.5, peau_main, bord_main, None if objet else _geste(bras, droite), espece)
+                        for droite, main in enumerate((main_g, main_d)))
+    devant = bras in DEVANT_VISAGE or (bras in ("salut", "coucou") and not objet)
     if bras in DANS_LE_DOS:
         # mains dans le dos : les bras passent derrière le corps
         m.insert(fin_pieds, bras_svg + mains_svg)
@@ -2986,6 +3132,8 @@ def perso(espece, x=0, y=0, s=1.0, flip=False, expr="sourire", bras=None, regard
         dessin = ombre_sol(incline * 0.8, -3 if pas != "saute" else 4, 54 if pas != "saute" else 40) + dessin
     # place réservée, dans le repère du personnage (suit miroir, rotation, échelle)
     gauche, droite, haut = ETENDUE.get(espece, (-90, 95, -240))
+    if "couronne" in acc:
+        haut = min(haut, -247)
     if angle_queue > 0:
         droite += 25
     dessin += occuper(*_etendue_pose(gauche, droite, haut, POSES[bras]))
@@ -3035,7 +3183,16 @@ def _tete(espece, K, c, c2, ys, bs, ss, regard, joues, expr, larmes, acc, ca, ta
     tourne = max(-1.0, min(1.0, regard[0])) * 10
 
     # oreilles derrière la tête
-    if espece == "ours" or espece == "castor":
+    if espece == "loutre":
+        for cote in (-1, 1):
+            m.append(cercle(51 * cote, -173, 13, c))
+            m.append(cercle(51 * cote, -173, 7, "#633e34"))
+    elif espece in ("raton", "panda_roux"):
+        for cote in (-1, 1):
+            m.append(place([chemin("M 12 -189 Q 29 -214 52 -217 Q 63 -192 46 -166 Z", c2),
+                            chemin("M 23 -191 Q 38 -207 49 -208 Q 53 -189 43 -179 Z", K["pieds"])],
+                           flip=cote < 0))
+    elif espece in ("ours", "castor"):
         for sgn in (-1, 1):
             m.append(cercle(sgn * 40, -194, 19, c))
             m.append(cercle(sgn * 40, -194, 10, c2))
@@ -3145,7 +3302,8 @@ def _tete(espece, K, c, c2, ys, bs, ss, regard, joues, expr, larmes, acc, ca, ta
         r = 46
     elif espece == "grenouille":
         for sgn in (-1, 1):
-            m.append(cercle(sgn * 27, -192, 23, c))
+            # Les globes suivent le regard, contrairement aux oreilles.
+            m.append(cercle(sgn * 27 + tourne, -192, 23, volume(c)))
         ex, ey = 27, -194
         sclere = True
         my = -125
@@ -3186,11 +3344,25 @@ def _tete(espece, K, c, c2, ys, bs, ss, regard, joues, expr, larmes, acc, ca, ta
     if espece == "panda":
         for sgn in (-1, 1):
             m.append(ellipse(sgn * 20, -150, 14, 18, "#343a40", rot=sgn * -25))
-        sclere = False
+        sclere = True
     if espece == "herisson":
         m.append(chemin("M -44 -175 Q 0 -215 44 -175 Q 20 -186 0 -178 Q -20 -186 -44 -175 Z", K["piquants"]))
         for sgn in (-1, 1):
             m.append(cercle(sgn * 42, -180, 9, c2))
+
+    if espece == "raton":
+        m.append(chemin("M -48 -163 Q -29 -189 0 -164 Q 29 -189 48 -163 L 37 -129 H -37 Z", c2))
+        m.append(chemin("M -51 -154 Q -32 -177 0 -157 Q 32 -177 51 -154 Q 36 -126 0 -139 Q -36 -126 -51 -154", K["pieds"]))
+        sclere = True
+    if espece == "panda_roux":
+        for cote in (-1, 1):
+            m.append(place([ellipse(23, -175, 11, 6, c2, rot=22),
+                            chemin("M 49 -161 Q 22 -143 14 -114 L 39 -123 L 36 -117 L 54 -135 L 47 -134 Z", c2),
+                            chemin("M 15 -146 L 29 -124 L 25 -144 Z", "#803e2d")], flip=cote < 0))
+    if espece == "loutre":
+        m.append(chemin("M -49 -139 Q -25 -131 0 -145 Q 25 -131 49 -139 Q 38 -97 0 -98 Q -38 -97 -49 -139", c2))
+    if espece in ("raton", "panda_roux"):
+        m.append(ellipse(0, -124, 22, 18, c2))
 
     # museaux et nez (avant les yeux pour que les yeux restent visibles)
     if espece in ("renard", "loup"):
@@ -3230,16 +3402,20 @@ def _tete(espece, K, c, c2, ys, bs, ss, regard, joues, expr, larmes, acc, ca, ta
             m.append(ellipse(sgn * jx, jy, 9 * jr, 5.5 * jr, jc, opacity=0.7))
 
     # yeux
-    if espece == "panda":
-        pass
-    m.append(yeux_trois_quarts(ex, ey, ys, regard, sclere, tourne))
+    # Les paupières doivent rester lisibles dans le masque sombre.
+    paupiere = "#fff4de" if espece in ("panda", "raton") else ENCRE
+    m.append(yeux_trois_quarts(ex, ey, ys, regard, sclere, tourne, paupiere=paupiere))
     m.append(sourcils(ex, ey if espece != "grenouille" else -200, ss))
     if larmes:
         for sgn in (-1, 1):
             m.append(goutte(sgn * (ex + 4), ey + 26, 0.8, "#74c0fc"))
 
     # nez
-    if espece in ("ours", "castor"):
+    if espece in ("loutre", "raton", "panda_roux"):
+        m.append(chemin("M -10 -135 Q 0 -140 10 -135 Q 7 -125 0 -126 Q -7 -125 -10 -135", ENCRE))
+        m.append(ellipse(-3, -134, 3, 1.5, "#ffffff"))
+        my = -119
+    elif espece in ("ours", "castor"):
         m.append(ellipse(0, -134, 10, 7, ENCRE))
         my = -120
     elif espece == "chien":
@@ -3308,15 +3484,16 @@ def _tete(espece, K, c, c2, ys, bs, ss, regard, joues, expr, larmes, acc, ca, ta
         m.append(bouche(0, my, bs, L))
 
     # moustaches, et les petits points d'où elles partent
-    if espece in ("chat", "souris", "lapin", "lievre", "rat", "lion", "chien", "renard", "loup", "ours", "castor", "ecureuil"):
+    if espece in ("chat", "souris", "lapin", "lievre", "rat", "lion", "chien", "renard", "loup", "ours", "castor", "ecureuil", "loutre", "raton", "panda_roux"):
         pc = _assombrir(c2 if espece not in ("chat", "souris", "lapin", "rat") else tete_c, 0.6)
         for sgn in (-1, 1):
             for dx, dy in ((9, -2), (15, 0), (12, 5)):
                 m.append(cercle(sgn * dx, my - 10 + dy, 1.3, pc, opacity=0.7))
-    if espece in ("chat", "souris", "lapin", "lievre", "rat", "lion"):
+    if espece in ("chat", "souris", "lapin", "lievre", "rat", "lion", "loutre"):
         for sgn in (-1, 1):
-            m.append(trait(sgn * 14, -130, sgn * 46, -136, "#868e96", 2))
-            m.append(trait(sgn * 14, -126, sgn * 46, -122, "#868e96", 2))
+            poil = "#5d4b48" if luminance(tete_c) > 0.32 else "#fff4dc"
+            m.append(place(chemin("M 15 -131 Q 31 -139 50 -137 M 16 -127 Q 34 -129 48 -121",
+                                  stroke=poil, sw=2, opacity=0.85), flip=sgn < 0))
     if espece == "castor":
         m.append(rect(-9, my + 6, 18, 14, "#fff", rx=3, stroke=ENCRE, stroke_width=1.5))
         m.append(trait(0, my + 6, 0, my + 20, ENCRE, 1.5))
@@ -3324,12 +3501,20 @@ def _tete(espece, K, c, c2, ys, bs, ss, regard, joues, expr, larmes, acc, ca, ta
     if tourne:
         # trois quarts : traits du visage décalés, oreilles de derrière un peu à l'opposé
         visage_ = g(m[debut_visage:], f"translate({n(tourne)} 0)")
-        oreilles = g(m[:debut_tete], f"translate({n(-tourne * 0.45)} 0)") if debut_tete else ""
+        oreilles = "".join(m[:debut_tete])
+        if oreilles and espece != "grenouille":
+            oreilles = g(oreilles, f"translate({n(-tourne * 0.45)} 0)")
         m = [oreilles] + m[debut_tete:debut_visage] + [visage_]
     # oreilles devant (chien, cochon)
     if espece == "chien":
         for sgn in (-1, 1):
-            m.append(ellipse(sgn * 55, -146, 15, 32, K["oreilles"], rot=sgn * 14))
+            brun = K["oreilles"]
+            m.append(place([chemin("M 0 -31 C 16 -33 20 3 11 23 Q 2 40 -10 26 Q -19 10 -14 -12 Q -11 -29 0 -31",
+                                    volume(brun, 0.25, 0.76)),
+                            chemin("M -6 -22 Q -14 -6 -7 13 M 7 10 Q 9 16 5 22",
+                                   stroke=_assombrir(brun, 0.65), sw=2.4, opacity=0.62),
+                            chemin("M 0 -25 Q 7 -23 8 -11", stroke=eclaircir(brun, 0.45), sw=3, opacity=0.76)],
+                           sgn * 55, -146, flip=sgn < 0, rot=sgn * 14))
     elif espece == "cochon":
         for sgn in (-1, 1):
             m.append(poly([(sgn * 20, -198), (sgn * 52, -214), (sgn * 46, -176)], K["groin"]))
@@ -3359,7 +3544,15 @@ def _tete(espece, K, c, c2, ys, bs, ss, regard, joues, expr, larmes, acc, ca, ta
         m.append(g([cercle(-ex, ey, 15, "none", stroke=ENCRE, stroke_width=3.5), cercle(ex, ey, 15, "none", stroke=ENCRE, stroke_width=3.5), trait(-ex + 15, ey, ex - 15, ey, ENCRE, 3)],
                    f"translate({n(tourne)} 0)" if tourne else None))
     if "couronne" in acc:
-        m.append(poly([(-34, -196), (-34, -232), (-17, -212), (0, -240), (17, -212), (34, -232), (34, -196)], "#ffd43b", stroke="#f59f00", stroke_width=3))
+        couronne = [poly([(-34, -196), (-34, -232), (-17, -212), (0, -240), (17, -212),
+                          (34, -232), (34, -196)], cylindre("#ffd43b"), stroke="#e68a00", stroke_width=3),
+                    trait(-31, -202, 31, -202, "#fff3bf", 3),
+                    poly([(0, -225), (6, -216), (0, -207), (-6, -216)], "#c2255c", stroke="#fff3bf", stroke_width=1.5)]
+        if espece == "grenouille":
+            # La base passe derrière les yeux globuleux, sans masquer le regard.
+            m.insert(0, place(couronne, tourne, -5))
+        else:
+            m.append(g(couronne))
     return g(m)
 
 

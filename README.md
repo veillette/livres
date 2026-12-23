@@ -89,7 +89,7 @@ voiture ou en vacances : ouvrir avant de partir les livres qu'on emporte).
 - Dans la bibliothèque, une couverture n'est chargée et dessinée qu'en
   approchant de l'écran (`loading="lazy"`, `content-visibility`).
 - **Après l'ajout d'un livre ou la modification d'images**, augmenter `VERSION`
-  en haut de `sw.js` (aujourd'hui `"v39"`, donc `"v39"` → `"v40"`) pour que le
+  en haut de `sw.js` (aujourd'hui `"v41"`, donc `"v41"` → `"v42"`) pour que le
   nouveau livre et les nouvelles images soient aussi disponibles hors ligne.
   Les fichiers inchangés sont seulement revalidés, pas re-téléchargés.
 - Sur `localhost`, tout est demandé au réseau d'abord : les images régénérées
@@ -249,22 +249,25 @@ générées par un petit outil Python, sans aucune dépendance, dans
 `outils/illustrer/` :
 
 - `base.py` : décors (ciel, collines, intérieurs, nuit…), personnages animaux
-  vus de face avec leurs expressions (`sourire`, `rire`, `triste`, `fache`,
+  vus de face (dont `loutre`, `raton` et `panda_roux`) avec leurs expressions
+  (`sourire`, `rire`, `triste`, `fache`,
   `surpris`, `dort`…) et leurs poses (`salut`, `haut`, `porte`, `calin`,
   `danse`, `applaudit`, `victoire`, `coucou`, `chut`, `etire`, `epaules`,
-  `marche`, et les poses dynamiques `court`, `saute`, `lance`, `designe`,
+  `marche`, `ecoute`, `appelle`, `scrute`, `berce`, `cueille`, `patine`,
+  les poses dynamiques `court`, `saute`, `lance`, `designe`,
   `pousse`, `equilibre`…, et les attitudes `repos`, `dos`, `ventre`,
   `surprise`, `mains_basses`, `gratte`). Sans `bras=`, la pose suit
   l'humeur (`POSES_HUMEUR` : mains dans le dos ou sur la hanche au repos,
   sur le ventre quand on rit, levées de surprise, bras croisés de colère…).
   Les personnages (animaux de `perso()` et humains de
   `personne()`) reçoivent automatiquement un liseré, un modelé (ombre et
-  reflet), des mains avec un pouce et des doigts, des doigts de pied, une
+  reflet), des mains qui saluent ou montrent du doigt, des coussinets
+  sur les pattes levées du chat et du chien, des doigts de pied, une
   petite ombre au sol, une tête légèrement penchée selon l'expression et des
   textures : pelage (`pelage()`), rayures du chat, taches de la grenouille,
   plis de l'éléphant ; queues et grandes oreilles qui suivent l'humeur ;
   trame du tissu (`tissu()`), coutures (`couture()`), boutons, semelles,
-  sourcils et mèches de cheveux ; plumes (`plumage()`) des oiseaux et
+  sourcils, boucles et tresses entrelacées ; plumes (`plumage()`) des oiseaux et
   écailles du dragon, peau grenue (`ecailles_peau()`) de la tortue ; les paramètres
   `pas=` (`"marche"`, `"pointe"`, `"saute"`), `penche=` (degrés) et `ombre=`
   permettent de les régler. Un livre qui dessine de vraies ombres portées
@@ -353,7 +356,10 @@ générées par un petit outil Python, sans aucune dépendance, dans
   `ancien`), la silhouette (`carrure=`), le visage (`nez=`, `yeux=`,
   `taches=`, `rides=`) et la coiffure (`longs`, `tresses`, `chignon`,
   `carre`, `afro`, `couettes`, `raie`…) ; `ancre()` et `mains_personne()`
-  placent un objet dans la main d'un adulte ; poses d'échange `main`,
+  placent un objet tenu. Pour un dessin passé à `objet=`, utiliser `ancre()`
+  en coordonnées locales. Pour un accessoire ajouté sur la page, donner à
+  `mains_personne()` les mêmes `bras`, `stature`, `carrure`, `robe` et `flip`
+  qu’à `personne()` afin de suivre le corps penché. Poses d'échange `main`,
   `epaule`, `tend`, `mains_jointes`, `ramasse`, `leve_doigt` ;
 - `sciences.py` : personnages et schémas des livres de sciences (caneton,
   pingouin, nuage, graine, glaçon, enfants, astronaute), avec des outils qui
@@ -364,6 +370,14 @@ générées par un petit outil Python, sans aucune dépendance, dans
   rayon « Les animaux » (savane, banquise, mare, coupe du sol, plage, montagnes,
   mouche, moustique, abeille, ver de terre, poisson, campagnol), loupe et schéma
   en cycle (œuf → têtard → grenouille…) ;
+- `rivages.py` : `baie(S, soir=False, bateau=True)`, `vallee(S, chute=True)`
+  et `marais(S, graine=4, insectes=True)` laissent la berge libre pour les
+  personnages (pieds vers y = 720). On peut aussi placer séparément
+  `phare(x, y, allume=True)`, `voilier(x, y)`, `cascade(x, y)` et
+  `libellule(x, y, rot=-12)` avec `S.add()` ;
+- `test_dessin.py` et `test_rivages.py` : lancer
+  `python3 -m unittest discover -s outils/illustrer` pour vérifier les mains,
+  les regards, les gestes et les décors indépendamment du catalogue ;
 - `metiers.py` : tenues, coiffes et décors des livres du rayon « Les métiers »
   (blouse et stéthoscope, veste et casque de pompier, gilet et casque de
   chantier, uniforme et casquette de police, salopette, tablier, calot et

@@ -197,9 +197,9 @@ def couverture():
     citrouille_posee(S, 560, 668, 0.36)
     citrouille_posee(S, 740, 690, 0.3)
     S.add(lea(320, 780, 1.55, expr="rire", bras="victoire", regard=(1, 0), objet=None))
-    bx, by = mains_personne(320, 780, 1.55, "victoire")[1]
+    bx, by = mains_personne(320, 780, 1.55, "victoire", robe=False)[1]
     S.add(bracelet(bx, by + 6, 20, "#ff6b6b", S))
-    gx, gy = mains_personne(320, 780, 1.55, "victoire")[0]
+    gx, gy = mains_personne(320, 780, 1.55, "victoire", robe=False)[0]
     S.add(seau_bonbons(gx, gy - 8, 1.1))
     S.cachette(60, 760)
     return S
@@ -339,7 +339,7 @@ def p07():
                    objet=panier_surprises(px, py + 40, 0.8), **INES))
     S.add(zia(120, 760, 1.05, expr="joie", bras="mains_jointes", regard=(1, 0)))
     S.add(hugo(220, 775, 1.05, expr="bouche_bee", bras="bas", regard=(1, 0)))
-    hx, hy = mains_personne(350, 790, 1.2, "tend")[1]
+    hx, hy = mains_personne(350, 790, 1.2, "tend", robe=False)[1]
     S.add(lea(350, 790, 1.2, expr="rire", bras="tend", regard=(1, 0)))
     S.add(bracelet(hx + 10, hy - 6, 18, "#69db7c", S))
     S.add(bulle(250, 130, 420, 110, "Ici, des surprises\nqui ne se mangent pas !", 30, pointe=(530, 420)))
@@ -359,7 +359,7 @@ def p08():
     for k, (x, c, bras) in enumerate(((260, "#ff6b6b", "danse"), (420, "#69db7c", "saute"), (590, "#4dabf7", "danse"))):
         qui = (zia, lea, hugo)[k]
         S.add(qui(x, 780, 1.05, expr="rire", bras=bras, flip=k == 2, regard=(0, -0.5)))
-        for hx, hy in mains_personne(x, 780, 1.05, bras, flip=k == 2):
+        for hx, hy in mains_personne(x, 780, 1.05, bras, flip=k == 2, robe=k == 0):
             S.add(chemin(f"M {n(hx - 70)} {n(hy + 30)} Q {n(hx)} {n(hy - 70)} {n(hx + 70)} {n(hy + 20)}", stroke=c, sw=6, opacity=0.8))
             S.add(bracelet(hx, hy, 16, c, S))
     S.add(papa(730, 790, 1.0, expr="rire", bras="applaudit", regard=(-1, 0)))

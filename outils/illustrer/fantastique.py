@@ -10,7 +10,7 @@ face, les pieds en (0, 0) et la tête vers y = -150.
                    acc=("couronne",), expr="rire", bras="haut"))
 """
 from base import *
-from base import POSES, COUDES, DEVANT_VISAGE, DANS_LE_DOS, EXPRESSIONS, INCLINE, PAS_POSE, PENCHE, _bras, _main, _assombrir, _cachettes_sol, _decoupe, _etendue_pose
+from base import _placer_mains, POSES, COUDES, DEVANT_VISAGE, DANS_LE_DOS, EXPRESSIONS, INCLINE, PAS_POSE, PENCHE, _bras, _main, _geste, _assombrir, _cachettes_sol, _decoupe, _etendue_pose
 
 PEAUX = {
     "claire": "#fbd9bd",
@@ -62,15 +62,19 @@ def _cheveux_derriere(coiffure, c):
                   chemin("M 58 -182 Q 88 -176 82 -140", stroke=eclaircir(c, 0.4), sw=2.5, opacity=0.5),
                   rect(46, -182, 12, 16, "#fa5252", rx=4, transform="rotate(-30 52 -174)")])
     if coiffure == "tresses":
-        m = []
-        for sgn in (-1, 1):
-            for k in range(4):
-                m.append(ellipse(sgn * 54, -128 + k * 20, 12, 13, c))
-                # torsade de la tresse
-                m.append(chemin(f"M {sgn * 54 - 9} {-132 + k * 20} q 9 8 18 0", stroke=_assombrir(c, 0.72), sw=2, opacity=0.6))
-            m.append(poly([(sgn * 48, -54), (sgn * 60, -54), (sgn * 54, -42)], c))
-            m.append(rect(sgn * 54 - 9, -66, 18, 8, "#fa5252", rx=4))
-        return g(m)
+        # Les mèches se croisent de part et d'autre de la raie centrale.
+        ombre = _assombrir(c, 0.62)
+        reflet = eclaircir(c, 0.38)
+        tresse = [chemin("M 41 -159 Q 67 -161 64 -127 L 59 -62 L 49 -62 Z", ombre)]
+        for k in range(8):
+            brin = [chemin("M -9 -10 Q 7 -6 10 4 Q 12 11 6 14 Q 4 8 -6 5 Q -15 1 -9 -10 Z",
+                           c, ombre, 1.5),
+                    chemin("M -8 -5 Q -5 0 1 1", stroke=reflet, sw=2.6, opacity=0.8)]
+            tresse.append(place(brin, 54 + 3 * math.sin(k * 0.45), -136 + k * 9, 1.16 - k * 0.04, flip=k % 2))
+        tresse.extend([chemin("M 48 -61 Q 49 -52 44 -44 L 52 -46 L 56 -41 Q 64 -51 60 -61 Z", c),
+                       chemin("M 55 -58 L 53 -51", stroke=reflet, sw=2),
+                       rect(44, -66, 20, 8, cylindre("#fa5252"), rx=4)])
+        return g([place(tresse, flip=True), place(tresse)])
     if coiffure == "boucles":
         m = []
         for k in range(12):
@@ -92,14 +96,20 @@ def _cheveux_derriere(coiffure, c):
         m = [cercle(0, -164, 72, c)]
         for k in range(14):
             a = math.radians(k * 360 / 14)
-            m.append(cercle(math.cos(a) * 66, -164 + math.sin(a) * 64, 16, c))
+            bx, by = math.cos(a) * 66, -164 + math.sin(a) * 64
+            m.append(cercle(bx, by, 16, c))
+            m.append(place(chemin("M -10 -4 C -8 -16 9 -14 8 -4 Q 7 2 2 0",
+                                  stroke=eclaircir(c, 0.36), sw=3, opacity=0.58),
+                           bx, by, rot=90 + k * 360 / 14))
         return g(m)
     if coiffure == "couettes":
-        m = []
-        for sgn in (-1, 1):
-            m.append(ellipse(sgn * 74, -164, 18, 32, c, rot=sgn * 35))
-            m.append(chemin(f"M {sgn * 66} -150 Q {sgn * 84} -156 {sgn * 88} -184", stroke=_assombrir(c, 0.78), sw=2.5, opacity=0.7))
-        return g(m)
+        # Chaque mèche part de son élastique et retombe vers l'extérieur.
+        couette = [chemin("M 44 -177 Q 56 -204 80 -182 Q 100 -164 94 -128 Q 87 -139 78 -140 "
+                          "Q 56 -144 55 -169 Z", c),
+                   chemin("M 60 -182 Q 84 -177 89 -145 M 57 -178 Q 63 -153 80 -149",
+                          stroke=_assombrir(c, 0.68), sw=2.5, opacity=0.68),
+                   chemin("M 64 -187 Q 78 -185 85 -169", stroke=eclaircir(c, 0.45), sw=3, opacity=0.7)]
+        return g([place(couette, flip=True), place(couette)])
     if coiffure == "sorciere":
         return chemin("M -56 -160 Q -84 -110 -74 -60 Q -60 -80 -52 -100 Q -46 -80 -40 -96 L 40 -96 Q 46 -80 52 -100 Q 60 -80 74 -60 Q 84 -110 56 -160 Z", c)
     return ""
@@ -121,7 +131,10 @@ def _cheveux_devant(coiffure, c):
             a = math.radians(-165 + k * 25)
             bx, by = math.cos(a) * 44, -160 + math.sin(a) * 40
             m.append(cercle(bx, by, 19, c))
-            m.append(chemin(f"M {n(bx - 8)} {n(by + 2)} a 8 8 0 1 1 8 8", stroke=fonce, sw=2, opacity=0.55))
+            m.append(place([chemin("M -10 2 C -10 -11 9 -12 9 0 Q 9 9 1 7 Q -4 6 0 1",
+                                   stroke=fonce, sw=2.5, opacity=0.8),
+                            chemin("M -13 -5 Q -8 -15 3 -13", stroke=eclaircir(c, 0.42), sw=3.5, opacity=0.72)],
+                           bx, by, rot=k * 13 - 40))
         return g(m)
     if coiffure == "carre":
         return g([chemin("M -56 -142 Q -62 -212 0 -212 Q 62 -212 56 -142 L 52 -166 Q 26 -172 0 -170 Q -26 -172 -52 -166 Z", c),
@@ -233,17 +246,16 @@ def _etire(pt, lx, ly, kh):
     return tuple(int(v) if float(v).is_integer() else round(v, 1) for v in (x, y))
 
 
-def mains_personne(x, y, s=1.0, bras="bas", flip=False, stature="enfant", carrure="normale"):
-    """Position (dans la page) des mains d'un personnage humain."""
+def _inclinaison(bras, stature, robe, ly):
+    angle = INCLINE.get(bras, 0) + (4 if stature == "ancien" else 0)
+    return angle, round((-80 if robe else -46) * ly, 1)
+
+
+def mains_personne(x, y, s=1.0, bras="bas", flip=False, stature="enfant", carrure="normale", robe=True):
+    """Mains dans la page, avec les mêmes stature, carrure et robe que personne()."""
     lx, ly, kh = STATURES[stature]
-    lx *= CARRURES[carrure]
-    out = []
-    for main in POSES[bras]:
-        hx, hy = _etire(main, lx, ly, kh)
-        out.append((x + (-hx if flip else hx) * s, y + hy * s))
-    if flip:
-        out.reverse()
-    return out
+    points = [_etire(main, lx * CARRURES[carrure], ly, kh) for main in POSES[bras]]
+    return _placer_mains(points, x, y, s, flip, *_inclinaison(bras, stature, robe, ly))
 
 
 def ancre(x, y, bras="tient", stature="enfant", carrure="normale", main=1):
@@ -332,7 +344,10 @@ def personne(x=0, y=0, s=1.0, peau="rosee", cheveux="chatain", coiffure="longs",
     fonce_h = _assombrir(habit, 0.75)
     # vue de trois quarts quand le regard part de côté ; corps penché selon la pose
     tourne_ = max(-1.0, min(1.0, regard[0])) * 9
-    incline = 0 if rot or sirene else INCLINE.get(bras, 0) + (4 if stature == "ancien" else 0)
+    incline, pivot = _inclinaison(bras, stature, robe, ly)
+    if rot or sirene:
+        incline = 0
+    rotation = f"rotate({n(incline)} 0 {n(pivot)})"
     m = []
     if derriere:
         m.append(derriere)
@@ -345,7 +360,9 @@ def personne(x=0, y=0, s=1.0, peau="rosee", cheveux="chatain", coiffure="longs",
     if arriere:
         m.append(corps(arriere))
     dans_le_dos = len(m)    # bras passés dans le dos : sous les cheveux et le corps
-    m.append(tete(_cheveux_derriere(coiffure, ch)))
+    chevelure = _cheveux_derriere(coiffure, ch)
+    cheveux_dos = tete(chevelure)
+    m.append(g(cheveux_dos, rotation) if incline and chevelure else cheveux_dos)
 
     # --- jambes, robe ou queue de sirène
     haut_corps = None
@@ -432,9 +449,10 @@ def personne(x=0, y=0, s=1.0, peau="rosee", cheveux="chatain", coiffure="longs",
                 + _bras(ex_, ey_, main_d, coude_d, manche, lb, bord=bord, poignet=poignet))
     bord_p = _assombrir(p, 0.8)
     rm = 10.5 * (1.08 if stature in ("adulte", "ancien") else 1)
-    mains_svg = _main(*main_g, rm, p, bord_p) + _main(*main_d, rm, p, bord_p)
+    mains_svg = "".join(_main(*main, rm, p, bord_p, None if objet else _geste(bras, droite))
+                        for droite, main in enumerate((main_g, main_d)))
     if bras in DANS_LE_DOS:
-        m.insert(dans_le_dos, bras_svg + mains_svg)
+        m.insert(dans_le_dos, g(bras_svg + mains_svg, rotation) if incline else bras_svg + mains_svg)
         if haut_corps is not None:
             haut_corps += 1
         if objet:
@@ -515,7 +533,8 @@ def personne(x=0, y=0, s=1.0, peau="rosee", cheveux="chatain", coiffure="longs",
             t.append(chemin("M -14 -220 Q 0 -230 14 -220", stroke=_assombrir(ch, 0.8), sw=2.5))
         if coiffure == "couettes":
             for sgn in (-1, 1):
-                t.append(cercle(sgn * 58, -186, 6, couleur_acc if couleur_acc != OR else "#fa5252"))
+                t.append(ellipse(sgn * 54, -179, 6, 12, couleur_acc if couleur_acc != OR else "#fa5252", rot=sgn * 21))
+                t.append(cercle(sgn * 54 - 1, -184, 2.5, "#ffffff", opacity=0.58))
     if "couronne" in acc:
         t.append(_couronne_tete(OR))
     if "grande_couronne" in acc:
@@ -543,7 +562,7 @@ def personne(x=0, y=0, s=1.0, peau="rosee", cheveux="chatain", coiffure="longs",
         m.append(bras_svg + mains_svg)
     if incline and haut_corps is not None:
         # le haut du corps penche autour des hanches ; jambes et pieds restent au sol
-        m = m[:haut_corps] + [g(m[haut_corps:], f"rotate({n(incline)} 0 {n((-80 if robe else -46) * ly)})")]
+        m = m[:haut_corps] + [g(m[haut_corps:], rotation)]
     dessin = avec_contour(m, s)
     if (OMBRE_SOL[0] if ombre is None else ombre) and not rot and not sirene:
         dessin = ombre_sol(incline * 0.8, -3, 52 * lx) + dessin
@@ -582,11 +601,14 @@ def _chaussures(pas, couleur, rx, ry, ecart, y):
             x, yy, rot = ecart + 18, y - 8, -15
         elif pas == "saute":
             yy, rot = y + 2, sgn * 22
-        m.append(ellipse(x, yy, rx, ry, couleur, rot=rot or None, stroke=bord, stroke_width=2))
-        # semelle plus foncée, reflet sur le bout
-        semelle = f"M {n(x - rx * 0.9)} {n(yy + ry * 0.35)} Q {n(x)} {n(yy + ry * 1.05)} {n(x + rx * 0.9)} {n(yy + ry * 0.35)}"
-        m.append(chemin(semelle, stroke=bord, sw=2.5, opacity=0.8, transform=f"rotate({n(rot)} {n(x)} {n(yy)})" if rot else None))
-        m.append(ellipse(x - sgn * 3, yy - ry * 0.35, rx * 0.4, ry * 0.25, "#fff", rot=rot or None, opacity=0.3))
+        # Talon, empeigne et bout arrondi tournent ensemble autour de la cheville.
+        soulier = [chemin("M -15 4 L -14 -5 Q -13 -9 -9 -8 Q -4 -6 1 -9 "
+                          "Q 5 -10 7 -5 Q 17 -4 16 4 Q 14 9 -12 8 Z", couleur, bord, 2),
+                   chemin("M -15 3 Q 2 6 16 3 L 15 7 Q 8 10 -14 8 Z", bord),
+                   chemin("M -12 4 Q 3 7 14 4", stroke=eclaircir(couleur, 0.62), sw=1.6),
+                   chemin("M -3 -6 L 1 -3 M 1 -7 L 5 -4 M 9 -2 L 12 -1",
+                          stroke=eclaircir(couleur, 0.7), sw=1.8)]
+        m.append(place(soulier, x, yy, rx / 16, flip=sgn < 0, rot=rot, sy=ry / 9))
     return m
 
 

@@ -390,7 +390,7 @@ def p10():
     S.add(papier_decoupe(560, 190, 0.45))
     S.add(trait(0, 300, 800, 300, "#6d4424", 0))
     S.add(yeye(240, 700, 1.1, expr="rire", bras="haut", regard=(1, -1)))
-    hx, hy = mains_personne(240, 700, 1.1, "haut", stature="ancien")[1]
+    hx, hy = mains_personne(240, 700, 1.1, "haut", stature="ancien", robe=False)[1]
     S.add(trait(hx, 0, hx, hy, "#495057", 3), lanterne_rouge(hx, hy, 0.7))
     S.add(lin(560, 720, 1.0, expr="concentre", bras="tient", regard=(0, -1), objet=papier_decoupe(68, -160, 0.35)))
     S.add(table(400, 790, 300, 100, "#a0693a", nappe="#ffe3e3"))

@@ -116,7 +116,7 @@ doivent y changer ; on committe ce fichier avec le script et le `livre.js`.
 ## 6. Documenter et committer
 
 - `sw.js` : augmenter `VERSION` d'un cran (une fois par lot ; aujourd'hui
-  `"v39"`, donc `"v39"` → `"v40"`).
+  `"v41"`, donc `"v41"` → `"v42"`).
 - `python3 outils/nouveautes.py` : les livres retouchés remontent dans le
   rayon « Nouveautés » (`livres/nouveautes.js`, avec la mention « Revu »).
 - Aligner les exemples de `VERSION` du README, d'`AGENTS.md`, de

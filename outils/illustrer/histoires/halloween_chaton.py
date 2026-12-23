@@ -325,7 +325,7 @@ def p07():
     S.add(papa(470, 720, 1.05, expr="sourire", bras="main", regard=(-1, 0), flip=True, pas="marche"))
     S.add(nina(360, 740, 0.95, chaton="dort", expr="triste", bras="main", regard=(1, 0), pas="marche",
                objet=None))
-    S.add(seau_bonbons(*mains_personne(360, 740, 0.95, "main")[0], 0.75))
+    S.add(seau_bonbons(*mains_personne(360, 740, 0.95, "main", robe=False)[0], 0.75))
     S.add(texte(250, 250, "Toc, toc, toc…", 44, "#ffd43b", contour="#1a1238", rot=-6))
     S.cachette(740, 760)
     return S
@@ -434,7 +434,7 @@ def p12():
     S.lumiere(160, 720, 200, "#ffd43b", 0.35, ry=50)
     S.add(papa(600, 740, 0.95, expr="content", bras="main", regard=(-1, 0), flip=True, pas="marche"))
     S.add(nina(490, 760, 0.85, chaton=False, expr="content", bras="main", regard=(-1, 0), pas="marche"))
-    S.add(seau_bonbons(*mains_personne(490, 760, 0.85, "main")[0], 0.65))
+    S.add(seau_bonbons(*mains_personne(490, 760, 0.85, "main", robe=False)[0], 0.65))
     S.add(bulle(560, 330, 300, 80, "À bientôt, Mistigri !", 30, pointe=(500, 540)))
     S.cachette(760, 780)
     return S

@@ -2,7 +2,7 @@
 
 Revue du 29 septembre 2026 : **86 livres, 1 426 pages et 1 234 illustrations SVG**.
 Catalogue actuel : **272 livres, 4 222 pages et 3 635 illustrations SVG**
-(cache hors ligne `v39`).
+(cache hors ligne `v41`).
 
 [Voir des exemples avant/après](revue-images-comparaison.png) ou ouvrir
 [la revue interactive](revue-images.html).
@@ -1121,3 +1121,61 @@ coccinelle ou la souris a été vérifiée sur chaque couverture et sur les
 huit pages illustrées de chaque livre. La régénération complète ajoute
 100 empreintes, le contrôle des images affiche 0 erreur et les tests
 Node passent. Le cache hors ligne passe à `v39`.
+
+## Ajout du 22 décembre 2026 — retouches communes des personnages et des paysages
+
+Les 272 livres conservent leurs 4 222 pages et leurs 3 635 illustrations.
+La régénération change 971 empreintes dans 182 livres des neuf rayons.
+Le cache hors ligne passe à `v40`.
+
+- Personnages — yeux et paupières lisibles sur les masques sombres, pupilles
+  contenues dans le blanc des yeux, globes de la grenouille alignés sur le
+  regard. Les couettes retombent depuis les élastiques. Les cheveux et les
+  bras dans le dos suivent l'inclinaison du buste.
+- Décors — neige sur chaque étage des sapins, branches soulignées en été,
+  ombre, queue et feuille des fruits, versants et neige adaptés aux pentes,
+  rides et reflets répartis selon la profondeur et la largeur de l'eau.
+- Bibliothèque — ajout de la loutre, du raton laveur et du panda roux, de
+  six gestes et des paysages et accessoires de `rivages.py`.
+
+Les coordonnées des mains tiennent compte de la rotation avant le miroir.
+Neuf scripts précisent le vêtement qui détermine le pivot du buste.
+
+- `alouette` — épi de Margot.
+- `citrouille-turquoise` — bracelets lumineux et seau.
+- `deux-galettes` — pois au bout de la fourchette.
+- `enveloppe-rouge` — lanterne de Yéyé.
+- `halloween-chaton` — seau de Nina.
+- `maui-soleil` — cordes tirées par les frères.
+- `noel-samir` — biscuit tenu à la main.
+- `papas-cerf-volant` — fil du cerf-volant.
+- `sami-legumes` — légumes de Sami et de Papi.
+
+Deux générations complètes donnent les mêmes empreintes. Comparaison
+automatique des 971 paires dans Chromium à 220 × 220 pixels, dont huit
+sans différence visible à cette taille. Revue visuelle de planches avant
+et après dans les neuf rayons. Aucune erreur de vérification des livres et
+des images. Les 87 tests Node et les sept tests Python passent.
+
+## Ajout du 22 décembre 2026 — gestes, coiffures et détails des décors
+
+Le catalogue conserve ses 272 livres, 4 222 pages et 3 635 SVG. Cette
+seconde passe modifie 2 451 empreintes dans 256 livres. Le cache passe à
+`v41`.
+
+- Les personnages ouvrent la main pour saluer, tendent l'index pour montrer
+  et referment les doigts sur les objets. Les tresses sont entrelacées, les
+  boucles prennent la lumière et les chaussures suivent le pas.
+- Les pattes levées laissent voir leurs coussinets. Les oreilles du chien
+  se replient, les moustaches s'incurvent et la couronne de Crapouille
+  passe derrière ses yeux.
+- Les fleurs ont des feuilles nervurées uniquement sur tige. Les pousses
+  et les baies se détachent des buissons. Les tapis ont un galon et une
+  rosace, les couvertures un revers et des surpiqûres.
+
+Revue de planches des neuf rayons et comparaison automatique des images
+modifiées dans Chromium. À 220 × 220 pixels, 72 paires restent visuellement
+identiques. Contrôle rapproché de la pièce de Papi Jo et du prince
+grenouille. Les doigts ont leur propre zone réservée pour conserver les
+cachettes au sol. Deux générations identiques, aucune petite bête manquante,
+aucune erreur de vérification, 87 tests JavaScript et 11 tests Python réussis.

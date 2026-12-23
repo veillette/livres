@@ -4,6 +4,15 @@
  * d'après l'historique git : ne pas le modifier à la main.
  */
 window.NOUVEAUTES = [
+  { id: "alouette", date: "2026-12-23", etat: "revu" },
+  { id: "sami-legumes", date: "2026-12-23", etat: "revu" },
+  { id: "papas-cerf-volant", date: "2026-12-23", etat: "revu" },
+  { id: "deux-galettes", date: "2026-12-23", etat: "revu" },
+  { id: "enveloppe-rouge", date: "2026-12-23", etat: "revu" },
+  { id: "halloween-chaton", date: "2026-12-23", etat: "revu" },
+  { id: "citrouille-turquoise", date: "2026-12-23", etat: "revu" },
+  { id: "noel-samir", date: "2026-12-23", etat: "revu" },
+  { id: "maui-soleil", date: "2026-12-23", etat: "revu" },
   { id: "botte-capucines", date: "2026-11-26", etat: "nouveau" },
   { id: "fanfare-gouttes", date: "2026-11-26", etat: "nouveau" },
   { id: "ruban-cerisier", date: "2026-11-26", etat: "nouveau" },
@@ -15,13 +24,4 @@ window.NOUVEAUTES = [
   { id: "facteur-neige", date: "2026-11-26", etat: "nouveau" },
   { id: "patinoire-debutants", date: "2026-11-26", etat: "nouveau" },
   { id: "pinceau-magique", date: "2026-10-19", etat: "nouveau" },
-  { id: "corbeau-lumiere", date: "2026-10-19", etat: "nouveau" },
-  { id: "hibou-corbeau", date: "2026-10-19", etat: "nouveau" },
-  { id: "singe-crocodile", date: "2026-10-19", etat: "nouveau" },
-  { id: "lapin-lune", date: "2026-10-19", etat: "nouveau" },
-  { id: "maui-soleil", date: "2026-10-19", etat: "nouveau" },
-  { id: "bambou-cent-noeuds", date: "2026-10-19", etat: "nouveau" },
-  { id: "soleil-lune-eau", date: "2026-10-19", etat: "nouveau" },
-  { id: "mange-mon-manteau", date: "2026-10-19", etat: "nouveau" },
-  { id: "capteur-reves", date: "2026-10-19", etat: "nouveau" },
 ];

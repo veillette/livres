@@ -106,11 +106,24 @@ S.dessus(bulle(560, 150, 420, 100, "C'est pour mieux\nte voir !", 32,
   (`MAMAN = dict(stature="adulte", ...)`).
 - Objets tenus : ils sont placés pour la main d'un enfant ; pour une autre
   stature, `objet=hache(*ancre(68, -146, "tient", "adulte", "ronde"), 0.9)`
-  ou `mains_personne(0, 0, 1, "donne", stature="adulte")`.
+  pour un objet local. Pour le placer sur la page, `mains_personne()` suit
+  le buste penché. Reprendre les paramètres du personnage, y compris
+  `robe=False` pour un pantalon et `flip=True` pour un miroir. `mains()`
+  fait de même pour les animaux.
 - Les personnages **se regardent** (`regard=(±1, 0)`) et **agissent
   ensemble** : poses `main` (se donner la main, l'un des deux `flip=True`),
   `epaule`, `tend`, `mains_jointes`, `ramasse`, `leve_doigt`, en plus de
   `donne`, `calin`, `ouverts`…
+- Chez les humains, choisir `montre` pour pointer en diagonale, `designe`
+  pour pointer presque à l'horizontale, `leve_doigt` pour lever l'index et
+  `chut` pour le poser sur la bouche. Avec `salut` et `coucou`, la paume
+  est ouverte. Pour saisir un objet, préférer `tient` ou `porte`.
+- Pour une promenade, `perso("loutre", 380, 720, 1.3, bras="scrute")`
+  met une patte en visière. Essayer aussi `"raton"` (raton laveur) et
+  `"panda_roux"`. Les poses `ecoute`, `appelle`, `scrute`, `berce`,
+  `cueille` et `patine` fonctionnent aussi avec `personne()`. Les trois
+  premières passent devant le visage. Pour la cueillette, placer le fruit
+  dans la main droite avec `mains_personne()`.
 - **Attitudes** : sans `bras=`, `perso()` et `personne()` choisissent une
   pose d'après l'humeur (`POSES_HUMEUR` de `base.py`) : mains dans le dos
   (`dos`) ou main sur la hanche (`repos`) au repos, mains sur le ventre
@@ -143,6 +156,10 @@ S.dessus(bulle(560, 150, 420, 100, "C'est pour mieux\nte voir !", 32,
   scintillements de neige, veinage du parquet) : un décor tracé à la main
   dans un script mérite le même soin, avec `details_sol(S, couleur, y0, y1)`
   ou `fleurette()` ; `sol(premier=False)` garde un sol nu.
+- Au bord de l'eau, `rivages.py` propose `baie(S, soir=True)` avec son
+  phare allumé, `vallee(S)` avec sa cascade et `marais(S)` en automne.
+  Pour déplacer le voilier, utiliser `baie(S, bateau=False)` puis
+  `S.add(voilier(505, 510, 0.6))`. Vérifier que le mât reste dégagé.
 - **Échelles** : un château domine les personnages (château `s` ≈ 0,85–1,1
   pour un personnage `s` ≈ 0,8–1) ; vérifier les tailles réelles en
   documentaire (une abeille fait 2,5 à 3 alvéoles de long).

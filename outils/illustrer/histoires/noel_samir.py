@@ -398,7 +398,7 @@ def p12():
     S.add(lanterne(120, 80, 1.0, couleur="#9775fa"), lanterne(680, 80, 1.0, couleur="#9775fa"))
     S.add(samir(310, 790, 1.4, expr="rire", bras="epaule", regard=(1, 0), habit="#ffffff", jambes="#7048e8"))
     S.add(emile(500, 790, 1.4, expr="rire", bras="donne", flip=True, regard=(-1, 0), objet=boite_etoiles(84, -92, 0.55)))
-    S.add(maamoul(*mains_personne(310, 790, 1.4, "epaule")[0], 1.0))
+    S.add(maamoul(*mains_personne(310, 790, 1.4, "epaule", robe=False)[0], 1.0))
     S.add(bulle(400, 130, 460, 100, "Une fête chez toi,\nune fête chez moi !", 34, pointe=(330, 430)))
     S.cachette(770, 790)
     return S

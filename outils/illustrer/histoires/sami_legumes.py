@@ -117,7 +117,7 @@ def couverture():
         S.add(tomate_plant(x, 600, 1.1))
     lx, ly, t = 400, 800, 1.8
     S.add(sami(lx, ly, t, expr="rire", bras="montre", regard=(1, -0.5)))
-    (_, _), (mx, my) = mains_personne(lx, ly, t, "montre")
+    (_, _), (mx, my) = mains_personne(lx, ly, t, "montre", robe=False)
     S.add(carotte(mx + 6, my + 6, 1.7))
     S.cachette(720, 790)
     return S
@@ -205,7 +205,7 @@ def p06():
         S.add(chemin(f"M {x} 660 q -10 -30 -16 -44 M {x} 660 q 0 -36 2 -50 M {x} 660 q 10 -30 16 -44", stroke="#40c057", sw=5))
     lx, ly, t = 330, 800, 1.55
     S.add(sami(lx, ly, t, expr="joie", bras="tire", regard=(1, 0.3), pas="marche"))
-    (gx, gy), (dx, dy) = mains_personne(lx, ly, t, "tire")
+    (gx, gy), (dx, dy) = mains_personne(lx, ly, t, "tire", robe=False)
     S.add(carotte(dx + 30, dy, 1.4, rot=-70))
     S.add(papi(640, 800, 1.7, expr="rire", bras="applaudit", flip=True, regard=(-1, 0.3)))
     S.add(texte(400, 140, "Elle est énorme !", 56, ORANGE, contour="#fff"))
@@ -246,7 +246,7 @@ def p09():
     cuisine(S)
     S.add(sami(260, 800, 1.55, expr="degoute", bras="bouche", regard=(1, 0)))
     S.add(papi(580, 800, 1.75, expr="rire", bras="donne", flip=True, regard=(-1, 0.3)))
-    (gx, gy), (dx, dy) = mains_personne(580, 800, 1.75, "donne", flip=True, stature="ancien", carrure="ronde")
+    (gx, gy), (dx, dy) = mains_personne(580, 800, 1.75, "donne", flip=True, stature="ancien", carrure="ronde", robe=False)
     S.add(radis(gx - 10, gy - 20, 0.8))
     S.add(bulle(250, 160, 290, 90, "Trop piquant !", 38, pointe=(260, 300)))
     S.add(bulle(580, 300, 300, 110, "On réessaiera\nun autre jour !", 30, pointe=(590, 380)))

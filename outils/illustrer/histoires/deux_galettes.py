@@ -317,7 +317,7 @@ def p10():
     cuisine_maman(S, 600)
     S.add(maman(170, 790, 1.35, expr="rire", bras="applaudit", regard=(1, 0)))
     S.add(mamie(650, 790, 1.3, expr="rire", bras="joues", regard=(-1, 0), flip=True))
-    hx, hy = mains_personne(410, 800, 1.55, "montre")[1]
+    hx, hy = mains_personne(410, 800, 1.55, "montre", robe=False)[1]
     S.add(gaspard(410, 800, 1.55, couronnes=1, expr="rire", bras="montre", regard=(1, -0.5),
                   objet=fourchette(86, -110, 1.1, rot=0)))
     S.add(pois(hx + 2, hy - 64, 1.6))

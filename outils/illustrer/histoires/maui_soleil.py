@@ -121,7 +121,7 @@ def couverture():
     fosse_aube(S)
     S.add(soleil_perso(560, 260, 110, expr="surpris", S=S))
     S.add(lasso(560, 300, 110))
-    hx, hy = mains_personne(220, 790, 1.5, "tire", stature="ado")[1]
+    hx, hy = mains_personne(220, 790, 1.5, "tire", robe=False, stature="ado")[1]
     S.add(personne(220, 790, 1.5, expr="fier", bras="tire", flip=False, regard=(1, -1), **MAUI))
     S.add(corde(452, 340, hx, hy, creux=20, ep=10))
     S.cachette(720, 790)
@@ -226,10 +226,10 @@ def p07():
     S.add(lasso(560, 470, 120))
     for k, (x, d) in enumerate(((120, FRERES[0]), (240, MAUI), (340, FRERES[2]))):
         st = d.get("stature", "enfant")
-        hx, hy = mains_personne(x, 790, 1.05, "tire", stature=st, carrure=d.get("carrure", "normale"))[1]
+        hx, hy = mains_personne(x, 790, 1.05, "tire", robe=False, stature=st, carrure=d.get("carrure", "normale"))[1]
         S.add(personne(x, 790, 1.05, expr="concentre", bras="tire", regard=(1, -1), **d))
         S.add(corde(445, 512, hx, hy, creux=-10))
-    hx, hy = mains_personne(760, 790, 1.05, "tire", flip=True, stature="adulte", carrure="fine")[0]
+    hx, hy = mains_personne(760, 790, 1.05, "tire", robe=False, flip=True, stature="adulte", carrure="fine")[0]
     S.add(personne(760, 790, 1.05, expr="concentre", bras="tire", flip=True, regard=(-1, -1), **FRERES[1]))
     S.add(corde(675, 512, hx, hy, creux=-10))
     S.add(texte(560, 140, "Attrapé !", 60, "#c92a2a", contour="#fff"))

@@ -124,7 +124,7 @@ def rires(x, y, s=1.0, rot=0):
 def chatouille(S, mx, my, s_m, cible, main="tend", **k):
     """Margot en (mx, my), qui pointe son épi jusqu'à `cible` (point de la page)."""
     from fantastique import mains_personne
-    (_, _), (hx, hy) = mains_personne(mx, my, s_m, main)
+    (_, _), (hx, hy) = mains_personne(mx, my, s_m, main, robe=False)
     S.add(personne(mx, my, s_m, bras=main, **{**MARGOT, **k}))
     S.add(epi(hx, hy, *cible, ep=max(s_m, 1.0)))
 

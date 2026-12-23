@@ -50,7 +50,7 @@ def papa(x, y, s=1.3, cravate_=True, **k):
 
 
 def main_droite(x, y, s, bras, stature="enfant", carrure="normale", flip=False):
-    return mains_personne(x, y, s, bras, flip=flip, stature=stature, carrure=carrure)[1]
+    return mains_personne(x, y, s, bras, flip=flip, stature=stature, carrure=carrure, robe=False)[1]
 
 
 def colline(S, haut="#74c0fc", bas="#e7f5ff", graine=4, sol_y=640):

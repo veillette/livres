@@ -25,7 +25,7 @@
  *  - sur localhost : toujours le réseau d'abord, pour voir tout de suite les
  *    images régénérées pendant qu'on dessine.
  */
-const VERSION = "v39";
+const VERSION = "v41";
 const CACHE = `livres-${VERSION}`;
 
 const INTERFACE = [
