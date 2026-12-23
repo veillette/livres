@@ -126,7 +126,7 @@ def rides(S, y):
 
 
 def rivage(S, y, **options):
-    plage(S, y, **options)
+    plage(S, y, detail=True, **options)
     rides(S, y - 110)
     # Quelques coquilles en éventail sur le sable sec.
     for x, dy, angle in [(69, 93, -26), (749, 184, 32), (91, 235, 15)]:
@@ -173,8 +173,8 @@ def vignette():
 
 def p01():
     S = Scene()
-    ocean(S, "#4dabf7", "#1864ab", y_sable=700)
-    S.add(algue(80, 720, 1.2), corail(700, 720, 1.2), algue(620, 720, 0.9, "#37b24d", graine=4))
+    ocean(S, "#4dabf7", "#1864ab", y_sable=700, detail=True)
+    S.add(algue(80, 720, 1.2, detail=True), corail(700, 720, 1.2), algue(620, 720, 0.9, "#37b24d", graine=4, detail=True))
     S.add(tortue_nage(351, 361, 1.85, rot=-8, expr="content"))
     S.add(poisson_simple(101, 150, 0.8), poisson_simple(158, 185, 0.6), poisson_simple(640, 560, 0.7, flip=True))
     return S

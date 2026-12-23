@@ -71,7 +71,7 @@ def salon(S, y=600, fenetre_=True):
         dehors = (rect(0, 0, 800, 800, "#1c2a52") + rect(0, 120 + 470 - 470, 800, 0, "#000")
                   + chemin("M 0 250 Q 150 220 300 250 T 800 250 L 800 800 L 0 800 Z", "#dbe4ff")
                   + grande_etoile(560, 140, 9, halo=False))
-        S.add(fenetre(470, 110, 190, 170, "#1c2a52", rideaux="#c92a2a", contenu=dehors))
+        S.add(fenetre(470, 110, 190, 170, "#1c2a52", rideaux="#c92a2a", contenu=dehors, broderie="etoile"))
 
 
 def ciel_neige(S, horizon=560, sol_y=640, etoile=ETOILE, graine=3, collines_=True):
@@ -157,7 +157,7 @@ def p03():
               + chemin("M 150 380 Q 300 330 420 360 T 600 340 L 600 460 L 150 460 Z", "#c5d0f0")
               + chemin("M 150 420 Q 350 400 600 430 L 600 460 L 150 460 Z", "#f1f3f5")
               + grande_etoile(470, 170, 22))
-    S.add(fenetre(fx, fy, fw, fh, "#14204a", rideaux="#c92a2a", contenu=ciel_f))
+    S.add(fenetre(fx, fy, fw, fh, "#14204a", rideaux="#c92a2a", contenu=ciel_f, broderie="etoile"))
     S.lumiere(470, 170, 90, "#fff3bf", 0.5)
     S.add(lila(230, 770, 1.3, expr="bouche_bee", bras="designe", regard=(1, -1)))
     S.add(malo(430, 775, 1.05, expr="joie", bras="saute", regard=(-1, -0.6)))
@@ -329,7 +329,7 @@ def p12():
     piece(S, "chaumiere", 600)
     dehors = (rect(0, 0, 800, 800, "#14204a") + chemin("M 0 230 Q 300 200 800 240 L 800 800 L 0 800 Z", "#dbe4ff")
               + grande_etoile(610, 150, 14))
-    S.add(fenetre(520, 90, 200, 170, "#14204a", rideaux="#c92a2a", contenu=dehors))
+    S.add(fenetre(520, 90, 200, 170, "#14204a", rideaux="#c92a2a", contenu=dehors, broderie="etoile"))
     S.lumiere(610, 150, 70, "#fff3bf", 0.45)
     S.add(guirlande_lumineuse(10, 60, 790, 60, creux=26, nb=14))
     S.add(sapin_decore(150, 640, 1.35, etoile=etoile_papier(0, 0, 0.5, rot=-10)))

@@ -94,11 +94,11 @@ def poulpe_(x, y, s=1.0, rot=0, couleur=PEAU, expr="sourire", regard=(0, 0), pos
 
 def fond_mer(S, y=660, nuit_=False, graine=1):
     if nuit_:
-        ocean(S, "#1b2a5c", "#0b1433", "#8c7b55", y)
+        ocean(S, "#1b2a5c", "#0b1433", "#8c7b55", y, detail=True)
     else:
-        ocean(S, "#3bc9db", "#1864ab", "#f4d58d", y)
+        ocean(S, "#3bc9db", "#1864ab", "#f4d58d", y, detail=True)
     r = random.Random(graine)
-    S.add(algue(60, y + 20, 1.0, graine=graine), algue(760, y + 30, 0.8, "#37b24d", graine=graine + 1))
+    S.add(algue(60, y + 20, 1.0, graine=graine, detail=True), algue(760, y + 30, 0.8, "#37b24d", graine=graine + 1, detail=True))
 
 
 def rocher(x, y, s=1.0, couleur="#868e96"):
@@ -125,7 +125,7 @@ def coeur_schema(x, y, s=1.0):
 def couverture():
     S = Scene()
     fond_mer(S, 680)
-    S.add(corail(640, 700, 1.2, "#ff8787"), coquillage(180, 740, 1.2))
+    S.add(corail(640, 700, 1.2, "#ff8787"), coquillage(180, 740, 1.2, detail=True))
     S.add(poulpe_(400, 470, 1.25, expr="rire"))
     S.add(bulles_eau(560, 260, 1.2))
     return S
@@ -149,7 +149,7 @@ def p02():
     S = Scene()
     fond_mer(S, 680, graine=2)
     S.add(poulpe_(300, 380, 1.2, expr="concentre", regard=(1, 1)))
-    S.add(coquillage(600, 700, 1.6))
+    S.add(coquillage(600, 700, 1.6, detail=True))
     S.add(loupe(620, 330, 110, [rect(510, 220, 220, 220, PEAU)] + [cercle(560 + (k % 3) * 50, 280 + (k // 3) * 60, 20, "#ffe3e3",
                                                                                stroke="#fa5252", stroke_width=3) for k in range(6)],
                 fond=PEAU, rot=130))

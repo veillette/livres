@@ -153,7 +153,7 @@ def salon(S, nuit=True):
 
 def cuisine(S):
     interieur(S, "#e7f5ff", "#e8c39e", 600, papier="#d0ebff")
-    S.add(fenetre(600, 100, 150, 140, "#a5d8ff", rideaux="#ffd43b"))
+    S.add(fenetre(600, 100, 150, 140, "#a5d8ff", rideaux="#ffd43b", vue="village", broderie="etoile"))
 
 
 def cabane(S, x0=150, x1=650, couleur="#f06595", eclairee=False):
@@ -172,7 +172,7 @@ def cabane(S, x0=150, x1=650, couleur="#f06595", eclairee=False):
 def couverture():
     S = Scene()
     salon(S)
-    S.add(fenetre(600, 90, 140, 130, nuit_=True))
+    S.add(fenetre(600, 90, 140, 130, "#192650", nuit_=True, vue="village"))
     S.add(ampoule(300, 560, 2.1, True))
     S.add(fil([(174, 535), (120, 535), (120, 690), (230, 690)], NOIR), fil([(426, 535), (470, 535), (470, 690), (390, 690)], ROUGE))
     S.add(pile(310, 690, 0.8))
@@ -191,7 +191,7 @@ def vignette():
 def p01():
     S = Scene()
     salon(S)
-    S.add(fenetre(80, 90, 150, 140, nuit_=True))
+    S.add(fenetre(80, 90, 150, 140, "#192650", nuit_=True, vue="village"))
     S.add(lampe(690, 600, 1.0, allumee=False))
     cabane(S)
     S.add(zoe(330, 720, 1.0, expr="surpris", bras="porte", objet=lampe_poche(0, -70, 1.0, rot=-15)))

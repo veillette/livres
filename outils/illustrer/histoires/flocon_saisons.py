@@ -126,7 +126,7 @@ def hiver(S, sol_y=640, sapins=True):
     collines(S, sol_y + 20, "#f1f3f5", graine=3, hauteur=90)
     sol(S, sol_y, "#ffffff", couleur2="#e7f5ff", y2=sol_y + 90)
     if sapins:
-        S.add(sapin(90, sol_y + 30, 1.0, neige=True), sapin(720, sol_y + 40, 1.2, neige=True), sapin(640, sol_y + 20, 0.7, neige=True))
+        S.add(sapin(90, sol_y + 30, 1.0, neige=True, detail=True), sapin(720, sol_y + 40, 1.2, neige=True, detail=True), sapin(640, sol_y + 20, 0.7, neige=True, detail=True))
 
 
 def printemps(S, sol_y=640, neige_restante=False):
@@ -212,7 +212,7 @@ def p01():
 def p02():
     S = Scene()
     hiver(S, 660, sapins=False)
-    S.add(sapin(90, 700, 1.0, neige=True), sapin(720, 700, 1.1, neige=True))
+    S.add(sapin(90, 700, 1.0, neige=True, detail=True), sapin(720, 700, 1.1, neige=True, detail=True))
     S.add(flocon(250, 560, 1.3, expr="timide", bras="pense", baguette_=False, regard=(1, -1)))
     contenu = g([fleur(500, 300, 1.4, "#ff8787", tige=70), fleur(580, 290, 1.6, "#ffd43b", "#ff922b", tige=80),
                  fleur(660, 300, 1.3, "#cc5de8", tige=70), fleur(540, 310, 1.0, "#74c0fc", tige=50),
@@ -225,7 +225,7 @@ def p03():
     S = Scene()
     printemps(S, 640, neige_restante=True)
     S.add(soleil(680, 120, 60))
-    S.add(arbre(700, 690, 1.2, "#d8f5a2", "#c0eb75"))
+    S.add(arbre(700, 690, 1.2, "#d8f5a2", "#c0eb75", detail=True))
     S.add(branche(690, 540, 0.85, "bourgeons", flip=True))
     S.add(flocon(170, 720, 1.2, expr="surpris", bras="bas", baguette_=False, regard=(1, 0)))
     S.add(primevere(420, 740, 1.35, expr="content", bras="salut", baguette_=True, flip=True))
@@ -249,7 +249,7 @@ def p05():
     printemps(S, 660)
     ciel(S, "#a5c8e8", "#e7f5ff")
     sol(S, 660, "#c3e6cb", couleur2="#ffffff", y2=740)
-    S.add(arbre(620, 700, 1.1, "#c3e6cb", "#a9d8b5"))
+    S.add(arbre(620, 700, 1.1, "#c3e6cb", "#a9d8b5", detail=True))
     S.add(branche(612, 580, 1.0, "geles", flip=True))
     neige_tombe(S, 26, graine=9, zone=(20, 220, 780, 700))
     S.add(flocon(200, 520, 1.2, expr="oups", bras="tient", regard=(1, 0)))
@@ -349,8 +349,8 @@ def p11():
     for k in range(9):
         S.add(trait(20 + k * 45, 600, 26 + k * 45, 540, "#f59f00", 6), ellipse(26 + k * 45, 536, 7, 16, "#fab005"))
     S.add(soleil(90, 360, 45))
-    S.add(arbre(250, 640, 0.9, "#40c057", "#2f9e44", fruits="#fa5252"))
-    S.add(arbre(600, 640, 0.95, "#ff922b", "#f76707"))
+    S.add(arbre(250, 640, 0.9, "#40c057", "#2f9e44", fruits="#fa5252", detail=True))
+    S.add(arbre(600, 640, 0.95, "#ff922b", "#f76707", detail=True))
     for x, y, c, rr in [(520, 470, "#f76707", 20), (700, 520, "#fab005", -40), (740, 420, "#e8590c", 70),
                         (480, 580, "#fab005", 10), (690, 640, "#e8590c", 90), (560, 690, "#f76707", -30)]:
         S.add(feuille(x, y, 1.0, c, rot=rr))
@@ -366,7 +366,7 @@ def p11():
 def p12():
     S = Scene()
     hiver(S, 620, sapins=False)
-    S.add(sapin(80, 680, 1.0, neige=True), sapin(730, 690, 1.1, neige=True))
+    S.add(sapin(80, 680, 1.0, neige=True, detail=True), sapin(730, 690, 1.1, neige=True, detail=True))
     neige_tombe(S, 10, graine=11, zone=(30, 40, 770, 300))
     S.add(cercle(380, 600, 110, "#fff9db", opacity=0.5))
     S.add(flocon(170, 740, 1.3, expr="rire", bras="joues", baguette_=False, regard=(1, 0)))

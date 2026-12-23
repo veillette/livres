@@ -83,7 +83,7 @@ def baille_txt(x, y, taille, n_a=3):
 def couverture():
     S = Scene()
     chambre(S, nuit_=True)
-    S.add(fenetre(500, 110, 200, 180, "#1c2a52", "#e5dbff", nuit_=True))
+    S.add(fenetre(500, 110, 200, 180, "#1c2a52", "#e5dbff", nuit_=True, vue="village"))
     S.add(lit(400, 780, 520, "#e5dbff", "#7048e8"))
     S.add(bao(400, 700, 1.45, expr="fache", bras="croises"))
     S.add(doudou(560, 690, 0.4))
@@ -100,7 +100,7 @@ def vignette():
 def p01():
     S = Scene()
     chambre(S)
-    S.add(fenetre(80, 100, 200, 180, "#ffa94d", rideaux="#b197fc"))
+    S.add(fenetre(80, 100, 200, 180, "#ffa94d", rideaux="#b197fc", vue="couchant", broderie="etoile"))
     S.add(tour_cubes(620, 600, 0.9))
     S.add(maman(570, 770, 1.7, expr="sourire", bras="hanches", regard=(-1, 0)))
     S.add(bao(250, 770, 1.15, pyjama=False, expr="fache", bras="poing", regard=(1, 0)))
@@ -123,7 +123,7 @@ def p02():
 def p03():
     S = Scene()
     chambre(S)
-    S.add(fenetre(80, 100, 200, 180, "#5f3dc4", rideaux="#b197fc", nuit_=True))
+    S.add(fenetre(80, 100, 200, 180, "#5f3dc4", rideaux="#b197fc", nuit_=True, vue="village", broderie="etoile"))
     S.add(bao(420, 760, 1.4, expr="baille", bras="etire", rot=-8))
     S.add(mouvement(270, 520, 1.1, rot=-20), mouvement(570, 520, 1.1, rot=20))
     S.add(baille_txt(640, 280, 50, 3))

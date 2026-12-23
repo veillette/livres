@@ -11,7 +11,7 @@ def cuisine(S, fen=True, tasses=True):
     interieur(S, "#fff4e6", "#e8c39e", 600, papier="#ffd8a8")
     if fen:
         S.add(fenetre(80, 110, 170, 150, "#a5d8ff", rideaux="#ff8787",
-                      contenu=soleil(200, 150, 26, rayons=False) + nuage(120, 220, 0.5)))
+                      contenu=soleil(200, 150, 26, rayons=False) + nuage(120, 220, 0.5), broderie="coeur"))
     if tasses:
         S.add(etagere(640, 150, 220, objets=g([tasse(580, 150, 1.0, "#4dabf7"), tasse(640, 150, 1.0, "#ffd43b"), tasse(700, 150, 1.0, "#ff8787")])))
 
@@ -34,7 +34,7 @@ def bol_myrtilles(x, y):
 def couverture():
     S = Scene()
     cuisine(S, fen=False)
-    S.add(fenetre(560, 120, 160, 150, "#a5d8ff", rideaux="#ff8787"))
+    S.add(fenetre(560, 120, 160, 150, "#a5d8ff", rideaux="#ff8787", vue="verger", broderie="coeur"))
     S.add(tapis(400, 730, 250, 45, "#ffc9c9", "#ff8787"))
     S.add(perso("ours", 400, 740, 1.75, expr="rire", bras="large", **PETIT,
                 objet=gateau(0, -8, 0.72)))
@@ -133,7 +133,7 @@ def p07():
     dehors = (rect(0, 0, 800, 800, "#a5d8ff") + rect(0, 330, 800, 400, "#8ce99a")
               + perso("lapin", 640, 365, 0.85, expr="joie", bras="salut", regard=(-1, 0))
               + perso("souris", 530, 365, 0.75, expr="rire", bras="salut", regard=(-1, 0)))
-    S.add(fenetre(450, 110, 260, 200, "#a5d8ff", rideaux="#ff8787", contenu=dehors))
+    S.add(fenetre(450, 110, 260, 200, "#a5d8ff", rideaux="#ff8787", contenu=dehors, broderie="coeur"))
     S.add(texte(580, 380, "On arrive !", 40, "#e8590c"))
     S.add(perso("ours", 250, 700, 1.4, expr="content", bras="donne", **PETIT,))
     S.add(table(480, 780, 420, 170, "#c68642", nappe="#d0ebff"))

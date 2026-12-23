@@ -17,6 +17,8 @@ def lunettes_rouges(x, y, s=1.0, flip=False, rot=0):
     m = [cercle(-19, -152, 16, "#e7f5ff", opacity=0.25), cercle(19, -152, 16, "#e7f5ff", opacity=0.25),
          cercle(-19, -152, 16, "none", stroke=ROUGE, stroke_width=5), cercle(19, -152, 16, "none", stroke=ROUGE, stroke_width=5),
          trait(-4, -152, 4, -152, ROUGE, 4), trait(-35, -154, -50, -160, ROUGE, 4), trait(35, -154, 50, -160, ROUGE, 4)]
+    for dx in (-19, 19):
+        m.append(chemin(f"M {dx-10} -155 q 2 -7 9 -8", stroke="#fff", sw=2.5, opacity=0.85))
     return place(m, x, y, s, flip=flip, rot=rot)
 
 
@@ -124,7 +126,7 @@ def p02():
 def p03():
     S = Scene()
     cabinet(S)
-    S.add(table(400, 760, 340, 120, "#c68642"))
+    S.add(table(400, 760, 340, 120, "#c68642", motif="etoile"))
     S.add(rect(300, 600, 200, 30, "#495057", rx=12), g([cercle(360, 590, 30, "none", stroke=ROUGE, stroke_width=8),
                                                           cercle(440, 590, 30, "none", stroke=ROUGE, stroke_width=8), trait(390, 590, 410, 590, ROUGE, 6)]))
     S.add(plume(160, 790, 1.15, expr="triste", bras="joues"))
@@ -182,12 +184,12 @@ def p08():
     S = Scene()
     interieur(S, "#3b2a7a", "#2b1f5c", y=600)
     S.add(fenetre(80, 80, 180, 170, "#141c3a", nuit_=True))
-    S.add(lit(380, 780, 440, "#e5dbff", "#74c0fc"))
+    S.add(lit(380, 780, 440, "#e5dbff", "#74c0fc", motif="etoile"))
     S.add(plume(280, 720, 0.6, expr="dort"))
-    S.add(rect(220, 655, 380, 85, "#74c0fc", rx=18))
+    S.add(edredon(220, 655, 380, 85, "#74c0fc", "etoile"))
     S.add(rect(650, 640, 120, 160, "#c68642", rx=6), rect(640, 630, 140, 18, "#a0693a", rx=6))
     S.add(g([cercle(685, 616, 16, "none", stroke=ROUGE, stroke_width=5), cercle(725, 616, 16, "none", stroke=ROUGE, stroke_width=5), trait(700, 616, 710, 616, ROUGE, 4)]))
-    S.add(lampe(752, 630, 0.45, allumee=False), zzz(330, 520, 1.0, "#e5dbff"))
+    S.add(lampe(752, 630, 0.45, allumee=False, motif="etoile"), zzz(330, 520, 1.0, "#e5dbff"))
     S.cachette(560, 70, "air")
     return S
 

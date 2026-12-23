@@ -42,11 +42,12 @@ def mare(S, y=560, soir=False, graine=52, nuit_=False):
     collines(S, y - 10, "#364fc7" if nuit_ else "#b2f2bb", graine=graine)
     sol(S, y, "#2f9e44" if nuit_ else "#8ce99a")
     S.add(ellipse(580, y + 180, 300, 110, "#4dabf7"))
+    reflets_eau(S, 350, y + 113, 450, 130, graine, 0.28 if nuit_ else 0.6)
     for k in range(4):
         S.add(chemin(f"M {360 + k * 110} {y + 140 + (k % 2) * 40} q 20 -10 40 0", stroke="#a5d8ff", sw=5))
-    S.add(nenuphar(420, y + 200, 0.8, "#ffc9d6"), nenuphar(660, y + 130, 0.7))
+    S.add(nenuphar(420, y + 200, 0.8, "#ffc9d6", detail=True), nenuphar(660, y + 130, 0.7, detail=True))
     for k in range(5):
-        S.add(roseau(830 - k * 26, y + 100 + k * 6, 0.45 + (k % 2) * 0.1, penche=-6 + k * 3, visage_=False))
+        S.add(roseau(830 - k * 26, y + 100 + k * 6, 0.45 + (k % 2) * 0.1, penche=-6 + k * 3, visage_=False, detail=True))
 
 
 def plouf(x, y, s=1.0):
@@ -164,7 +165,7 @@ def p10():
     S = Scene()
     mare(S)
     S.add(lievre(170, 700, 1.25, expr="surpris", bras="bas", regard=(1, 1)))
-    S.add(nenuphar(500, 740, 0.9))
+    S.add(nenuphar(500, 740, 0.9, detail=True))
     S.add(grenouille(480, 732, 0.55, expr="inquiet", bras="calin", regard=(-1, 0)))
     S.add(bulle(520, 300, 400, 110, "Tu… tu vas\nnous manger ?", 34, pointe=(480, 580)))
     return S
@@ -174,7 +175,7 @@ def p11():
     S = Scene()
     mare(S)
     S.add(lievre(170, 720, 1.3, expr="sourire", bras="ouverts", regard=(1, 1)))
-    S.add(nenuphar(500, 740, 0.9))
+    S.add(nenuphar(500, 740, 0.9, detail=True))
     S.add(grenouille(480, 732, 0.55, expr="surpris", bras="bas", regard=(-1, 0)))
     S.add(bulle(330, 170, 560, 130, "Mais non ! Je mange de l'herbe.\nEt moi aussi, j'ai peur de tout.", 32, pointe=(190, 400)))
     return S
@@ -207,7 +208,7 @@ def p14():
     mare(S, nuit_=True)
     S.add(lievre(200, 720, 1.3, expr="dort", bras="calin"))
     S.add(grenouille(320, 712, 0.5, expr="dort", bras="calin"))
-    S.add(nenuphar(470, 740, 0.7))
+    S.add(nenuphar(470, 740, 0.7, detail=True))
     S.add(grenouille(450, 734, 0.5, expr="dort", bras="calin"))
     S.add(zzz(270, 400, 1.0, "#e5dbff"))
     return S

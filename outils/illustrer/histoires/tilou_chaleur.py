@@ -130,7 +130,7 @@ def p02():
     S.add(maman(600, 690, 1.3, expr="sourire", bras="bas", regard=(-1, 0.3)))
     S.add(tilou_maison(300, 760, 1.4, expr="content", bras="porte", acc=("echarpe",), couleur_acc="#1c7ed6",
                        objet=chocolat(0, -40, 0.8)))
-    S.add(table(380, 790, 560, 120, "#a0693a"))
+    S.add(table(380, 790, 560, 120, "#a0693a", motif="flocon"))
     S.add(texte(250, 230, "Ahhh…", 72, CHAUD, contour="#fff"))
     return S
 
@@ -167,7 +167,7 @@ def p05():
     cuisine(S)
     S.add(tilou_maison(120, 700, 1.0, expr="surpris", bras="pense", regard=(1, 0.5)))
     S.add(maman(690, 700, 1.05, expr="malin", bras="montre", regard=(-1, 0.5)))
-    S.add(table(400, 790, 560, 150, "#a0693a", nappe="#e7f5ff"))
+    S.add(table(400, 790, 560, 150, "#a0693a", nappe="#e7f5ff", motif="flocon"))
     S.add(assiette(280, 625, 1.3), glacon_cube(280, 630, 1.0))
     S.add(mitaine(510, 590, 1.0, "#e03131"), glacon_cube(510, 560, 0.5))
     S.add(pensee(260, 200, 60, texte(260, 225, "?", 70, "#7048e8"), depuis=(150, 420)))
@@ -179,7 +179,7 @@ def p06():
     S = Scene()
     cuisine(S)
     S.add(horloge(400, 260, 50, heure=4))
-    S.add(table(400, 790, 640, 150, "#a0693a", nappe="#e7f5ff"))
+    S.add(table(400, 790, 640, 150, "#a0693a", nappe="#e7f5ff", motif="flocon"))
     S.add(assiette(250, 625, 1.3), glacon_cube(250, 630, 1.0, fondu=0.8))
     S.add(mitaine(560, 600, 1.0, "#e03131", rot=-10))
     S.add(place(glacon_cube(0, 0, 1.0, 0.1), 560, 640, 0.9))
@@ -282,7 +282,7 @@ def p13():
     S.add(chemin("M 210 100 L 330 100 Q 300 250 340 410 L 210 410 Z", "#e64980"),
           chemin("M 590 100 L 470 100 Q 500 250 460 410 L 590 410 Z", "#e64980"),
           rect(190, 90, 420, 14, "#adb5bd", rx=7))
-    S.add(lampe(680, 600, 1.0, allumee=True))
+    S.add(lampe(680, 600, 1.0, allumee=True, motif="flocon"))
     S.add(tilou_maison(400, 770, 1.3, expr="content", bras="large", habit="#9775fa"))
     return S
 
@@ -295,7 +295,7 @@ def bouillotte(x, y, s=1.0):
 def p14():
     S = Scene()
     interieur(S, "#e5dbff", "#c68642", 620, papier="#d0bfff")
-    S.add(lit(420, 780, 480, "#74c0fc", "#4dabf7"))
+    S.add(lit(420, 780, 480, "#74c0fc", "#4dabf7", motif="flocon"))
     S.add(tilou_maison(300, 680, 0.8, expr="dort", habit="#9775fa"))
     S.add(lit_couverture(420, 780))
     S.add(papa(680, 640, 1.0, expr="sourire", bras="porte", objet=bouillotte(0, -50, 0.6), regard=(-1, 0.3)))
@@ -303,7 +303,7 @@ def p14():
 
 
 def lit_couverture(x, y):
-    return rect(x - 230, y - 140, 460, 100, "#4dabf7", rx=24)
+    return edredon(x - 230, y - 140, 460, 100, "#4dabf7", "flocon")
 
 
 def p15():

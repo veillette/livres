@@ -220,7 +220,7 @@ def p09():
     interieur(S, "#e7f5ff", "#c99a6e", y=620)
     S.add(rect(170, 80, 460, 480, "#fff", rx=10))
     S.add(rect(190, 100, 420, 440, "#a5d8ff"))
-    S.add(sapin(300, 540, 0.8, neige=True), sapin(520, 540, 0.6, neige=True))
+    S.add(sapin(300, 540, 0.8, neige=True, detail=True), sapin(520, 540, 0.6, neige=True, detail=True))
     S.add(rect(190, 100, 420, 440, "#f1f3f5", opacity=0.75))
     r = random.Random(9)
     for _ in range(40):
@@ -278,7 +278,7 @@ def p13():
     ciel(S, "#a5d8ff", "#f1f3f5")
     sol(S, 600, "#f8f9fa", couleur2="#e7f5ff", y2=700)
     flocons(S, 30, 13, (0, 0, 800, 560))
-    S.add(sapin(90, 620, 0.9, neige=True), sapin(720, 620, 0.8, neige=True))
+    S.add(sapin(90, 620, 0.9, neige=True, detail=True), sapin(720, 620, 0.8, neige=True, detail=True))
     S.add(cercle(400, 640, 130, "#fff", stroke="#dee2e6", stroke_width=3), cercle(400, 470, 90, "#fff", stroke="#dee2e6", stroke_width=3), cercle(400, 340, 62, "#fff", stroke="#dee2e6", stroke_width=3))
     S.add(cercle(380, 330, 7, ENCRE), cercle(420, 330, 7, ENCRE), poly([(400, 345), (440, 355), (400, 360)], "#ff922b"))
     S.add(rect(360, 250, 80, 40, ENCRE), rect(340, 285, 120, 12, ENCRE))
@@ -294,7 +294,7 @@ def p13():
 def p14():
     S = Scene()
     ciel(S, "#a5d8ff", "#e7f5ff")
-    S.add(sapin(90, 330, 0.9, neige=True), sapin(720, 330, 0.8, neige=True))
+    S.add(sapin(90, 330, 0.9, neige=True, detail=True), sapin(720, 330, 0.8, neige=True, detail=True))
     S.add(rect(0, 330, 800, 470, S.degrade(["#74c0fc", "#1c7ed6"])))
     S.add(rect(0, 300, 800, 50, "#e7f5ff", stroke="#a5d8ff", stroke_width=4))
     S.add(texte(700, 336, "glace 0 °C", 30, "#1971c2"))

@@ -2,12 +2,204 @@
 
 Revue du 29 septembre 2026 : **86 livres, 1 426 pages et 1 234 illustrations SVG**.
 Catalogue actuel : **272 livres, 4 222 pages et 3 635 illustrations SVG**
-(cache hors ligne `v43`).
+(cache hors ligne `v53`).
 
 [Voir des exemples avant/après](revue-images-comparaison.png) ou ouvrir
 [la revue interactive](revue-images.html).
 
 Les couvertures et toutes les illustrations ont été parcourues en planches, avec une vérification des silhouettes, des accessoires, des expressions et de la continuité des scènes. Les légendes SVG et les vignettes ont aussi été mesurées dans Chromium. Le tableau ci-dessous conserve le détail de la revue par livre.
+
+## Retouche du 23 décembre 2026 — cinq histoires d'oiseaux
+
+- **L'hirondelle part en voyage** — reflets bleus sur les ailes, marques claires de la queue et brins de paille dans le nid de boue.
+- **Pinson chante faux** — rameaux feuillus, nœud dans l'écorce et perchoir sous les pattes de Pinson sur la couverture.
+- **La chouette qui vole sans bruit** — taches claires des ailes, pierres de la voûte et reflets sur la cloche.
+- **La légende du colibri** — plumes de la gorge et de la queue, ailes translucides et éclat sur la goutte. Le bec rejoint la fleur puis le centre des rides de la rivière.
+- **Les Deux Pigeons** — rémiges de l'aile déployée ou froissée, reflets du cou, planches du pigeonnier et perchoir de Gris-Gris.
+
+Les 58 illustrations modifiées se limitent à ces cinq livres. Planches et
+cachettes vérifiées. Catalogue inchangé à 272 livres, 4 222 pages et
+3 635 SVG. Cache hors ligne `v53`.
+
+## Retouche du 23 décembre 2026 — trois histoires sur la glace
+
+- **Papa manchot et son œuf** — petites plumes du poitrail, reflets sur les ailes et duvet du poussin. Les deux nageurs sont visibles en entier sous la lumière de la surface.
+- **L'ours blanc sur la banquise** — fourrure, griffes, museau et couches de neige autour de la tanière. Sous l'eau, les pattes avant rament et les pattes arrière suivent le corps.
+- **Pingo glisse !** — relief des montagnes et reflets entre les plaques de glace, lacets et semelle crantée de la botte, planches veinées et clouées des caisses.
+
+Les 31 illustrations retouchées se limitent à ces trois livres. Planches et
+cachettes vérifiées. Catalogue inchangé à 272 livres, 4 222 pages et
+3 635 SVG. Cache hors ligne `v52`.
+
+## Retouche du 23 décembre 2026 — deux visites au cabinet
+
+- **Les dents de Timéo** — commandes du fauteuil, lampe articulée, reflets du miroir et robinet du lavabo. Clara se tient derrière le fauteuil pour approcher le petit miroir et le jet d'eau de la bouche de Timéo.
+- **Lou chez le docteur** — toise girafe, table avec rouleau de papier, otoscope et stéthoscope relié aux oreilles du docteur. Lou est assise au bord de la table pendant l'auscultation et le test des réflexes.
+
+Les 18 illustrations modifiées se limitent à ces deux livres. Planches et
+cachettes vérifiées. Catalogue inchangé à 272 livres, 4 222 pages et
+3 635 SVG. Cache hors ligne `v51`.
+
+## Retouche du 23 décembre 2026 — cinq métiers sur roues
+
+- **L'autobus de Madame Nadia** — rétroviseur, essuie-glace et poignées suspendues. La rampe striée descend de la porte du milieu ouverte. La roue de Jacques se détache de celle du bus.
+- **Le camion de vidanges** — bras articulé du lève-bac, nervures des bacs et de la benne, vérin et rivets du compacteur.
+- **Le garage de Sofia** — jantes à cinq écrous, passages de roue, portières et rétroviseur. La clé à œil de Sofia entoure l'écrou supérieur.
+- **Une journée chez les pompiers** — volets à lames des coffres, raccords des tuyaux et manomètre sur le flanc du camion.
+- **Inès, policière** — damier de la voiture, visières du feu, fenêtres du commissariat et planches des étals du marché.
+
+Les 45 illustrations retouchées se limitent à ces cinq livres. Planches et
+cachettes vérifiées. Catalogue inchangé à 272 livres, 4 222 pages et
+3 635 SVG. Cache hors ligne `v50`.
+
+## Retouche du 23 décembre 2026 — cinq histoires du jardin
+
+- **Bzzz ! La ruche des abeilles** — relief des parois de cire, éclats dans le miel, veines et clous des planches de la ruche.
+- **L'araignée tisse sa toile** — pattes annelées, motifs autour de la croix de l'épeire, écorce des troncs et liseré bleu des fils sur le ciel clair.
+- **La chenille qui devient papillon** — volume des segments de la chenille, nervures et taches noires sur les ailes du machaon de face et de profil.
+- **Léon prend son temps** — trèfles perlés de rosée, cernes de la souche et halos des lucioles du soir.
+- **Fourmi et la grosse miette** — épis parmi les herbes, creux dans la mie et bord doré qui suit la miette quand elle roule.
+
+Les 48 illustrations retouchées se limitent à ces cinq livres. Planches et
+cachettes vérifiées. Catalogue inchangé à 272 livres, 4 222 pages et
+3 635 SVG. Cache hors ligne `v49`.
+
+## Retouche du 23 décembre 2026 — cinq histoires au bord de l'eau
+
+- **Le prince grenouille** — feuilles de nénuphars nervurées, roseaux et reflet de la lune derrière Crapouille.
+- **La Tortue et les deux Canards** — plumes qui suivent les ailes levées, berges de la mare et reflets sur les méandres vus du ciel.
+- **Le vilain petit canard** — brins de paille du nid, duvet des canetons, éclats sur la glace et roseaux écartés pour dégager le visage du caneton en hiver.
+- **Le Loup et l'Agneau** — galets et sillages orientés vers la droite, dans le sens du courant.
+- **Le Cerf se voyant dans l'eau** — touffes d'herbe et leurs reflets sur la rive, nénuphars de part et d'autre du reflet du cerf.
+
+Les 63 illustrations modifiées depuis le lot précédent appartiennent à ces
+cinq livres. Planches et cachettes revues, 3 635 SVG vérifiés sans erreur,
+87 tests JavaScript et 11 tests Python réussis. Le cache hors ligne passe à `v48`.
+
+## Retouche du 23 décembre 2026 — mares, rivières et océan
+
+Les reflets s'allongent au premier plan. Sous l'eau, la lumière dessine des
+arcs près de la surface. Sur la plage, des galets ponctuent les rides du sable.
+
+- **Coralie et l'océan tout propre** — algues feuillues aux couleurs ternies dans l'eau polluée, puis vertes dans l'eau claire.
+- **La voile jaune** — coutures des deux voiles, liseré et clous des coques en bois.
+- **Marina et la perle perdue** — coquillages festonnés aux côtes en relief et algues nervurées.
+- **Ondine et la tempête** — gouttes d'écume au-dessus des crêtes des vagues.
+- **La Grenouille et le Bœuf** — nénuphars bordés de vert sombre et reflets entre les roseaux.
+- **Un château pour la marée** — galets et sillons du sable décalés selon la hauteur de l'eau.
+- **Le lapin et le Roi Dragon** — rides du sable sur la rive et algues autour du palais.
+- **Le Chêne et le Roseau** — feuilles effilées et épis mouchetés qui suivent le mouvement des tiges.
+- **Nina, la princesse pirate** — cordages, coutures, rivets et reflets dans les hublots de la Sardine.
+- **Les trois boucs et le troll** — clous et veines des planches au-dessus du courant.
+- **Le Rat et l'Huître** — éclats sur la mer et coquillages striés sur le sable.
+- **Le Lièvre et les Grenouilles** — roseaux, gouttes sur les feuilles et reflets atténués la nuit.
+- **Du têtard à la grenouille** — reflets vus depuis la berge et particules en suspension sous la surface.
+- **Fâchés !** — bordure d'écume derrière le château, mer moins brillante sous l'orage.
+- **Le voyage du saumon** — rayons de la queue et de la dorsale, écailles fines sous les taches du flanc.
+- **La baleine qui chante** — ombre bleutée et mouchetures sur la longue nageoire pectorale.
+- **Le poulpe aux huit bras** — galets, algues et coquillages en relief autour du refuge.
+- **Les bébés tortues de mer** — reflets adoucis au clair de lune et petits galets sur le rivage.
+- **Dix grenouilles sur un nénuphar** — nervures et gouttes sur la grande feuille sous les grenouilles à compter.
+- **Le voyage d'une goutte d'eau** — éclats sur le contour de Plic et veines des cailloux de la rivière.
+
+La comparaison des empreintes avec le lot précédent dénombre 214 illustrations
+modifiées dans ces vingt livres. Le dessin partagé de la baleine conserve son
+aspect d'origine dans le livre sur le son. Planches et cachettes revues, 3 635 SVG
+vérifiés sans erreur, 87 tests JavaScript et 11 tests Python réussis. Le cache
+hors ligne passe à `v47`.
+
+## Retouche du 23 décembre 2026 — meubles, tissus et objets du quotidien
+
+Vingt autres livres ont reçu des motifs propres à leurs scènes. Les tables ont
+des pieds tournés et une traverse incrustée ou une nappe à ourlets piqués.
+Les lampes ont un pied en céramique, un abat-jour plissé et une tirette.
+
+- **Boucle d'or et les trois dragons** — losanges sur les dossiers, y compris celui de la chaise cassée.
+- **La petite marmite** — rivets des anses, reflets du cuivre martelé et cerclage.
+- **Le gâteau d'anniversaire** — crème et coulis entre les génoises, petits cœurs assortis à la nappe.
+- **Lina et l'aimant** — losanges de bois clair sous le plateau des expériences.
+- **Mamie parle une autre langue** — fleurs sur la nappe et sur l'édredon orange de Nora.
+- **Petit Ours ne veut pas dormir** — empreintes de pattes sur le boutis violet et le pied de lampe.
+- **Tilou a froid aux pattes** — flocons brodés sur l'édredon bleu et les nappes.
+- **La lune de l'Aïd** — étoiles sur les nappes du repas et la lampe.
+- **Le masque du carnaval** — frises de losanges sur les nappes de l'atelier.
+- **La citrouille turquoise** — feuilles alternées sur les nappes des tables de friandises.
+- **Les crêpes de Papi Jo** — frise florale et piqûres sur les nappes de la cuisine.
+- **La citrouille d'Halloween** — feuilles sur les nappes et le pied de lampe.
+- **La petite poule rousse** — bordures de feuilles sur les nappes autour du pain.
+- **La princesse qui ne voulait pas dormir** — ciel étoilé sur l'édredon et bagues sur les montants du lit.
+- **Une journée à la bibliothèque** — filets dorés et titres stylisés au-dessus des cotes, jusque sur les livres inclinés.
+- **Les huit lumières de Hanoukka** — volutes et reflets du chandelier sous les bougies à compter.
+- **Où est passé mon dinosaure ?** — consoles de l'étagère, pages et signets des livres éparpillés.
+- **Les lunettes de Plume** — reflets sur les verres et étoiles sur la couverture.
+- **La journée du maître** — tablette, trois craies et brosse sous le tableau.
+- **Le tambour de la fête** — notes brodées sur l'édredon de Sami et supports de l'étagère.
+
+Comparaison des planches avant et après, revue des cachettes, régénération du
+catalogue et vérification des 3 635 SVG sans erreur. Les 117 empreintes modifiées
+depuis le lot précédent appartiennent à ces vingt livres. Les 87 tests JavaScript
+et les 11 tests Python passent. Le cache hors ligne passe à `v46`.
+
+## Retouche du 23 décembre 2026 — arbres et sous-bois
+
+Les bouquets de feuilles découpent les silhouettes des arbres. Les stries du bois
+se prolongent jusqu'aux racines. Sur les sapins, des rameaux se dessinent entre
+les étages et retiennent la neige au creux des branches.
+
+- **Flocon, la fée de l'hiver** — bourgeons entourés de jeunes feuilles et sapins chargés de neige.
+- **Bonne année, grosse santé !** — neige sur les fourches des sapins le long de la route et derrière les vitres.
+- **Le cerf-volant de papa** — feuilles nervurées autour du cerf-volant coincé dans le chêne.
+- **Le cardinal rouge** — petites fleurs blanches à cœur doré derrière les oiseaux au printemps.
+- **Inès et les trois souhaits** — relief du feuillage autour des pommes et écorce du verger.
+- **Le loup et sa meute** — branches plus lisibles dans les sapinières de jour et de nuit.
+- **La tempête de Noël** — rameaux enneigés sur les sapins inclinés par le vent.
+- **Les pommes de travers** — feuilles nervurées au sol et cailloux de plus en plus petits au loin.
+- **Rose et le petit dragon** — aiguilles en éventail derrière Rose et le dragon.
+- **L'arbre aux mercis** — frise de feuilles d'érable sur le pot et couronnes des érables du jardin.
+- **Le castor bâtisseur** — feuillus et conifères aux silhouettes distinctes sur la rive.
+- **La Cigale et la Fourmi** — feuillage d'automne et neige sur les sapins autour de la porte.
+- **L'écureuil et ses cachettes** — écorces noueuses et feuillages des trois saisons.
+- **Filou et le miroir** — rameaux des sapins reproduits dans le reflet inversé du lac.
+- **Gaston le glaçon** — neige sur les branches au-dessus du lac gelé.
+- **Le Lièvre et la Tortue** — racines et feuilles des arbres qui jalonnent la course.
+- **Le Loup et le Chien** — aiguilles éclairées et ombrées en lisière de forêt.
+- **Basile se balance** — feuillage en relief autour des balançoires et du hamac.
+- **Castor et la cabane perchée** — écorce du grand chêne, fixations de la plateforme, toit et fenêtre à carreaux.
+- **Hansel et Gretel** — lisière découpée et vue sur les sapins depuis la maison.
+
+Planches avant et après, gros plans et contrôle des cachettes. Après régénération
+complète, seules les 167 empreintes de ce deuxième lot ont changé par rapport
+au premier. Vérification des SVG et tests Python et JavaScript. Cache hors ligne `v45`.
+
+## Retouche du 23 décembre 2026
+
+Les fenêtres de vingt livres gagnent en profondeur. Les paysages suivent la saison
+et l'heure du récit. Les rideaux brodés tiennent à la tringle par des anneaux dorés.
+
+- **Un cœur pour Monsieur Gustave** — petits cœurs sur les rideaux qui encadrent la mangeoire.
+- **Le jour où j'ai perdu ma dent** — maisons éclairées sous la lune et village au réveil.
+- **Mon premier dodo chez Mamie** — verger en silhouettes derrière l'oiseau du soir.
+- **Des biscuits pour le père Noël** — flocons brodés autour de la lune et du traîneau.
+- **Le premier Noël de Samir** — toits enneigés derrière les flocons de papier de la classe.
+- **Je n'ai pas sommeil !** — collines roses au couchant, puis fenêtres éclairées.
+- **Le Singe et le Chat** — collines mauves et feuilles sur les rideaux orange.
+- **Trop de bruit à minuit** — village nocturne et étoiles brodées autour des feux d'artifice.
+- **Zoé et la petite ampoule** — ciel assombri et lueurs aux fenêtres voisines.
+- **Le boulanger de la nuit** — même village pendant la fournée et au matin.
+- **Le Petit Chaperon rouge** — sapins derrière les carreaux et feuilles brodées.
+- **Deux galettes pour Gaspard** — village enneigé et flocons dans les deux cuisines.
+- **L'enveloppe rouge de Lin** — sapins et cheminées derrière les découpages de papier.
+- **La fête à la fenêtre** — flocons sur les pans roses qui encadrent Romane.
+- **Le chaton d'Halloween** — toits sous la lune et étoiles sur les rideaux violets.
+- **Le bouquet de maman** — arbres en fleurs et petites corolles sur les rideaux.
+- **L'étoile de Noël** — étoiles claires sur les rideaux rouges.
+- **Le gâteau de Petit Ours** — verger et petits cœurs dans la cuisine.
+- **Le poisson d'avril de Mathis** — arbres roses devant la classe au printemps.
+- **Boucle d'or et les trois ours** — verger et feuilles brodées aux deux fenêtres.
+
+Revue des planches, des détails avant et après et des cachettes. Régénération
+complète, 122 empreintes modifiées dans ces seuls livres, vérification des images
+et tests Python et JavaScript. Le cache hors ligne passe à `v44`.
 
 ## Corrections communes
 

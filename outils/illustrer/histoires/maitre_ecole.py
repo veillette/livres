@@ -40,6 +40,10 @@ def classe(S, tableau=True, fen=True):
     interieur(S, "#fff9db", "#e8c39e", 600, plinthe="#d9a066")
     if tableau:
         S.add(rect(170, 70, 460, 280, TABLEAU, rx=10, stroke="#c68642", stroke_width=12))
+        S.add(rect(178, 348, 444, 12, cylindre("#b87b40", vertical=True), rx=4),
+              rect(525, 330, 64, 18, "#624635", rx=4), rect(525, 341, 64, 7, "#adb5bd", rx=2))
+        for k, c in enumerate(("#ffffff", "#ffd8a8", "#a5d8ff")):
+            S.add(rect(200 + 32 * k, 341, 25, 7, c, rx=3))
     if fen:
         S.add(fenetre(660, 100, 110, 160, "#a5d8ff"))
 
@@ -95,7 +99,7 @@ def p01():
     classe(S)
     S.add(horloge(400, 150, 50, 8, 0))
     for x in (140, 600):
-        S.add(table(x, 760, 280, 120, "#ffa94d"))
+        S.add(table(x, 760, 280, 120, "#ffa94d", motif="losange"))
     S.add(pot_crayons(90, 610), pot_crayons(650, 610))
     S.add(pot_peinture(170, 625, 0.6, "#fa5252"), pot_peinture(560, 625, 0.6, "#4dabf7"))
     S.add(ali(380, 790, 1.55, expr="content", bras="porte", objet=livres_pile(0, -40, 1.1)))
@@ -203,8 +207,8 @@ def p08():
 def p09():
     S = Scene()
     classe(S, tableau=False)
-    S.add(lampe(120, 590, 0.8))
-    S.add(chaise(400, 640, 1.1, "#c68642"))
+    S.add(lampe(120, 590, 0.8, motif="losange"))
+    S.add(chaise(400, 640, 1.1, "#c68642", sculptee=True))
     k = 1.4
     livre = g([rect(-50, -100, 100, 70, "#e64980", rx=4), rect(-2, -100, 4, 70, "#c2255c")])
     S.add(ali(400, 590 + 46 * k, k, expr="content", bras="porte", jambes="none", chaussures="none", objet=livre))

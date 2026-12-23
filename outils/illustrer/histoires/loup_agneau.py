@@ -28,6 +28,17 @@ def ruisseau(S, y=560, soir=False):
     collines(S, y - 20, "#b2f2bb", graine=31)
     sol(S, y, "#8ce99a")
     S.add(chemin(f"M 0 {y + 130} Q 200 {y + 110} 400 {y + 140} T 800 {y + 150} L 800 800 L 0 800 Z", "#4dabf7"))
+    S.add(chemin(f"M 0 {y + 130} Q 200 {y + 110} 400 {y + 140} T 800 {y + 150}",
+                 stroke="#259784", sw=6))
+    # Les sillages partent vers la droite comme la flèche du courant.
+    for x, dy, taille in ((55, 164, 0.95), (133, 151, 0.5), (633, 197, 0.7), (736, 184, 0.92)):
+        S.add(place([ellipse(0, 0, 34, 6, "#226790", opacity=0.32),
+                     chemin("M 62 -6 Q -25 -15 -30 0 Q -28 13 83 6 M 10 12 l 34 1",
+                            stroke="#e1faff", sw=3),
+                     ellipse(0, -8, 23, 13, volume("#a29c91")),
+                     ellipse(-6, -13, 9, 3, "#dbd6c7", rot=-15)], x, y + dy, taille))
+    for x, dy in ((21, 125), (97, 121), (180, 120), (656, 145), (785, 146)):
+        S.add(herbe(x, y + dy, 0.8, "#25985d"))
     for k in range(8):
         x0 = 60 + (k % 4) * 190 + (k // 4) * 80
         S.add(chemin(f"M {x0} {y + 180 + (k // 4) * 50 + (k % 2) * 14} q 25 -10 50 0", stroke="#d0ebff", sw=5))

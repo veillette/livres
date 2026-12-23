@@ -32,7 +32,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/04-petit-miroir.svg",
-      description: "Sous une grosse lampe allumée, Clara, avec un calot et un masque, regarde les dents de Timéo avec un petit miroir rond.",
+      description: "Sous une grosse lampe allumée, Clara, coiffée d'un calot et masquée, se tient derrière le fauteuil et regarde les dents de Timéo avec un petit miroir rond.",
       texte: "Clara met son masque et allume une grosse lampe.\n\nAvec un petit miroir rond, elle regarde derrière chaque dent. Pas de trou, pas de tache !",
     },
     {

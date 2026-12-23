@@ -150,7 +150,7 @@ def p08():
     S = Scene()
     cuisine(S)
     S.add(sac(640, 330, 0.7, "#f8f9fa", ecrit="farine"))
-    S.add(table(400, 600, 300, 60, nappe="#ffc9c9"))
+    S.add(table(400, 600, 300, 60, nappe="#ffc9c9", motif="feuille"))
     S.add(poule(180, 790, 1.2, expr="sourire", bec_ouvert=True))
     trio(S, pos=(400, 540, 700))
     pas_moi(S)
@@ -172,7 +172,7 @@ def p09():
 def p10():
     S = Scene()
     cuisine(S)
-    S.add(table(270, 700, 240, 100, nappe="#fff"))
+    S.add(table(270, 700, 240, 100, nappe="#fff", motif="feuille"))
     S.add(pain(270, 590, 1.0))
     S.add(poule(130, 800, 1.1, expr="malin", bec_ouvert=True))
     trio(S, "rire", pos=(430, 570, 710))
@@ -184,7 +184,7 @@ def p10():
 def p11():
     S = Scene()
     cuisine(S)
-    S.add(table(400, 790, 360, 110, nappe="#fff"))
+    S.add(table(400, 790, 360, 110, nappe="#fff", motif="feuille"))
     S.add(pain(400, 660, 1.2))
     S.add(poule(250, 800, 1.2, expr="fache", ailes="haut"))
     for k, x in enumerate((500, 570, 640)):
@@ -204,7 +204,7 @@ def p12():
 def p13():
     S = Scene()
     ferme(S)
-    S.add(table(400, 790, 420, 110, nappe="#fff"))
+    S.add(table(400, 790, 420, 110, nappe="#fff", motif="feuille"))
     S.add(pain(340, 660, 1.0), pain(470, 660, 1.0))
     S.add(poule(400, 800, 1.0, expr="rire", ailes="haut"))
     S.add(chat(110, 790, 0.9, expr="miam"), chien(700, 790, 0.9, expr="miam"), cane(230, 740, 0.8, expr="miam"))

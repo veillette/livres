@@ -6,17 +6,17 @@ GRIS = "#adb5bd"
 
 
 def caneton(x, y, s=0.6, **k):
-    return canard(x, y, s, **k)
+    return canard(x, y, s, detail=True, **k)
 
 
 def vilain(x, y, s=0.8, **k):
     k.setdefault("couleur", GRIS)
-    return canard(x, y, s, **k)
+    return canard(x, y, s, detail=True, **k)
 
 
 def maman_cane(x, y, s=1.2, **k):
     k.setdefault("couleur", "#f8f9fa")
-    return canard(x, y, s, **k)
+    return canard(x, y, s, detail=True, **k)
 
 
 def etang_(S, hiver=False, printemps=True, y=520):
@@ -24,6 +24,9 @@ def etang_(S, hiver=False, printemps=True, y=520):
         ciel(S, "#a5b4c8", "#e9ecef")
         sol(S, y, "#f8f9fa")
         S.add(ellipse(400, y + 180, 480, 170, "#d0ebff"))
+        for xx, yy in ((94, 126), (263, 219), (509, 109), (662, 178)):
+            S.add(chemin(f"M {xx} {y + yy} l 66 -38 m -32 33 l 36 -21",
+                         stroke="#fff", sw=6, opacity=0.8))
         flocons(S, 50, graine=4)
     else:
         ciel(S, "#a5d8ff", "#fff9db")
@@ -32,20 +35,28 @@ def etang_(S, hiver=False, printemps=True, y=520):
         S.add(nuage(160, 110, 0.6))
         sol(S, y, "#94d82d")
         S.add(ellipse(400, y + 180, 480, 170, "#4dabf7"))
+        reflets_eau(S, 25, y + 80, 750, 192, 46)
         for k in range(4):
             S.add(chemin(f"M {200 + k * 130} {y + 110 + (k % 2) * 60} q 20 -10 40 0", stroke="#a5d8ff", sw=5))
     for x in (40, 760):
         for dx in (-18, 0, 18):
-            S.add(roseau(x + dx, y + 70, 0.9, penche=dx / 3, visage_=False))
+            S.add(roseau(x + dx, y + 70, 0.9, penche=dx / 3, visage_=False, detail=True))
 
 
 def nid(x, y, s=1.0, oeufs=(), grand=None):
     m = [ellipse(0, 0, 150, 40, "#a0693a")]
+    for i in range(3):
+        m.append(ellipse(0, 0, 139 - 12 * i, 36 - 5 * i, "none",
+                         stroke="#e7b666", stroke_width=4, stroke_dasharray="26 8 12 5"))
     for k, ox in enumerate(oeufs):
         m.append(oeuf(ox, 10, 0.9))
     if grand is not None:
         m.append(oeuf(grand, 10, 1.4, "#e9ecef"))
     m.append(chemin("M -150 0 Q 0 70 150 0 Q 0 40 -150 0 Z", "#8d5524"))
+    for i in range(14):
+        xx = i * 20 - 137
+        yy = 22 * (1 - (xx / 145) ** 2)
+        m.append(chemin(f"M {xx} {yy} q 9 9 28 3", stroke="#dfab60", sw=4))
     for k in range(9):
         m.append(trait(-140 + k * 35, 4 + (k % 2) * 8, -110 + k * 35, 16, "#6d4424", 3))
     return place(m, x, y, s)
@@ -101,7 +112,7 @@ def p03():
     sol(S, 560, "#94d82d")
     S.add(barriere(400, 600, 1.0, largeur=800))
     S.add(coq(150, 760, 1.0, expr="degoute"), coq(640, 760, 1.0, poule=True, expr="fache"))
-    S.add(canard(300, 780, 0.8, nage=False, couleur="#f8f9fa", expr="rire", flip=True))
+    S.add(canard(300, 780, 0.8, nage=False, couleur="#f8f9fa", expr="rire", flip=True, detail=True))
     S.add(vilain(460, 780, 0.9, nage=False, expr="triste", regard=(-1, 0)))
     S.add(texte(400, 200, "Qu'il est vilain !", 60, "#c92a2a", contour="#fff"))
     return S
@@ -130,7 +141,7 @@ def p05():
 def p06():
     S = Scene()
     etang_(S, printemps=False)
-    S.add(canard(260, 680, 1.0, couleur="#8d6e4f", expr="rire"), canard(470, 720, 1.0, couleur="#2f9e44", expr="degoute", flip=True))
+    S.add(canard(260, 680, 1.0, couleur="#8d6e4f", expr="rire", detail=True), canard(470, 720, 1.0, couleur="#2f9e44", expr="degoute", flip=True, detail=True))
     S.add(vilain(620, 700, 0.8, expr="timide", flip=True))
     S.add(bulle(360, 150, 480, 100, "Tu es bien trop vilain\npour venir avec nous !", 32, pointe=(300, 520)))
     return S
@@ -158,9 +169,11 @@ def p08():
 def p09():
     S = Scene()
     etang_(S, hiver=True)
+    for dx in (112, 148):
+        S.add(roseau(420 + dx, 685, 0.9, penche=dx / 8, visage_=False, detail=True))
     S.add(vilain(420, 700, 0.9, expr="pleure"))
-    for dx in (-60, -30, 30, 60):
-        S.add(roseau(420 + dx, 740, 0.9, penche=dx / 6, visage_=False))
+    for dx in (-75, -42):
+        S.add(roseau(420 + dx, 740, 0.9, penche=dx / 6, visage_=False, detail=True))
     S.add(texte(400, 180, "Brrr !", 70, "#1864ab", contour="#fff"))
     S.cachette(70, 620, "air")
     return S

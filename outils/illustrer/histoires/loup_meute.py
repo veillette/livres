@@ -220,7 +220,7 @@ def foret_neige(S, horizon=500, graine=1, haut="#4c6ef5", bas="#d0ebff", nuit_=F
     r = random.Random(graine)
     for k in range(12):
         S.add(sapin(r.uniform(-20, 820), horizon + r.uniform(-10, 6), r.uniform(0.45, 0.85),
-                    "#2b6a3e" if not nuit_ else "#1f4b33", "#2f7e44" if not nuit_ else "#24593b", neige=True))
+                    "#2b6a3e" if not nuit_ else "#1f4b33", "#2f7e44" if not nuit_ else "#24593b", neige=True, detail=True))
     S.add(rect(0, horizon, 800, 800 - horizon, lineaire([(0, "#ffffff" if not nuit_ else "#c5d0ec"), (1, "#dbe4ff" if not nuit_ else "#8f9fd1")])))
     for k in range(5):
         S.add(ellipse(r.uniform(0, 800), r.uniform(horizon + 60, 780), r.uniform(80, 160), 14, "#fff" if not nuit_ else "#d4ddf5", opacity=0.6))
@@ -233,7 +233,7 @@ def prairie(S, horizon=460, graine=1):
     collines(S, horizon, "#b2f2bb", graine=graine)
     r = random.Random(graine)
     for k in range(6):
-        S.add(sapin(r.uniform(0, 800), horizon + r.uniform(-4, 10), r.uniform(0.5, 0.75), "#2b8a3e", "#2f9e44"))
+        S.add(sapin(r.uniform(0, 800), horizon + r.uniform(-4, 10), r.uniform(0.5, 0.75), "#2b8a3e", "#2f9e44", detail=True))
     S.add(rect(0, horizon, 800, 800 - horizon, terrain("#8ce99a")))
     herbes(S, horizon + 40, 790, 22, graine=graine)
 
@@ -318,7 +318,7 @@ def p04():
     S = Scene()
     coupe_terre(S, 300, graine=4)
     for x in (560, 700):
-        S.add(sapin(x, 292, 0.7, "#2b8a3e", "#2f9e44"))
+        S.add(sapin(x, 292, 0.7, "#2b8a3e", "#2f9e44", detail=True))
     S.add(chemin("M 20 300 Q 60 250 120 262 Q 170 276 210 300 Z", "#a0693a"))
     S.add(chemin("M 112 296 Q 132 430 280 520", stroke="#3d2817", sw=80))
     S.add(ellipse(450, 560, 280, 140, "#3d2817"), ellipse(450, 580, 260, 110, "#4a3220"))
@@ -431,7 +431,7 @@ def p12():
     etoiles(S, 60, graine=12, zone=(0, 0, 800, 500))
     S.add(lune(640, 140, 50))
     for k in range(9):
-        S.add(sapin(30 + k * 95, 600, 0.5, "#1f4b33", "#24593b", neige=True))
+        S.add(sapin(30 + k * 95, 600, 0.5, "#1f4b33", "#24593b", neige=True, detail=True))
     S.add(chemin("M 0 800 L 0 640 Q 200 520 420 540 Q 640 560 800 640 L 800 800 Z", "#c5d0ec"))
     S.add(loup(250, 600, 0.55, pose="hurle", pelage="fonce"))
     S.add(loup(400, 580, 0.6, pose="hurle", pelage="brun"))

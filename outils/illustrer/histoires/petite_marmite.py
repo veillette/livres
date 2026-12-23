@@ -43,6 +43,14 @@ def marmite(x, y, s=1.0, cuit=False, deborde=False):
          rect(-84, -100, 168, 18, "#d9480f", rx=8),
          chemin("M -84 -84 Q -110 -84 -104 -60", stroke="#495057", sw=8), chemin("M 84 -84 Q 110 -84 104 -60", stroke="#495057", sw=8),
          ellipse(-30, -50, 12, 26, "#ffa94d", opacity=0.6)]
+    # Cerclage, rivets des anses et reflets du cuivre martelé.
+    m += [trait(-76, -95, 76, -95, "#ffbb74", 3),
+          chemin("M -61 -22 Q 0 -12 61 -22", stroke="#a23e16", sw=4),
+          chemin("M -59 -18 Q 0 -9 59 -18", stroke="#ffb769", sw=2.5)]
+    for dx in (-57, 57):
+        m.append(cercle(dx, -70, 5, volume("#ffb05f"), stroke="#ac461e", stroke_width=2))
+    for dx, dy in ((-51, -43), (-43, -32), (-9, -37), (26, -56), (43, -43), (32, -33)):
+        m.append(ellipse(dx, dy, 5, 3, "#ffda9a", opacity=0.38))
     if cuit or deborde:
         m.append(ellipse(0, -100, 74, 14, BOUILLIE))
         m += [cercle(-26, -110, 9, BOUILLIE, stroke=BOUILLIE_F, stroke_width=2), cercle(20, -114, 12, BOUILLIE, stroke=BOUILLIE_F, stroke_width=2)]
@@ -119,7 +127,7 @@ def p01():
     interieur(S, "#e9ecef", "#c9a27a", 560, plinthe="#a0693a")
     S.add(fenetre(560, 90, 170, 150, "#a5d8ff"))
     S.add(placard_vide(70, 130))
-    S.add(table(420, 760, 300, 120, "#a0693a"), bol_porridge(420, 628, 1.0, vide=True))
+    S.add(table(420, 760, 300, 120, "#a0693a", motif="feuille"), bol_porridge(420, 628, 1.0, vide=True))
     S.add(maman(600, 790, 1.15, expr="triste", bras="calin"))
     S.add(lisette(250, 790, 1.0, expr="triste", bras="calin"))
     S.add(texte(250, 470, "Glouglou…", 40, "#868e96", contour="#fff"))
@@ -148,7 +156,7 @@ def p03():
 def p04():
     S = Scene()
     cuisine(S)
-    S.add(table(400, 790, 360, 130, "#a0693a"))
+    S.add(table(400, 790, 360, 130, "#a0693a", motif="feuille"))
     S.add(marmite(400, 640, 1.0, cuit=True))
     S.add(lisette(150, 790, 1.0, expr="rire", bras="haut"), maman(660, 800, 1.1, expr="miam", bras="tient", objet=cuillere(68, -146, 0.8)))
     S.add(texte(400, 340, "Blop, blop !", 58, "#e8590c", contour="#fff"))
@@ -158,7 +166,7 @@ def p04():
 def p05():
     S = Scene()
     cuisine(S)
-    S.add(table(470, 790, 300, 130, "#a0693a"), marmite(470, 640, 0.9))
+    S.add(table(470, 790, 300, 130, "#a0693a", motif="feuille"), marmite(470, 640, 0.9))
     S.add(porte(150, 560, 140, 300, ouverte=True))
     S.add(lisette(150, 560, 0.75, expr="content", bras="salut"))
     S.add(maman(660, 800, 1.1, expr="malin", bras="montre", flip=True))
@@ -169,7 +177,7 @@ def p05():
 def p06():
     S = Scene()
     cuisine(S)
-    S.add(table(400, 790, 360, 130, "#a0693a"), marmite(400, 640, 1.0, deborde=True))
+    S.add(table(400, 790, 360, 130, "#a0693a", motif="feuille"), marmite(400, 640, 1.0, deborde=True))
     S.add(maman(640, 800, 1.1, expr="surpris", bras="ouverts", flip=True))
     S.add(bulle(330, 200, 460, 120, "Assez ! Stop !\nÇa suffit !", 40, pointe=(600, 480)))
     return S
@@ -178,7 +186,7 @@ def p06():
 def p07():
     S = Scene()
     cuisine(S)
-    S.add(table(400, 790, 360, 130, "#a0693a"), marmite(400, 640, 1.0, deborde=True))
+    S.add(table(400, 790, 360, 130, "#a0693a", motif="feuille"), marmite(400, 640, 1.0, deborde=True))
     flot(S, 700, graine=3)
     S.add(maman(640, 790, 1.1, expr="oups", bras="tete", flip=True))
     S.add(texte(300, 250, "Holà ! Halte !", 54, "#e8590c", contour="#fff"), texte(300, 330, "Arrête-toi ?", 46, "#e8590c", contour="#fff"))
@@ -235,7 +243,7 @@ def p12():
     S = Scene()
     cuisine(S)
     S.add(rect(80, 132, 170, 40, "#fff", rx=6), texte(165, 162, "ARRÊTE !", 26, "#c92a2a"))
-    S.add(table(600, 790, 300, 130, "#a0693a"), marmite(600, 640, 0.9))
+    S.add(table(600, 790, 300, 130, "#a0693a", motif="feuille"), marmite(600, 640, 0.9))
     S.add(lisette(260, 790, 1.0, expr="rire", bras="calin"), maman(370, 800, 1.1, expr="rire", bras="calin", flip=True))
     S.add(coeur(320, 380, 1.2, "#ff8787"))
     return S

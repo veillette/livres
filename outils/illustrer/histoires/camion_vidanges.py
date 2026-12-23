@@ -15,7 +15,7 @@ coupe) · 6 moyen (on trie à la cuisine) · 7 large (le centre de tri) ·
 from base import *
 from base import _assombrir
 from fantastique import personne, mains_personne, ancre
-from metiers import pro, petit, gilet_chantier, casquette, roue, FLUO, ARGENT
+from metiers import pro, petit, gilet_chantier, casquette, roue_boulonnee, FLUO, ARGENT
 from objets import pomme
 
 ID = "camion-vidanges"
@@ -46,7 +46,9 @@ def bac(x, y, s=1.0, couleur=BLEU_BAC, rot=0, ouvert=False, plein=True):
     m = [ellipse(0, 4, 56, 8, "#000", opacity=0.12),
          chemin("M -46 -150 L 46 -150 L 40 0 L -40 0 Z", volume(couleur, 0.3, 0.8)),
          rect(-30, -120, 60, 40, "none", rx=6, stroke=fonce, stroke_width=3),
-         roue(-34, -6, 12), roue(34, -6, 12)]
+         roue_boulonnee(-34, -6, 12), roue_boulonnee(34, -6, 12)]
+    for dx in (-26, -13, 0, 13, 26):
+        m += [trait(dx, -64, dx, -24, fonce, 5), trait(dx + 2, -64, dx + 2, -24, couleur, 2)]
     if couleur == BLEU_BAC:
         # flèches du recyclage
         for k in range(3):
@@ -80,13 +82,25 @@ def camion(x, y, s=1.0, flip=False, gyro=True, leve=0.0):
          rect(96, -160, 46, 8, "#adb5bd", rx=3),
          rect(236, -110, 20, 34, "#ffd43b", rx=4), rect(220, -76, 44, 14, "#868e96", rx=4),
          rect(70, -70, 190, 16, "#495057", rx=6), rect(-330, -70, 400, 16, "#495057", rx=6),
-         roue(-200, -40, 44), roue(-90, -40, 44), roue(170, -40, 44)]
+         roue_boulonnee(-200, -40, 44), roue_boulonnee(-90, -40, 44), roue_boulonnee(170, -40, 44)]
+    for dx in range(-235, 55, 55):
+        for haut, bas in ((-264, -199), (-155, -96)):
+            m.append(rect(dx, haut, 12, bas - haut, cylindre(v), rx=4))
+            m.append(cercle(dx + 6, haut + 6, 2.5, ARGENT))
+    m += [trait(214, -210, 247, -215, "#495057", 5), rect(239, -218, 16, 38, "#495057", rx=5),
+          rect(243, -214, 8, 23, "#d0ebff", rx=3), rect(88, -93, 42, 12, "#495057", rx=3)]
     # petits feux et gyrophare orange
     m.append(rect(-326, -120, 14, 24, "#fa5252", rx=4))
     if gyro:
         m.append(place([rect(-18, -4, 36, 8, "#495057", rx=3), chemin("M -14 -4 Q -14 -24 0 -24 Q 14 -24 14 -4 Z", "#ff922b")], 140, -250))
     # le lève-bac : un bac basculé au-dessus de la trémie
     if leve:
+        # Bras articulé reliant le bac au flanc de la trémie.
+        m += [trait(-274, -126, -350, -216, "#495057", 18),
+              trait(-350, -216, -360, -300, "#495057", 16),
+              trait(-274, -197, -350, -216, ARGENT, 9)]
+        for px, py in ((-274, -126), (-350, -216), (-360, -300)):
+            m.append(cercle(px, py, 7, ARGENT, stroke="#343a40", stroke_width=3))
         # pivot au pied du bac, au-dessus de l'arrière : le couvercle plonge dans la trémie
         m.append(place(bac(0, 0, 0.75, BLEU_BAC, ouvert=leve > 0.6), -360, -300, rot=leve * 140))
         if leve > 0.6:
@@ -195,9 +209,13 @@ def p05():
         c = ("#fff", "#ffd43b", "#a5d8ff", "#fa5252", "#ced4da", "#69db7c", "#ffc078")[k % 7]
         S.add(place(rect(-24, -14, 48, 28, c, rx=5, stroke="#adb5bd", stroke_width=2), r.uniform(330, 670), r.uniform(420, 590), rot=r.uniform(-40, 40)))
     S.add(rect(250, 260, 30, 340, "#495057", rx=6), rect(130, 410, 120, 26, "#868e96", rx=6))
+    S.add(rect(112, 397, 79, 52, cylindre("#737f8b", vertical=True), rx=5),
+          rect(183, 393, 12, 60, "#495057", rx=3), trait(199, 416, 242, 416, "#dee2e6", 5))
+    for hauteur in range(280, 600, 44):
+        S.add(cercle(265, hauteur, 5, ARGENT))
     from sciences import fleche
     S.add(fleche(300, 330, 420, 330, "#e8590c", sw=10, tete=26))
-    S.add(roue(220, 680, 44), roue(560, 680, 44))
+    S.add(roue_boulonnee(220, 680, 44), roue_boulonnee(560, 680, 44))
     S.add(texte(400, 140, "Crrrr… on tasse !", 52, "#2b8a3e", contour="#fff"))
     S.cachette(740, 740)
     return S

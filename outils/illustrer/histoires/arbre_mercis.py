@@ -96,7 +96,7 @@ def tapis_feuilles(S, y0, y1, nb=26, graine=4):
 
 
 def erable(x, y, s=1.0, couleur="#f76707", couleur2="#e03131"):
-    return arbre(x, y, s, feuillage=couleur, feuillage2=couleur2, tronc="#6d4424")
+    return arbre(x, y, s, feuillage=couleur, feuillage2=couleur2, tronc="#6d4424", detail=True)
 
 
 # rameaux de l'arbre aux mercis : (départ, arrivée) dans le repère du pot
@@ -119,7 +119,11 @@ def arbre_mercis(x, y, s=1.0, feuilles=12, pot="#d9480f"):
         m.append(feuille_erable(ax, ay + 44, 0.62, COULEURS_FEUILLES[k % len(COULEURS_FEUILLES)], rot=(k * 23) % 30 - 15,
                                 papier=True, ecrit=True))
     m += [chemin("M -62 -100 L 62 -100 L 48 0 L -48 0 Z", volume(pot, 0.3, 0.75)),
-          rect(-70, -112, 140, 22, _assombrir(pot, 0.85), rx=6)]
+          rect(-70, -112, 140, 22, _assombrir(pot, 0.85), rx=6),
+          trait(-61, -106, 61, -106, eclaircir(pot, 0.46), 3),
+          chemin("M -55 -70 H 55 M -51 -29 H 51", stroke="#ffe4ae", sw=3)]
+    for dx in (-33, 0, 33):
+        m.append(feuille_erable(dx, -49, 0.27, "#ffda96"))
     return place(m, x, y, s)
 
 
@@ -281,8 +285,8 @@ def p02():
     """Plan moyen : au verger, Papa cueille, Rosalie remplit le panier, Félix croque."""
     S = Scene()
     automne(S, 520, 620, graine=4)
-    S.add(arbre(160, 610, 1.9, "#94d82d", "#74b816", fruits="#e03131"))
-    S.add(arbre(640, 600, 1.6, "#a9e34b", "#82c91e", fruits="#e03131"))
+    S.add(arbre(160, 610, 1.9, "#94d82d", "#74b816", fruits="#e03131", detail=True))
+    S.add(arbre(640, 600, 1.6, "#a9e34b", "#82c91e", fruits="#e03131", detail=True))
     tapis_feuilles(S, 640, 790, 10, graine=5)
     S.add(papa(250, 760, 1.25, expr="concentre", bras="haut", regard=(0, -1), pas="pointe",
                objet=pomme(*ancre(70, -165, "haut", "adulte"), 1.1)))

@@ -19,7 +19,7 @@ def maison_ours(S, porte_ouverte=False):
 
 def cuisine(S):
     interieur(S, "#fff4e6", "#d9a066", 580, papier="#ffe8cc")
-    S.add(fenetre(560, 110, 160, 140, dehors="#b2f2bb", rideaux="#fa5252"))
+    S.add(fenetre(560, 110, 160, 140, dehors="#b2f2bb", rideaux="#fa5252", vue="verger", broderie="feuille"))
     S.add(etagere(170, 200, 220, objets=g([tasse(110, 200, 0.8), tasse(170, 200, 0.8, "#74c0fc"), tasse(230, 200, 0.8, "#ffd43b")])))
 
 
@@ -32,7 +32,7 @@ def table_bols(S, y=600, vides=(), fumee=False):
 
 def chambre(S):
     interieur(S, "#e7f5ff", "#c9a27e", 560, papier="#d0ebff")
-    S.add(fenetre(620, 80, 130, 120, dehors="#b2f2bb", rideaux="#74c0fc"))
+    S.add(fenetre(620, 80, 130, 120, dehors="#b2f2bb", rideaux="#74c0fc", vue="verger", broderie="feuille"))
 
 
 def lit_(x, y, s, couleur, couverture, dormeur=""):

@@ -54,6 +54,10 @@ def livre(x, y, s=1.0, couleur="#fa5252", rot=0, ouvert=False, titre=""):
     else:
         m = [rect(-40, -54, 80, 108, volume(couleur, 0.3, 0.8), rx=4), rect(-40, -54, 10, 108, _assombrir(couleur, 0.8), rx=3),
              rect(-22, -36, 52, 26, "#fff", rx=3, opacity=0.85)]
+        m += [trait(-26, -49, -26, 49, "#fff", 1.8, opacity=0.5),
+              trait(-37, -42, -32, -42, "#ffe699", 3), trait(-37, 42, -32, 42, "#ffe699", 3)]
+        if not titre:
+            m.append(etoile5(4, 18, 15, "#fff1b6"))
         if titre:
             m.append(titre)
     return place(m, x, y, s, rot=rot)
@@ -77,13 +81,17 @@ def etageres(x, y, w=300, h=420, rangs=4, graine=1, bois="#a0693a"):
             lw = r.uniform(14, 26)
             lh = hr - r.uniform(12, 30)
             c = r.choice(COULEURS_LIVRES)
-            if r.random() < 0.08 and xx > x + 40:
-                m.append(place(rect(-lw / 2, -lh, lw, lh, c, rx=2), xx + lw / 2, base_ - 2, rot=-14))
-                xx += lw + 8
-                continue
-            m.append(rect(xx, base_ - lh, lw, lh, volume(c, 0.3, 0.8), rx=2))
-            m.append(rect(xx + 2, base_ - lh * 0.35, lw - 4, 8, "#fff", rx=2, opacity=0.8))
-            xx += lw + 1.5
+            penche = r.random() < 0.08 and xx > x + 40
+            dos = [rect(0, -lh, lw, lh, volume(c, 0.3, 0.8), rx=2),
+                   rect(2, -lh * 0.35, lw - 4, 8, "#fff", rx=2, opacity=0.8)]
+            # Filets dorés et titre sur le dos, au-dessus de la cote blanche.
+            if lh > 46:
+                for dy in (6, 10):
+                    dos.append(trait(2, -lh + dy, lw - 2, -lh + dy, "#ffe8a3", 1.5))
+                dos.append(trait(lw / 2, -lh + 17, lw / 2, -lh * 0.47, _assombrir(c, 0.56),
+                                 2.4, stroke_dasharray="5 3"))
+            m.append(place(dos, xx, base_ - 2, rot=-14 if penche else 0))
+            xx += lw + (8 if penche else 1.5)
         m.append(rect(x + 6, base_ - 2, w - 12, 10, volume(bois, 0.4, 0.75), rx=2))
     return g(m)
 
@@ -270,7 +278,7 @@ def p08():
     """Plan moyen : l'hôpital des livres ; Monsieur Ali répare une page déchirée."""
     S = Scene()
     salle(S, 600, graine=7)
-    S.add(table(400, 790, 420, 150, "#c68642"))
+    S.add(table(400, 790, 420, 150, "#c68642", motif="coeur"))
     S.add(ali(400, 640, 1.2, expr="concentre", bras="porte", regard=(0, 0.6)))
     S.add(livre(400, 610, 1.0, "#cc5de8", ouvert=True))
     S.add(trait(360, 580, 380, 640, "#fa5252", 2), rect(350, 595, 60, 14, "#e7f5ff", opacity=0.8, rx=2))
@@ -301,10 +309,10 @@ def p10():
     piece(S, "chambre", 600)
     S.ambiance("nuit")
     S.add(fenetre(80, 90, 170, 160, "#1c2a52", nuit_=True, rideaux="#f06595"))
-    S.add(lit(420, 790, 520, couverture="#f06595"))
+    S.add(lit(420, 790, 520, couverture="#f06595", motif="coeur"))
     S.add(emma(380, 700, 1.0, expr="content", bras="porte", regard=(0, 0.5), objet=livre(0, -80, 0.6, "#51cf66", ouvert=True)))
-    S.add(rect(240, 690, 460, 90, lineaire([(0, "#f783ac"), (1, "#d6336c")]), rx=18))
-    S.add(lampe(720, 600, 0.75))
+    S.add(edredon(240, 690, 460, 90, "#e64980", "coeur"))
+    S.add(lampe(720, 600, 0.75, motif="coeur"))
     S.add(livre(600, 560, 0.5, "#4dabf7", rot=10), livre(650, 560, 0.5, "#fcc419", rot=-8))
     S.add(texte(540, 170, "Encore un !", 44, "#fff3bf", contour="#5f3dc4"))
     return S

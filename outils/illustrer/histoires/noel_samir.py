@@ -126,7 +126,8 @@ def classe(S, y=600):
     S.add(texte(400, 160, "décembre", 40, "#f8f9fa", police="Andika, sans-serif", poids=400))
     S.add(flocon_papier(320, 220, 0.8), flocon_papier(480, 220, 0.8), flocon_papier(400, 235, 0.6))
     for fx in (40, 620):
-        S.add(fenetre(fx, 110, 140, 150, "#d0ebff", contenu=g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 220, 800, 100, "#fff")])))
+        S.add(fenetre(fx, 110, 140, 150, "#d0ebff",
+                  contenu=paysage_fenetre(fx, 110, 140, 150, "hiver")))
         S.add(flocon_papier(fx + 40, 150, 0.6), flocon_papier(fx + 100, 210, 0.5))
 
 
@@ -140,7 +141,7 @@ def salon_emile(S, y=600, soir=True):
     piece(S, "manoir", y)
     dehors = g([rect(0, 0, 800, 800, "#1c2a52" if soir else "#d0ebff"), rect(0, 200, 800, 300, "#f1f3f5"),
                 sapin(660, 210, 0.3, neige=True)])
-    S.add(fenetre(580, 100, 160, 150, "#1c2a52", rideaux="#c92a2a", contenu=dehors))
+    S.add(fenetre(580, 100, 160, 150, "#1c2a52", rideaux="#c92a2a", contenu=dehors, broderie="etoile"))
     S.ambiance("interieur")
 
 
@@ -254,7 +255,7 @@ def p05():
     """Gros plan : dans la cuisine de Teta, les maamouls."""
     S = Scene()
     piece(S, "cuisine", 560)
-    S.add(fenetre(570, 90, 160, 140, "#d0ebff", rideaux="#7048e8"))
+    S.add(fenetre(570, 90, 160, 140, "#d0ebff", rideaux="#7048e8", vue="hiver", broderie="etoile"))
     S.add(teta(560, 720, 1.4, expr="content", bras="porte", regard=(-1, 0.6),
                objet=moule_bois(*ancre(0, -74, "porte", "ancien", "ronde"), 1.0)))
     S.add(samir(230, 730, 1.3, expr="rire", bras="tient", regard=(1, 0.5), objet=rect(56, -160, 24, 30, "#fff", rx=4)))
@@ -360,7 +361,7 @@ def p11():
     S.ambiance("nuit")
     S.add(fenetre(300, 90, 200, 160, "#1c2a52", rideaux="#7048e8",
                   contenu=g([rect(0, 0, 800, 800, "#1c2a52"), croissant_soir(430, 140, 30),
-                             *[cercle(320 + (k * 41) % 170, 100 + (k * 29) % 130, 2, "#fff") for k in range(10)]])))
+                             *[cercle(320 + (k * 41) % 170, 100 + (k * 29) % 130, 2, "#fff") for k in range(10)]]), broderie="etoile"))
     S.lumiere(430, 140, 90, "#fff3bf", 0.5)
     S.add(guirlande_fanions(10, 40, 790, 40, creux=24, nb=12, couleurs=("#7048e8", OR_, "#2b8a3e", "#e64980")))
     for lx in (120, 680):

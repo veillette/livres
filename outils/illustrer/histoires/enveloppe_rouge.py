@@ -168,7 +168,7 @@ def salon(S, y=600):
     piece(S, "manoir", y)
     S.ambiance("interieur")
     S.add(fenetre(560, 100, 170, 150, "#d0ebff", rideaux=ROUGE,
-                  contenu=g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 200, 800, 100, NEIGE)])))
+                  contenu=paysage_fenetre(560, 100, 170, 150, "hiver"), broderie="fleur"))
     S.add(papier_decoupe(640, 175, 0.4))
     for lx in (120, 320):
         S.add(lanterne_rouge(lx, 0, 0.8))
@@ -386,7 +386,8 @@ def p10():
     S = Scene()
     piece(S, "chaumiere", 600)
     S.ambiance("interieur")
-    S.add(fenetre(470, 110, 180, 160, "#d0ebff", contenu=g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 220, 800, 100, NEIGE)])))
+    S.add(fenetre(470, 110, 180, 160, "#d0ebff",
+                  contenu=paysage_fenetre(470, 110, 180, 160, "hiver")))
     S.add(papier_decoupe(560, 190, 0.45))
     S.add(trait(0, 300, 800, 300, "#6d4424", 0))
     S.add(yeye(240, 700, 1.1, expr="rire", bras="haut", regard=(1, -1)))

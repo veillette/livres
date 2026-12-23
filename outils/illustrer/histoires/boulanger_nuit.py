@@ -24,7 +24,7 @@ def fournil(S, nuit_=True):
     for x in range(0, 800, 100):
         for y in range(40, 580, 50):
             S.add(rect(x + (25 if (y // 50) % 2 else 0), y, 92, 42, "#ffe8cc", rx=4))
-    S.add(fenetre(600, 90, 150, 130, "#1c2a52" if nuit_ else "#a5d8ff", nuit_=nuit_))
+    S.add(fenetre(600, 90, 150, 130, "#1c2a52" if nuit_ else "#a5d8ff", nuit_=nuit_, vue="village"))
 
 
 def baguette(x, y, s=1.0, rot=0, c=DORE):
@@ -261,7 +261,8 @@ def p09():
 def p10():
     S = Scene()
     interieur(S, "#e5dbff", "#d0bfff", 620, plinthe="#b197fc")
-    S.add(fenetre(470, 90, 220, 180, "#a5d8ff", rideaux="#9775fa", contenu=soleil(560, 170, 44)))
+    S.add(fenetre(470, 90, 220, 180, "#a5d8ff", rideaux="#9775fa", contenu=soleil(560, 170, 44), vue="village",
+                  broderie="feuille"))
     S.add(lit(360, 760, 520, "#74c0fc", "#4dabf7"))
     S.add(personne(370, 640, 0.9, **{**BASTIEN, "acc": (), "tenue": None, "habit": "#ffd43b"},
                    expr="dort", rot=-90, joues=True))

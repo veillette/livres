@@ -17,13 +17,14 @@ def etang_(S, ciel_haut="#a5d8ff", ciel_bas="#e7f5ff", orage=False):
     collines(S, 560, "#8ce99a" if not orage else "#5c7c6a", graine=13)
     sol(S, 580, "#69db7c" if not orage else "#4f7a5b")
     S.add(ellipse(560, 720, 360, 110, "#4dabf7" if not orage else "#3b5b8a"))
+    reflets_eau(S, 295, 655, 505, 137, 23, 0.31 if orage else 0.65)
     S.add(chemin("M 300 720 q 30 -10 60 0 q 30 10 60 0 M 620 760 q 30 -10 60 0 q 30 10 60 0", stroke="#a5d8ff" if not orage else "#748ffc", sw=5))
 
 
 def roseaux(S, x=560, y=720, s=1.0, penche=0, expr="sourire", regard=(0, 0)):
     for dx, h in ((-70, 170), (80, 190), (-30, 150)):
-        S.add(roseau(x + dx, y + 10, s * 0.7, penche=penche * 0.9, h=h, visage_=False))
-    S.add(roseau(x, y, s, expr=expr, penche=penche, regard=regard))
+        S.add(roseau(x + dx, y + 10, s * 0.7, penche=penche * 0.9, h=h, visage_=False, detail=True))
+    S.add(roseau(x, y, s, expr=expr, penche=penche, regard=regard, detail=True))
 
 
 def ciel_orage(S):
@@ -41,7 +42,7 @@ def couverture():
 
 def vignette():
     S = Scene(400, 270)
-    S.add(roseau(190, 258, 0.6, expr="content", penche=12))
+    S.add(roseau(190, 258, 0.6, expr="content", penche=12, detail=True))
     return S
 
 

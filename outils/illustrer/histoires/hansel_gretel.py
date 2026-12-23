@@ -31,9 +31,9 @@ def oiseau_blanc(x, y, s=0.6, **k):
 
 def bois(S, soir=False, graine=3):
     if soir:
-        foret(S, "#5f3dc4", "#ffa8a8", graine=graine)
+        foret(S, "#5f3dc4", "#ffa8a8", graine=graine, detail=True)
     else:
-        foret(S, graine=graine)
+        foret(S, graine=graine, detail=True)
 
 
 def devant_maison(S):
@@ -46,7 +46,7 @@ def devant_maison(S):
 
 def dans_maison(S):
     interieur(S, "#ffe8cc", "#c9772b", 580, papier="#ffc9d6")
-    S.add(fenetre(80, 100, 150, 140, dehors="#2f9e44"))
+    S.add(fenetre(80, 100, 150, 140, dehors="#c2efcd", vue="bois"))
 
 
 def couverture():
@@ -67,7 +67,7 @@ def p01():
     S = Scene()
     ciel(S, "#a5d8ff", "#fff9db")
     for xx in (560, 680, 790):
-        S.add(sapin(xx, 610, 1.3))
+        S.add(sapin(xx, 610, 1.3, detail=True))
     sol(S, 600, "#94d82d")
     S.add(maison(200, 610, 0.9, mur="#e9d8c4", toit="#a0522d", porte="#6d4424"))
     S.add(papa(420, 790, 1.3, expr="content", bras="tient", objet=hache(68, -146, 0.8, rot=10)))
@@ -202,7 +202,7 @@ def p15():
     S = Scene()
     ciel(S, "#a5d8ff", "#fff9db")
     for xx in (620, 760):
-        S.add(sapin(xx, 610, 1.3))
+        S.add(sapin(xx, 610, 1.3, detail=True))
     sol(S, 600, "#94d82d")
     S.add(maison(170, 610, 0.9, mur="#e9d8c4", toit="#a0522d", porte="#6d4424"))
     S.add(papa(420, 790, 1.3, expr="rire", bras="ouverts"))

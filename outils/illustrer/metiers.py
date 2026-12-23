@@ -223,6 +223,21 @@ def roue(x, y, r=40, pneu="#343a40", jante="#ced4da"):
     return g([cercle(x, y, r, pneu), cercle(x, y, r * 0.55, jante), cercle(x, y, r * 0.18, "#868e96")])
 
 
+def roue_boulonnee(x, y, r=40):
+    """Pneu rainuré, jante ajourée et cinq écrous autour du moyeu."""
+    m = [cercle(0, 0, 40, volume("#343a40", 0.18, 0.55)),
+         cercle(0, 0, 32, "none", stroke="#171e26", stroke_width=2),
+         cercle(0, 0, 24, volume("#dee2e6"), stroke="#171e26", stroke_width=2),
+         cercle(0, 0, 17, "#adb5bd"), cercle(0, 0, 7, volume("#576573"))]
+    for k in range(20):
+        m.append(place(trait(-2, -38, 1, -35, "#101820", 2, opacity=0.65), rot=k * 18))
+    for k in range(5):
+        m.append(place([ellipse(0, -19, 5, 2.6, "#495057"),
+                        cercle(0, -12, 3.4, "#495057"), cercle(0, -12, 2.2, "#f8f9fa")],
+                       rot=k * 72))
+    return place(m, x, y, r / 40)
+
+
 def gyrophare(x, y, s=1.0, c="#4dabf7", allume=True):
     m = [rect(-18, -4, 36, 8, "#495057", rx=3), chemin("M -14 -4 Q -14 -26 0 -26 Q 14 -26 14 -4 Z", c)]
     if allume:

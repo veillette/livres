@@ -135,17 +135,17 @@ COULEURS_CORAIL = ["#ff8787", "#ffa94d", "#da77f2", "#ffd43b", "#f783ac"]
 
 def recif(S, gris=False, deco=True):
     if gris:
-        ocean(S, "#5c7f99", "#2f4858", "#c9b98f", rayons=False)
+        ocean(S, "#5c7f99", "#2f4858", "#c9b98f", rayons=False, detail=True)
         couleurs = ["#adb5bd", "#868e96", "#ced4da", "#adb5bd", "#868e96"]
         alg = ("#7d8f80", "#6c7a6f")
     else:
-        ocean(S)
+        ocean(S, detail=True)
         couleurs = COULEURS_CORAIL
         alg = ("#40c057", "#2f9e44")
     if deco:
-        S.add(algue(60, 720, 1.1, alg[0], graine=1), algue(750, 730, 1.0, alg[1], graine=2))
+        S.add(algue(60, 720, 1.1, alg[0], graine=1, detail=True), algue(750, 730, 1.0, alg[1], graine=2, detail=True))
         S.add(corail(150, 730, 0.9, couleurs[0]), corail(660, 740, 0.8, couleurs[2]))
-        S.add(coquillage(260, 770, 0.6, "#ced4da" if gris else "#ffc9d6"))
+        S.add(coquillage(260, 770, 0.6, "#ced4da" if gris else "#ffc9d6", detail=True))
         if not gris:
             S.add(etoile_mer(560, 770, 0.8, rot=12))
     S.add(bulles_eau(700, 400, 1.0, graine=3), bulles_eau(110, 300, 0.8, graine=5))
@@ -155,6 +155,7 @@ def plage(S):
     ciel(S, "#74c0fc", "#e7f5ff")
     S.add(soleil(680, 100, 50), nuage(180, 110, 0.8))
     S.add(rect(0, 300, 800, 240, "#4dabf7"))
+    reflets_eau(S, 0, 303, 800, 184, 7)
     for k in range(5):
         yy = 330 + k * 40
         d = " ".join(f"M {(k % 2) * 60 + i * 140} {yy} q 20 -12 40 0" for i in range(7))
@@ -164,6 +165,7 @@ def plage(S):
 def sable_plage(S, y=520):
     S.add(chemin(f"M 0 {y} Q 200 {y - 24} 420 {y - 4} T 800 {y - 10} L 800 800 L 0 800 Z", "#f4d58d"))
     S.add(chemin(f"M 0 {y} Q 200 {y - 24} 420 {y - 4} T 800 {y - 10}", stroke="#ffffff", sw=10, opacity=0.8))
+    rides_sable(S, y + 32, "#f4d58d")
     for k in range(18):
         S.add(cercle(30 + (k * 91) % 760, y + 40 + (k * 47) % 220, 3, "#e8c170"))
 
@@ -175,7 +177,7 @@ def sable_plage(S, y=520):
 def couverture():
     S = Scene()
     recif(S)
-    S.add(corail(420, 760, 1.1, "#ffd43b"), algue(560, 760, 1.2, "#51cf66", graine=4))
+    S.add(corail(420, 760, 1.1, "#ffd43b"), algue(560, 760, 1.2, "#51cf66", graine=4, detail=True))
     S.add(dauphin(590, 230, 0.75, flip=True, expr="rire"))
     S.add(coralie(320, 590, 1.7, expr="rire", bras="salut"))
     S.add(tortue(620, 770, 0.8, flip=True, expr="content"))
@@ -186,7 +188,7 @@ def couverture():
 def vignette():
     S = Scene(400, 270)
     S.add(ellipse(200, 150, 160, 110, "#d0ebff"))
-    S.add(corail(150, 250, 0.9, "#ff8787"), corail(260, 250, 0.7, "#da77f2"), algue(330, 255, 0.6, graine=3))
+    S.add(corail(150, 250, 0.9, "#ff8787"), corail(260, 250, 0.7, "#da77f2"), algue(330, 255, 0.6, graine=3, detail=True))
     S.add(etoile_mer(205, 236, 0.8, rot=10))
     S.add(poisson(250, 100, 0.8, "#ffd43b", bulles=True), bulles_eau(90, 170, 0.6, graine=4))
     return S
@@ -195,7 +197,7 @@ def vignette():
 def p01():
     S = Scene()
     recif(S)
-    S.add(corail(300, 770, 1.0, "#ffd43b"), corail(520, 760, 1.2, "#ffa94d"), algue(410, 780, 1.1, "#51cf66", graine=8))
+    S.add(corail(300, 770, 1.0, "#ffd43b"), corail(520, 760, 1.2, "#ffa94d"), algue(410, 780, 1.1, "#51cf66", graine=8, detail=True))
     S.add(coralie(410, 560, 1.4, expr="content", bras="salut"))
     S.add(poisson(180, 260, 0.7, "#ffd43b"), poisson(240, 340, 0.55, "#ff922b"), poisson(640, 250, 0.6, "#f783ac", flip=True))
     S.add(etoile_mer(110, 780, 0.7, "#f783ac", rot=30))
@@ -307,7 +309,7 @@ def p09():
 
 def p10():
     S = Scene()
-    ocean(S, "#4dabf7", "#1864ab", "#f4d58d", y_sable=720)
+    ocean(S, "#4dabf7", "#1864ab", "#f4d58d", y_sable=720, detail=True)
     S.add(rect(0, 0, 800, 40, "#a5d8ff", opacity=0.6))
     S.add(chemin("M 0 40 " + " ".join("q 25 -10 50 0" for _ in range(16)), stroke="#e7f5ff", sw=5))
     S.add(trait(540, 300, 637, 222, "#c68642", 6))
@@ -340,7 +342,7 @@ def p11():
 def p12():
     S = Scene()
     recif(S)
-    S.add(corail(300, 770, 1.0, "#ffd43b"), corail(520, 760, 1.2, "#ffa94d"), algue(410, 780, 1.1, "#51cf66", graine=8))
+    S.add(corail(300, 770, 1.0, "#ffd43b"), corail(520, 760, 1.2, "#ffa94d"), algue(410, 780, 1.1, "#51cf66", graine=8, detail=True))
     S.add(coralie(400, 560, 1.35, expr="rire", bras="haut"))
     S.add(dauphin(170, 210, 0.6, expr="rire"), poulpe(660, 400, 0.5, expr="rire"))
     S.add(tortue(150, 640, 0.7, expr="content"), crabe(640, 780, 0.45, expr="rire"))

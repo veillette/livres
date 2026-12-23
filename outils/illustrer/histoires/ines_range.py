@@ -63,7 +63,9 @@ def voiture(x, y, s=1.0, couleur="#fa5252", rot=0):
 
 
 def livre_jouet(x, y, s=1.0, couleur="#4dabf7", rot=0):
-    return place([rect(-36, -10, 72, 20, couleur, rx=3), rect(-36, -10, 72, 5, "#fff", opacity=0.5)], x, y, s, rot=rot)
+    return place([rect(-36, -10, 72, 20, couleur, rx=3), rect(-30, -6, 66, 12, "#fff9db", rx=2),
+                  trait(-25, 0, 34, 0, "#d3c6a9", 1.5),
+                  chemin("M 10 0 h 9 v 16 l -4 -4 -5 4 Z", "#d9485f")], x, y, s, rot=rot)
 
 
 def crayon(x, y, s=1.0, couleur="#fa5252", rot=0):
@@ -111,8 +113,8 @@ def chambre(S, nuit_=False):
     if nuit_:
         S.ambiance("nuit")
     S.add(fenetre(70, 90, 160, 150, "#364fc7" if nuit_ else "#a5d8ff", nuit_=nuit_, rideaux="#e5dbff"))
-    S.add(etagere(620, 250, 220))
-    S.add(lit(560, 760, 360, "#e5dbff", "#b197fc"))
+    S.add(etagere(620, 250, 220, consoles=True))
+    S.add(lit(560, 760, 360, "#e5dbff", "#b197fc", motif="patte"))
 
 
 # ---------------------------------------------------------------------------
@@ -246,7 +248,7 @@ def p09():
     S = Scene()
     piece(S, "chambre", y=590)
     S.add(rect(240, 560, 520, 180, "#2b2b3a", opacity=0.75))
-    S.add(lit(500, 740, 520, "#e5dbff", "#b197fc"))
+    S.add(lit(500, 740, 520, "#e5dbff", "#b197fc", motif="patte"))
     S.add(rect(240, 690, 520, 50, "#2b2b3a", opacity=0.75))
     S.add(chaussette(320, 712, 0.6), crayon(400, 724, 1.0, "#ffd43b", rot=10))
     S.add(dino(620, 736, 0.55))
@@ -291,7 +293,7 @@ def p12():
     S.add(dino(500, 640, 0.4, rot=-10, expr="dort"))
     S.add(rect(480, 600, 250, 100, "#b197fc", rx=18))
     S.add(zzz(420, 450, 1.0))
-    S.add(lampe(360, 800, 0.8))
+    S.add(lampe(360, 800, 0.8, motif="patte"))
     S.cachette(40, 790)
     return S
 

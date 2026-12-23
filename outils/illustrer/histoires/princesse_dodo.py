@@ -124,12 +124,10 @@ def remparts(S, y=620, couleur="#5c5299"):
 
 
 def lit_lea(S, x=430, y=770, w=420, qui=None, couv="#9775fa"):
-    S.add(lit(x, y, w, "#e5dbff", couv, bois="#8d5b34"))
+    S.add(lit(x, y, w, "#e5dbff", couv, bois="#8d5b34", motif="etoile"))
     if qui:
         S.add(qui)
-    S.add(rect(x - w / 2 + 60, y - 125, w - 60, 85, couv, rx=18))
-    for k in range(4):
-        S.add(etoile5(x - w / 2 + 120 + k * 80, y - 85, 9, "#fff3bf"))
+    S.add(edredon(x - w / 2 + 60, y - 125, w - 60, 85, couv, "etoile"))
 
 
 def verre_eau(x, y, s=1.0):
@@ -166,7 +164,7 @@ def cuisine(S):
     S.add(rect(30, 260, 260, 14, "#8d5b34", rx=4))
     for k, c in enumerate(["#e8590c", "#c92a2a", "#f59f00"]):
         S.add(cercle(70 + k * 80, 236, 24, c))
-    S.add(table(220, 700, 300, 120, "#8d5b34"))
+    S.add(table(220, 700, 300, 120, "#8d5b34", motif="etoile"))
     S.add(pomme(160, 572, 0.8), pomme(200, 574, 0.8, "#ffd43b"), pain_rond(270, 576))
 
 
@@ -216,7 +214,7 @@ def p02():
     S = Scene()
     chambre(S)
     S.add(fenetre_arc(70, 110, 150, 220))
-    S.add(lit(250, 770, 340, "#e5dbff", "#9775fa", bois="#8d5b34"))
+    S.add(lit(250, 770, 340, "#e5dbff", "#9775fa", bois="#8d5b34", motif="etoile"))
     S.add(reine(480, 690, 1.55, expr="content", bras="porte", **REINE))
     S.add(lea(390, 760, 1.3, expr="fache", bras="croises"))
     S.add(bulle(560, 90, 420, 90, "Bonne nuit, ma princesse.", 32, pointe=(540, 300)))
@@ -228,7 +226,7 @@ def p03():
     chambre(S)
     S.add(porte(640, 600, 160, 320, ouverte=True))
     S.add(poly([(600, 600), (680, 600), (800, 800), (560, 800)], "#ffd43b", opacity=0.18))
-    S.add(lit(250, 770, 340, "#e5dbff", "#9775fa", bois="#8d5b34"))
+    S.add(lit(250, 770, 340, "#e5dbff", "#9775fa", bois="#8d5b34", motif="etoile"))
     S.add(lea(470, 720, 1.4, expr="malin", bras="haut"))
     S.add(mouvement(330, 560, 0.9))
     S.add(bulle(330, 120, 520, 100, "Qui veut jouer avec moi ?", 40, pointe=(430, 330)))

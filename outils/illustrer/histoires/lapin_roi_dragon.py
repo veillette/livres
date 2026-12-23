@@ -148,8 +148,8 @@ def palais_mer(x, y, s=1.0):
 
 
 def fond_mer(S, sombre=False, sable=660):
-    ocean(S, "#15aabf" if not sombre else "#1864ab", "#0b4f8a", y_sable=sable)
-    S.add(algue(60, sable + 30, 1.0, "#2f9e44", graine=2), algue(750, sable + 20, 0.9, "#37b24d", graine=3))
+    ocean(S, "#15aabf" if not sombre else "#1864ab", "#0b4f8a", y_sable=sable, detail=True)
+    S.add(algue(60, sable + 30, 1.0, "#2f9e44", graine=2, detail=True), algue(750, sable + 20, 0.9, "#37b24d", graine=3, detail=True))
     S.add(corail(150, sable + 40, 0.8, "#ff8787"), corail(680, sable + 50, 0.7, "#f783ac"))
 
 
@@ -334,7 +334,7 @@ def p09():
 def p10():
     """Plan large : retour sur la plage ; le lapin saute à terre."""
     S = Scene()
-    plage(S, 470)
+    plage(S, 470, detail=True)
     S.add(pin(680, 520, 0.9, graine=3), pin(780, 530, 0.7, graine=8))
     S.add(tortue_(250, 620, 1.2, expr="content"))
     S.add(lapin(500, 640, 1.2, expr="rire", bras="haut", pas="saute", rot=-8))
@@ -346,7 +346,7 @@ def p10():
 def p11():
     """Plan moyen : le lapin, sur son rocher, éclate de rire."""
     S = Scene()
-    plage(S, 470)
+    plage(S, 470, detail=True)
     S.add(caillou(560, 720, 3.6, "#adb5bd"))
     S.add(lapin(560, 640, 1.3, expr="rire", bras="hanches"))
     S.add(tortue_(200, 760, 1.4, expr="triste", regard=(1, -1)))
@@ -357,7 +357,7 @@ def p11():
 def p12():
     """Gros plan : le lapin offre la racine de ginseng à la tortue."""
     S = Scene()
-    plage(S, 470)
+    plage(S, 470, detail=True)
     S.add(pin(120, 520, 0.9, graine=4))
     S.add(tortue_(220, 770, 1.8, expr="surpris", regard=(1, -1)))
     S.add(eclat(445, 560, 1.3, "#ffe066"))

@@ -22,7 +22,7 @@ CLAIR = "#e7f5ff"
 
 # --- Personnages ------------------------------------------------------------
 
-def baleine(x, y, s=1.0, flip=False, rot=0, expr="sourire", couleur=DOS, gueule=False, chante=False):
+def baleine(x, y, s=1.0, flip=False, rot=0, expr="sourire", couleur=DOS, gueule=False, chante=False, detail=False):
     """Baleine à bosse de profil, tête à droite ; (x, y) = milieu du corps.
     Longueur d'environ 680 à l'échelle 1. `gueule` : bouche grande ouverte
     pleine d'eau et de krill."""
@@ -72,6 +72,10 @@ def baleine(x, y, s=1.0, flip=False, rot=0, expr="sourire", couleur=DOS, gueule=
     m.append(ellipse(196, -76, 10, 4, "#1b2a3a"))
     # nageoire pectorale (devant)
     m.append(chemin("M 150 40 Q 80 150 -30 200 Q -10 176 10 168 Q 6 156 34 146 Q 30 132 60 120 Q 90 80 120 36 Z", "#dee2e6"))
+    if detail:
+        m.append(chemin("M 139 47 Q 90 128 1 178 Q 77 120 116 65 Z", "#a6bdcf"))
+        for a, b, taille in ((118, 50, 6), (108, 63, 4), (99, 72, 3), (65, 122, 4), (47, 144, 3)):
+            m.append(ellipse(a, b, taille, taille * 0.56, fonce, rot=-48, opacity=0.72))
     # œil et bouche
     oy = -10 if not gueule else -22
     m.append(cercle(206, oy, 11, "#fff"))
@@ -142,6 +146,7 @@ def mer(S, y=260, haut="#a5d8ff", bas="#e7f5ff", froide=False):
         S.add(poly([(x0, y), (x0 + 60, y), (x0 + 140, 800), (x0 + 30, 800)], "#ffffff", opacity=0.05))
     S.add(chemin(f"M 0 {y} q 25 -10 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0",
                  stroke="#d0ebff", sw=6))
+    lumiere_sous_eau(S, y, S.h - y, 0.27 if froide else 0.34)
 
 
 def surface(S, y=470, haut="#74c0fc", bas="#e7f5ff", nuit_=False):
@@ -182,8 +187,8 @@ def couverture():
     S = Scene()
     mer(S, 300, froide=False)
     S.add(nuee_krill(640, 640, 120, 60, 18, 3, 0.9))
-    S.add(baleine(410, 540, 0.9, expr="content"))
-    S.add(baleine(230, 690, 0.36, expr="rire", couleur="#5c7a99"))
+    S.add(baleine(410, 540, 0.9, expr="content", detail=True))
+    S.add(baleine(230, 690, 0.36, expr="rire", couleur="#5c7a99", detail=True))
     S.add(bulles_eau(700, 500, 1.4))
     S.cachette(730, 710, "poisson")
     return S
@@ -191,7 +196,7 @@ def couverture():
 
 def vignette():
     S = Scene(400, 270)
-    S.add(baleine(212, 120, 0.46, expr="content"))
+    S.add(baleine(212, 120, 0.46, expr="content", detail=True))
     return S
 
 
@@ -199,7 +204,7 @@ def p01():
     S = Scene()
     mer(S, 200)
     S.add(nuage(160, 90, 0.8), nuage(600, 70, 0.6))
-    S.add(baleine(420, 480, 0.9, expr="sourire"))
+    S.add(baleine(420, 480, 0.9, expr="sourire", detail=True))
     for x, y in [(120, 720), (180, 760), (90, 680)]:
         S.add(poisson_simple(x, y, 0.7))
     S.add(bulles_eau(560, 340, 1.0))
@@ -211,7 +216,7 @@ def p02():
     S = Scene()
     surface(S, 470)
     S.add(nuage(150, 110, 0.7))
-    S.add(baleine(370, 520, 0.8, expr="content"))
+    S.add(baleine(370, 520, 0.8, expr="content", detail=True))
     sous_l_eau_couvre(S, 470)
     S.add(souffle(530, 455, 1.4))
     S.add(texte(250, 230, "Pffffff !", 70, "#1864ab", contour="#fff"))
@@ -236,7 +241,7 @@ def p04():
     mer(S, 120, froide=True)
     S.add(poly([(80, 120), (140, 60), (220, 120)], "#f8f9fa"), poly([(560, 120), (640, 40), (740, 120)], "#e7f5ff"))
     S.add(nuee_krill(560, 480, 220, 170, 60, 4, 1.2))
-    S.add(baleine(300, 470, 0.9, gueule=True, expr="miam"))
+    S.add(baleine(300, 470, 0.9, gueule=True, expr="miam", detail=True))
     S.add(loupe(640, 650, 100, [rect(530, 540, 220, 220, "#1864ab"), krill(640, 650, 3.2)], fond="#1864ab", rot=40))
     S.add(etiquette(640, 520, "le krill", 34, "#c92a2a"))
     S.cachette(340, 730, "poisson")
@@ -253,8 +258,8 @@ def p05():
         S.add(cercle(400 + math.cos(a) * rr * 0.9, 470 + math.sin(a) * rr * 0.5 - k * 3, r.uniform(5, 13), "none", stroke="#ffffff", stroke_width=3, opacity=0.8))
     for x, y in [(380, 420), (440, 470), (360, 500), (420, 520), (460, 410), (330, 450)]:
         S.add(poisson_simple(x, y, 0.6, flip=x < 400))
-    S.add(baleine(150, 640, 0.42, rot=-70, expr="concentre"))
-    S.add(baleine(650, 650, 0.42, rot=-110, flip=True, expr="concentre"))
+    S.add(baleine(150, 640, 0.42, rot=-70, expr="concentre", detail=True))
+    S.add(baleine(650, 650, 0.42, rot=-110, flip=True, expr="concentre", detail=True))
     S.cachette(730, 500, "poisson")
     return S
 
@@ -269,8 +274,8 @@ def p06():
     S.add(soleil(700, 470, 40, rayons=True))
     S.add(texte(640, 740, "mers chaudes", 34, "#ffffff", contour="#1864ab"))
     S.add(fleche_courbe("M 220 300 Q 300 600 520 620", (520, 620), 5, "#ffffff", 8, 26, stroke_dasharray="20 14"))
-    S.add(baleine(320, 470, 0.32, rot=50, expr="content"))
-    S.add(baleine(400, 560, 0.2, rot=40, couleur="#5c7a99"))
+    S.add(baleine(320, 470, 0.32, rot=50, expr="content", detail=True))
+    S.add(baleine(400, 560, 0.2, rot=40, couleur="#5c7a99", detail=True))
     S.cachette(730, 70, "poisson")
     return S
 
@@ -278,8 +283,8 @@ def p06():
 def p07():
     S = Scene()
     mer(S, 160, haut="#74c0fc", bas="#fff9db")
-    S.add(baleine(400, 400, 0.86, expr="content"))
-    S.add(baleine(470, 620, 0.38, expr="miam", couleur="#5c7a99"))
+    S.add(baleine(400, 400, 0.86, expr="content", detail=True))
+    S.add(baleine(470, 620, 0.38, expr="miam", couleur="#5c7a99", detail=True))
     S.add(coeur(640, 300, 1.2, "#ff8787"))
     S.cachette(730, 550, "poisson")
     return S
@@ -288,11 +293,11 @@ def p07():
 def p08():
     S = Scene()
     mer(S, 120)
-    S.add(baleine(330, 420, 0.85, expr="chante", chante=True))
+    S.add(baleine(330, 420, 0.85, expr="chante", chante=True, detail=True))
     S.add(notes(620, 380, 1.4, "#ffffff"), notes(700, 260, 1.0, "#d0ebff"), notes(120, 220, 1.0, "#d0ebff"))
     from sciences import ondes
     S.add(ondes(640, 420, 40, 4, 40, 0, 80, "#ffffff", 5))
-    S.add(baleine(660, 700, 0.28, flip=True, expr="surpris"))
+    S.add(baleine(660, 700, 0.28, flip=True, expr="surpris", detail=True))
     S.cachette(730, 540, "poisson")
     return S
 
@@ -301,7 +306,7 @@ def p09():
     S = Scene()
     surface(S, 560)
     S.add(nuage(150, 110, 0.7), nuage(620, 80, 0.5))
-    S.add(baleine(420, 380, 0.85, rot=-62, expr="rire"))
+    S.add(baleine(420, 380, 0.85, rot=-62, expr="rire", detail=True))
     sous_l_eau_couvre(S, 560)
     for k in range(9):
         a = math.radians(-160 + k * 18)
@@ -315,7 +320,7 @@ def p10():
     S = Scene()
     fond(S, "#e7f5ff")
     S.add(autobus(400, 330, 1.05))
-    S.add(baleine(400, 600, 0.9, expr="content"))
+    S.add(baleine(400, 600, 0.9, expr="content", detail=True))
     from sciences import enfant
     S.add(enfant(730, 770, 0.6, expr="bouche_bee", habit="#fa5252", jambes="#364fc7"))
     S.add(texte(400, 110, "15 mètres !", 60, "#1864ab", contour="#fff"))

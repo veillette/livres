@@ -111,7 +111,7 @@ def vieille_maison(x, y, s=1.0, fantome=True):
 def cuisine_soir(S, y=600):
     piece(S, "cuisine", y)
     S.add(fenetre(560, 90, 170, 150, "#1a1238", nuit_=True, rideaux="#e8590c"))
-    S.add(lampe(120, y - 20, 1.0))
+    S.add(lampe(120, y - 20, 1.0, motif="feuille"))
 
 
 # ---------------------------------------------------------------------------
@@ -142,7 +142,7 @@ def p01():
     S = Scene()
     cuisine_soir(S)
     S.add(maman(560, 690, 1.55, expr="sourire", bras="porte", regard=(-1, 0.6), objet=_cuillere(30, -70)))
-    S.add(table(400, 790, 520, 170, "#c68642", nappe="#fff4e6"))
+    S.add(table(400, 790, 520, 170, "#c68642", nappe="#fff4e6", motif="feuille"))
     S.add(citrouille_creusee(400, 610, 1.15, allumee=False))
     S.add(bol(560, 610, 0.9, "#ffa94d", "#ff922b"))
     S.add(tao(220, 700, 1.25, costume=False, expr="concentre", bras="tient", regard=(1, 0.5), objet=_cuillere(68, -146)))
@@ -158,7 +158,7 @@ def p02():
     """Gros plan : la citrouille s'allume et sourit."""
     S = Scene()
     cuisine_soir(S)
-    S.add(table(400, 900, 760, 260, "#c68642", nappe="#fff4e6"))
+    S.add(table(400, 900, 760, 260, "#c68642", nappe="#fff4e6", motif="feuille"))
     S.add(citrouille_creusee(400, 660, 2.1))
     S.lumiere(400, 540, 300, "#ff922b", 0.75)
     S.add(tao(150, 740, 1.4, costume=False, expr="bouche_bee", bras="joues", regard=(1, 0)))
@@ -303,7 +303,7 @@ def p10():
     S.add(chauve_souris_papier(200, 200, 0.8), chauve_souris_papier(620, 180, 0.9, rot=10))
     S.add(papi(400, 680, 1.5, expr="rire", bras="ouverts", regard=(0, 0.3)))
     S.add(drap_plie(400, 470))
-    S.add(table(400, 800, 640, 150, "#a0693a", nappe="#fff4e6"))
+    S.add(table(400, 800, 640, 150, "#a0693a", nappe="#fff4e6", motif="feuille"))
     S.add(_marmite(400, 640))
     S.lumiere(400, 560, 120, "#ff922b", 0.4)
     for k, (x, qui) in enumerate(((180, "tao"), (300, "pic"), (530, "zoe"))):

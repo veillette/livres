@@ -20,7 +20,13 @@ def pingo(x, y, s=1.0, **k):
 def banquise(S, graine=1):
     ciel(S, "#a5d8ff", "#e7f5ff")
     S.add(poly([(-20, 470), (120, 330), (260, 470)], "#e7f5ff"), poly([(500, 470), (660, 350), (820, 470)], "#f1f3f5"))
+    S.add(poly([(120, 330), (260, 470), (141, 470), (165, 427)], "#b9dcf6"),
+          poly([(660, 350), (820, 470), (682, 470), (694, 432)], "#bfddf4"))
     S.add(rect(0, 460, 800, 80, "#1c7ed6"))
+    reflets_eau(S, 0, 466, 800, 48, graine)
+    for x in (82, 590):
+        S.add(poly([(x, 495), (x + 22, 481), (x + 65, 483), (x + 80, 495)], "#f1faff"),
+              rect(x, 495, 80, 7, "#93cef6", rx=2))
     S.add(rect(0, 520, 800, 280, S.degrade(["#e7f5ff", "#d0ebff"])))
     S.add(g([trait(60 + k * 170, 600 + (k % 2) * 90, 150 + k * 170, 600 + (k % 2) * 90, "#fff", 5, opacity=0.8) for k in range(5)]))
 
@@ -136,6 +142,15 @@ def p06():
 
 def botte(x, y, s=1.0, rot=0):
     m = [chemin("M -40 -260 L 40 -260 L 40 -60 L 130 -40 Q 150 0 120 0 L -40 0 Z", "#1c7ed6"), rect(-40, -260, 80, 30, "#1971c2")]
+    m += [rect(-45, -266, 90, 26, "#ffbd59", rx=9),
+          chemin("M -41 -15 H 138 Q 138 1 120 1 H -41 Z", "#343a40"),
+          chemin("M -33 -79 Q -4 -80 18 -24 M 92 -48 Q 78 -38 78 -20", stroke="#99d5fc", sw=4)]
+    for dy in (-201, -159, -117):
+        for dx in (-22, 22):
+            m.append(cercle(dx, dy, 8, "#163f71", stroke="#adb5bd", stroke_width=3))
+        m.append(trait(-22, dy, 22, dy, "#fff3bf", 6))
+        if dy < -117:
+            m += [trait(-22, dy, 22, dy + 42, "#ffdb82", 5), trait(22, dy, -22, dy + 42, "#fff3bf", 5)]
     return place(m, x, y, s, rot=rot)
 
 
@@ -143,7 +158,7 @@ def p07():
     S = Scene()
     fond(S, "#e7f5ff")
     S.add(botte(220, 520, 1.3))
-    S.add(g([rect(160 + k * 36, 520, 22, 22, "#495057", rx=4) for k in range(7)]))
+    S.add(g([rect(170 + k * 34, 520, 22, 22, "#495057", rx=4) for k in range(7)]))
     S.add(place(g([rect(-110, -200, 220, 400, "#495057", rx=90)] + [rect(-90, -170 + k * 50, 180, 24, "#343a40", rx=10) for k in range(7)]), 600, 380, rot=18))
     S.add(texte(400, 720, "des creux et des bosses", 44, "#1971c2"))
     S.cachette(380, 70, "air")
@@ -183,7 +198,16 @@ def p09():
 
 
 def caisse(x, y, s=1.0):
-    return place([rect(-90, -130, 180, 130, "#c68642", rx=6), trait(-90, -65, 90, -65, "#a0693a", 5), trait(-90, -130, 90, 0, "#a0693a", 5)], x, y, s)
+    m = [rect(-90, -130, 180, 130, "#c68642", rx=6)]
+    for dy in (-130, -65):
+        m.append(trait(-88, dy + 3, 88, dy + 3, "#94572c", 5))
+        m.append(place(chemin("M -78 25 Q -58 16 -38 24 T 72 19 M -62 44 Q -12 38 42 49",
+                              stroke="#eeb46e", sw=3), 0, dy, flip=dy == -65))
+    m.append(trait(-81, -121, 81, -9, "#885028", 18))
+    m.append(trait(-81, -121, 81, -9, "#e6a65e", 13))
+    for dx, dy in ((-80, -120), (80, -10), (80, -120), (-80, -10)):
+        m.append(cercle(dx, dy, 4, "#604327"))
+    return place(m, x, y, s)
 
 
 def p10():

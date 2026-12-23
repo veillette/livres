@@ -37,7 +37,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/05-la-rampe.svg",
-      description: "L'autobus s'est abaissé et une rampe descend jusqu'au trottoir ; Jacques, en fauteuil roulant, salue ; Madame Nadia lui montre la rampe : « Merci, Nadia ! ».",
+      description: "L'autobus s'est abaissé et une rampe bordée de jaune descend de la porte du milieu jusqu'au trottoir ; Jacques, en fauteuil roulant, salue ; Madame Nadia lui montre la rampe : « Merci, Nadia ! ».",
       texte: "À l'arrêt suivant, il y a Jacques, dans son fauteuil roulant. Pschhh… l'autobus s'abaisse, et une rampe se déroule jusqu'au trottoir.\n\n« Merci, Nadia ! »",
     },
     {

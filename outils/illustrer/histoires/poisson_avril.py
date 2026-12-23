@@ -70,7 +70,7 @@ def chouette_maitresse(x, y, s=1.5, **k):
 def cuisine(S, y=600):
     piece(S, "cuisine", y)
     S.add(fenetre(560, 90, 170, 150, "#a5d8ff", rideaux="#15aabf",
-                  contenu=g([rect(0, 0, 800, 800, "#a5d8ff"), rect(0, 200, 800, 200, "#8ce99a"), arbre(640, 230, 0.35)])))
+                  contenu=g([rect(0, 0, 800, 800, "#a5d8ff"), rect(0, 200, 800, 200, "#8ce99a"), arbre(640, 230, 0.35)]), broderie="feuille"))
 
 
 def ecole_dehors(S, sol_y=600):
@@ -91,7 +91,7 @@ def classe(S, y=600):
     S.add(rect(220, 80, 360, 220, "#8d5524", rx=8), rect(232, 92, 336, 196, "#2b8a3e", rx=4))
     S.add(texte(400, 170, "1er avril", 44, "#f8f9fa", police="Andika, sans-serif", poids=400))
     S.add(horloge(680, 140, 44, heure=9, minute=0))
-    S.add(fenetre(30, 110, 140, 150, "#a5d8ff"))
+    S.add(fenetre(30, 110, 140, 150, "#a5d8ff", vue="printemps"))
 
 
 def banc(x, y, s=1.0):

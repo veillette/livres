@@ -24,7 +24,7 @@ def filou(x, y, s=1.0, **k):
 def foret(S, graine=1, y=620):
     ciel(S, "#a5d8ff", "#e7f5ff")
     for x in (40, 160, 660, 780):
-        S.add(arbre(x, y + 20, 0.9, "#40c057", "#2f9e44"))
+        S.add(arbre(x, y + 20, 0.9, "#40c057", "#2f9e44", detail=True))
     collines(S, y, "#b2f2bb", graine=graine)
     sol(S, y, "#8ce99a", couleur2="#69db7c", y2=y + 90)
 
@@ -77,7 +77,7 @@ def p02():
     S.add(filou(350, 780, 1.5, expr="content", regard=(1, 0)))
     # la lumière éclaire Filou, rebondit sur lui, touche le miroir et revient vers ses yeux
     S.add(fleche(130, 130, 330, 470, RAYON, 5), fleche(390, 470, 520, 440, RAYON, 5), fleche(520, 400, 390, 430, RAYON, 5))
-    S.add(arbre(170, 640, 0.9), chouette(200, 420, 0.9, expr="sourire", ailes="ouvertes", regard=(1, 0), **CHOUETTE))
+    S.add(arbre(170, 640, 0.9, detail=True), chouette(200, 420, 0.9, expr="sourire", ailes="ouvertes", regard=(1, 0), **CHOUETTE))
     return S
 
 
@@ -119,7 +119,7 @@ def paysage_lac(x_, graine=5):
          poly([(300, 460), (520, 140), (740, 460)], "#7048e8"), poly([(520, 140), (570, 210), (470, 210)], "#fff"),
          nuage(160, 90, 0.7), nuage(620, 70, 0.6)]
     for x in (60, 130, 680, 750):
-        m.append(sapin(x, 470, 0.8))
+        m.append(sapin(x, 470, 0.8, detail=True))
     return g(m)
 
 

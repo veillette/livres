@@ -1267,7 +1267,59 @@ def _rameaux(x, y, rayon, couleur):
                   rangee(sombres, _assombrir(couleur, 0.63), 0.46)], x, y, echelle)
 
 
-def arbre(x, y, s=1.0, feuillage="#51cf66", feuillage2="#40c057", tronc="#8d5524", fruits=None):
+def ramure(x, y, rayon, couleur, fleurs=False, variante=0):
+    """Découpe le bord de la couronne avec des bouquets de feuilles nervurées."""
+    clair, fonce = eclaircir(couleur, 0.36), _assombrir(couleur, 0.71)
+    m = []
+    # Les bouquets du haut prennent la lumière, ceux du bas retombent.
+    for i, (a, b, angle) in enumerate(((-74, -26, -65), (-35, -70, -30), (26, -73, 30),
+                                       (70, -29, 58), (78, 14, 115), (33, 70, 154),
+                                       (-26, 74, 209), (-72, 31, 240))):
+        if (i + variante) % 4 == 0:
+            continue
+        c = couleur if b < 0 else _assombrir(couleur, 0.86)
+        bouquet = [chemin("M 0 5 Q -21 3 -25 -15 Q -9 -16 -3 -5 Q -12 -23 2 -36 "
+                          "Q 14 -24 7 -7 Q 13 -17 26 -14 Q 20 3 0 5 Z", c),
+                   chemin("M 0 4 L 1 -26 M 0 4 L -16 -10 M 0 4 L 17 -9",
+                          stroke=clair if b < 0 else fonce, sw=2.6)]
+        m.append(place(bouquet, a, b, 0.84 if i % 2 else 1, rot=angle))
+    if fleurs:
+        for a, b in ((-49, -12), (4, -48), (40, 8), (-17, 39)):
+            m.append(fleur(a, b, 0.56, "#fff4fa", "#ffbe54", tige=0))
+    return place(m, x, y, rayon / 90)
+
+
+def ecorce(x, y, largeur, hauteur, bois):
+    """Stries de croissance, nœud et départs de racines, du pied à la fourche."""
+    ombre = _assombrir(bois, 0.63)
+    m = [chemin("M -16 -19 Q -19 -4 -33 2 L 30 2 Q 16 -5 14 -18 Z", cylindre(bois)),
+         chemin("M -14 -103 Q -9 -77 -13 -59 T -16 -16 Q -18 -5 -33 2 "
+                "M 12 -97 Q 7 -72 13 -48 T 11 -14 Q 14 -3 30 2 "
+                "M -4 -48 Q -15 -23 -5 -18 Q 5 -17 -4 -48 Z M -4 -34 l -1 8",
+                stroke=ombre, sw=2.4, opacity=0.75),
+         chemin("M -9 -96 Q -5 -76 -10 -57 M 5 -50 Q 10 -29 6 -23 M -8 -13 Q -12 -5 -21 0",
+                stroke=eclaircir(bois, 0.47), sw=2.2, opacity=0.74)]
+    return place(m, x, y, largeur / 32, sy=hauteur / 103)
+
+
+def _aiguilles(w, y, couleur, neige):
+    """Rameaux en éventail, avec des coussins de neige sur les fourches."""
+    ombre = _assombrir(couleur, 0.65)
+    clair = eclaircir(couleur, 0.41)
+    m = [chemin("M 0 -61 Q -21 -40 -67 -27 L -51 -27 L -59 -20 Q -23 -26 0 -43 "
+                "Q 22 -23 58 -22 L 49 -29 L 66 -26 Q 28 -39 0 -61", ombre, opacity=0.65),
+         chemin("M -3 -54 Q -26 -36 -59 -30 M -18 -44 l -6 -13 M -29 -39 l -11 -9 "
+                "M -42 -34 l -10 -6 M 4 -51 Q 26 -34 55 -29 M 17 -43 l 6 -12 "
+                "M 29 -36 l 10 -9 M 42 -32 l 9 -7", stroke=clair, sw=3, opacity=0.78)]
+    if neige:
+        m.append(chemin("M -55 -35 Q -51 -44 -36 -43 Q -28 -55 -12 -52 "
+                        "Q -17 -40 -29 -40 Q -35 -33 -55 -35 Z "
+                        "M 9 -53 Q 18 -57 31 -46 Q 45 -45 46 -38 Q 23 -37 9 -53 Z",
+                        "#f0f7ff"))
+    return place(m, 0, y, w / 90, sy=1, flip=w == 72)
+
+
+def arbre(x, y, s=1.0, feuillage="#51cf66", feuillage2="#40c057", tronc="#8d5524", fruits=None, detail=False, fleurs=False):
     fonce = _assombrir(tronc, 0.68)
     m = []
     if OMBRE_SOL[0]:
@@ -1292,6 +1344,10 @@ def arbre(x, y, s=1.0, feuillage="#51cf66", feuillage2="#40c057", tronc="#8d5524
     touffe = "q 3 -7 8 -4 q 4 -6 9 -1"
     m.append(chemin(" ".join(f"M {fx} {fy} {touffe}" for fx, fy in ((-50, -190), (16, -226), (34, -180), (-80, -146), (60, -140), (-16, -160), (-30, -124), (40, -118))),
                     stroke=feuilles, sw=2.5, opacity=0.45))
+    if detail or fleurs:
+        m.append(ecorce(0, 0, 32, 103, tronc))
+        for i, (cx, cy, rr, c) in enumerate(couronne):
+            m.append(ramure(cx, cy, rr, c, fleurs, (int(x) + i) % 4))
     if fruits:
         for fx, fy in [(-40, -200), (35, -230), (55, -170), (-10, -160), (10, -265)]:
             m.append(ellipse(fx + 2, fy + 4, 11, 10, fonce, opacity=0.23))
@@ -1302,7 +1358,7 @@ def arbre(x, y, s=1.0, feuillage="#51cf66", feuillage2="#40c057", tronc="#8d5524
     return place(m, x, y, s)
 
 
-def sapin(x, y, s=1.0, couleur="#2f9e44", couleur2="#37b24d", neige=False):
+def sapin(x, y, s=1.0, couleur="#2f9e44", couleur2="#37b24d", neige=False, detail=False):
     m = []
     if OMBRE_SOL[0]:
         m.append(ombre_sol(4, 0, 70, 9, 0.14))
@@ -1319,6 +1375,8 @@ def sapin(x, y, s=1.0, couleur="#2f9e44", couleur2="#37b24d", neige=False):
             yh = etages[k + 1][1]
             a, b = w * (yy - 110 - yh) / -110, w * (yy - 110 - yh - 16) / -110
             m.append(poly([(-a, yh), (a, yh), (b, yh + 16), (-b, yh + 16)], "#000", opacity=0.16))
+        if detail:
+            m.append(_aiguilles(w, yy, c, neige))
         if neige:
             # La pointe des étages inférieurs disparaît sous le suivant.
             # Déposer la neige sur le bord visible des branches.
@@ -1744,6 +1802,55 @@ def pic(x0, y0, xs, ys, x1, y1, c, neige=True):
     return g(m)
 
 
+def reflets_eau(S, x, y, largeur, hauteur, graine=1, force=0.55):
+    """Éclats horizontaux, plus longs vers le premier plan."""
+    r = random.Random(graine)
+    for rang in range(5):
+        longueur = 22 + 9 * rang
+        traits = []
+        for i in range(max(2, int(largeur / (longueur * 2.4)))):
+            xx = r.uniform(x, x + largeur - longueur)
+            yy = y + (rang + r.uniform(0.2, 0.8)) * hauteur / 5
+            traits.append(f"M {n(xx)} {n(yy)} q {n(longueur * 0.35)} -4 {longueur} 0 "
+                          f"m {n(-longueur * 0.55)} 5 h {n(longueur * 0.3)}")
+        S.add(chemin(" ".join(traits), stroke="#d4fbff", sw=1.6 + rang * 0.4, opacity=force))
+
+
+def lumiere_sous_eau(S, y, profondeur, force=0.24):
+    """Mailles de lumière sous la surface et particules en suspension."""
+    r = random.Random(28)
+    for rang in range(3):
+        x = -50
+        d = f"M -50 {y + 12 + rang * 14}"
+        while x < S.w:
+            pas = r.randint(50, 135)
+            x += pas
+            d += f" q {pas // 2} {r.randint(10, 34)} {pas} {r.randint(-3, 4)}"
+        S.add(chemin(d, stroke="#d6ffff", sw=4 - rang, opacity=force * (1 - rang * 0.25)))
+    for _ in range(32):
+        S.add(cercle(r.uniform(0, S.w), r.uniform(y + 45, y + profondeur), r.uniform(1, 3.5),
+                     "#ddffff", opacity=force))
+
+
+def rides_sable(S, haut, couleur, graine=7):
+    """Ondulations du sable, avec quelques galets polis dans les creux."""
+    r = random.Random(graine)
+    ombre = _assombrir(couleur, 0.67)
+    clair = eclaircir(couleur, 0.64)
+    for rang in range(3):
+        traits, galets = [], []
+        for i in range(6):
+            xx = i * 140 + r.randint(-32, 28)
+            yy = haut + (S.h - haut) * (rang + r.uniform(0.25, 0.75)) / 3
+            traits.append(f"M {xx} {n(yy)} q 22 -6 48 0 t 42 0")
+            if (i + rang) % 3 == 1:
+                galets.extend([ellipse(xx + 16, yy - 3, 13, 4, ombre, opacity=0.38),
+                               ellipse(xx + 14, yy - 7, 10, 5, volume(melange(couleur, "#766c7b", 0.45)), rot=-9),
+                               ellipse(xx + 30, yy - 5, 5, 3, ombre, opacity=0.65)])
+        S.add(chemin(" ".join(traits), stroke=ombre, sw=3, opacity=0.29),
+              chemin(" ".join(traits), stroke=clair, sw=2, opacity=0.55, transform="translate(0 -3)"), *galets)
+
+
 def eau(S, y, couleur="#4dabf7", couleur2="#74c0fc", vagues=True):
     S.add(rect(0, y, S.w, S.h - y, lineaire([(0, eclaircir(couleur, 0.25)), (0.3, couleur), (1, _assombrir(couleur, 0.78))]) if _rvb(couleur) else couleur))
     if vagues:
@@ -2029,15 +2136,93 @@ def lueur(x, y, r, couleur="#ffd43b", force=0.55, ry=None):
                    style="mix-blend-mode:screen")
 
 
-def fenetre(x, y, w=160, h=150, dehors="#a5d8ff", cadre="#ffffff", nuit_=False, rideaux=None, contenu=""):
+def paysage_fenetre(x, y, w, h, vue, nuit=False):
+    """Paysage dans un repère de 180 × 150, découpé par l'embrasure."""
+    neige = vue == "hiver"
+    loin, sol = ("#90cdac", "#64af82")
+    if nuit:
+        loin, sol = "#464775", "#292d53"
+    elif neige:
+        loin, sol = "#c1d9eb", "#fffaff"
+    elif vue == "couchant":
+        loin, sol = "#cf7981", "#864969"
+    m = []
+    if nuit:
+        for a, b, r in [(18, 49, 1.4), (61, 24, 2), (73, 58, 1.5), (153, 20, 1.7), (111, 13, 1.2)]:
+            m.append(cercle(a, b, r, "#fff4cf"))
+    else:
+        m.append(chemin("M 15 48 Q 14 40 26 41 C 28 23 50 25 53 38 Q 69 35 71 48 Z "
+                        "M 114 24 Q 118 17 126 19 Q 139 4 147 19 Q 160 16 162 24 Z",
+                        "#fff", opacity=0.62))
+    m += [chemin("M 0 96 Q 41 68 104 99 T 180 86 V 150 H 0 Z", loin),
+          chemin("M 0 111 Q 48 125 108 105 T 180 102 V 150 H 0 Z", sol)]
+    if vue in ("village", "couchant", "hiver"):
+        for a, b, teinte, toit in [(48, 117, "#ffe3b6", "#bd5352"), (119, 108, "#fff0db", "#527095"),
+                                    (154, 124, "#ffc79c", "#a9505c")]:
+            if nuit:
+                teinte, toit = "#515883", "#252747"
+            m += [rect(a-17, b-22, 34, 26, teinte), rect(a+8, b-39, 6, 18, toit),
+                  poly([(a-23, b-21), (a, b-40), (a+23, b-21)], toit)]
+            if neige:
+                m.append(chemin(f"M {a-22} {b-22} l 22 -18 22 18", stroke="#fff", sw=5))
+            for dx in (-10, 4):
+                m.append(rect(a+dx, b-16, 6, 10, "#ffe094" if nuit else "#69809b", rx=1))
+                if nuit:
+                    m.append(cercle(a+dx+3, b-11, 10, "#ffda77", opacity=0.15))
+        m.append(chemin("M 0 126 Q 50 112 97 124 T 180 122 V 150 H 0 Z", sol))
+    if vue in ("bois", "hiver"):
+        for a, b, taille in [(17, 123, 0.29), (79, 128, 0.17), (145, 129, 0.31), (165, 135, 0.24)]:
+            m.append(sapin(a, b, taille, "#316c65", "#488a76", neige=neige))
+    elif vue in ("verger", "printemps"):
+        for a, b, r in [(25, 96, 33), (149, 83, 30), (118, 110, 20)]:
+            c = "#273655" if nuit else "#efa0b9" if vue == "printemps" else "#388765"
+            m += [trait(a, b, a, b+43, "#564158", 6), cercle(a, b, r, volume(c))]
+            for dx, dy in [(-10, -5), (4, -12), (9, 6), (-3, 9)]:
+                m.append(cercle(a+dx, b+dy, 3, eclaircir(c, 0.32)))
+    for a, b in [(24, 140), (65, 130), (100, 142), (154, 136)]:
+        m.append(chemin(f"M {a} {b} q 8 -3 16 0", stroke=loin, sw=2.5))
+    return place(m, x, y, w/180, sy=h/150)
+
+
+def _broderie(motif, fil="#fff4cf"):
+    """Petit motif en fil clair, répété le long des plis."""
+    if motif == "losange":
+        return chemin("M 0 -9 L 7 0 L 0 9 L -7 0 Z M -2 0 H 2", stroke=fil, sw=2)
+    if motif == "note":
+        return g([ellipse(-3, 5, 5, 3.6, fil, rot=-18),
+                  chemin("M 1 4 V -9 Q 8 -7 7 -2", stroke=fil, sw=2.6)])
+    if motif == "patte":
+        return g([ellipse(0, 4, 6, 4.5, fil)] +
+                 [ellipse(a, b, 2, 3, fil, rot=a*4) for a, b in ((-6, -3), (0, -6), (6, -3))])
+    if motif == "coeur":
+        return coeur(0, 2, 0.36, fil)
+    if motif == "feuille":
+        return chemin("M -5 7 Q -10 -5 6 -8 Q 10 4 -5 7 M -5 7 L 2 -2", stroke=fil, sw=2)
+    if motif == "flocon":
+        return g([place(chemin("M 0 0 V -9 M -3 -7 L 0 -4 L 3 -7", stroke=fil, sw=1.6),
+                        rot=a) for a in range(0, 360, 60)])
+    if motif == "etoile":
+        return chemin("M 0 -10 Q 1 -1 8 0 Q 1 1 0 10 Q -1 1 -8 0 Q -1 -1 0 -10", fil)
+    return g([place(ellipse(0, -5, 2.4, 4, fil), rot=a) for a in range(0, 360, 72)]
+             + [cercle(0, 0, 2.5, "#ffcc58")])
+
+
+def fenetre(x, y, w=160, h=150, dehors="#a5d8ff", cadre="#ffffff", nuit_=False, rideaux=None, contenu="",
+            vue=None, broderie=None):
     m = [rect(x - 8, y - 8, w + 16, h + 16, cadre, rx=6), rect(x, y, w, h, dehors)]
+    if vue:
+        # Le cadre local découpe le paysage sans décaler les identifiants
+        # des autres dessins du livre. Le contenu reste devant le paysage.
+        paysage = paysage_fenetre(0, 0, w, h, vue, nuit_)
+        m.append(el("svg", paysage, x=x, y=y, width=w, height=h, overflow="hidden"))
     if contenu:
         cid = uid("c")
         m.append(el("clipPath", rect(x, y, w, h, "#000"), id=cid))
         m.append(g(contenu, clip_path=f"url(#{cid})"))
     if nuit_:
         m.append(cercle(x + w * 0.7, y + h * 0.3, 16, "#fff3bf"))
-        m += [cercle(x + w * 0.2, y + h * 0.25, 2.5, "#fff"), cercle(x + w * 0.4, y + h * 0.6, 2, "#fff"), cercle(x + w * 0.85, y + h * 0.75, 2.5, "#fff")]
+        m += [cercle(x + w * 0.2, y + h * 0.25, 2.5, "#fff"), cercle(x + w * 0.4, y + h * (0.3 if vue else 0.6), 2, "#fff"),
+              cercle(x + w * 0.85, y + h * (0.38 if vue else 0.75), 2.5, "#fff")]
     # profondeur de l'embrasure et reflets sur la vitre
     m.append(poly([(x, y), (x + w, y), (x + w - 10, y + 10), (x + 10, y + 10), (x + 10, y + h), (x, y + h)], "#000", opacity=0.16))
     m.append(poly([(x + w * 0.12, y + h), (x + w * 0.42, y), (x + w * 0.56, y), (x + w * 0.26, y + h)], "#fff", opacity=0.16))
@@ -2063,7 +2248,17 @@ def fenetre(x, y, w=160, h=150, dehors="#a5d8ff", cadre="#ffffff", nuit_=False, 
                            bord, y + h / 2, flip=sens < 0))
             m.append(trait(bord - 16 * sens, y + h + 11, bord + 24 * sens, y + h + 11,
                            eclaircir(rideaux, 0.55), 3))
+            if broderie:
+                motif = _broderie(broderie)
+                for hauteur in (0.09, 0.3, 0.77, 0.96):
+                    m.append(place(motif, bord + 2 * sens, y + h * hauteur))
+                m.append(cercle(bord - 31 * sens, y - 16, 9, volume("#d79849")))
         m.append(rect(x - 30, y - 22, w + 60, 12, cylindre("#adb5bd", 0.4, 0.75, vertical=True), rx=6))
+        if broderie:
+            for dx in (-13, 4, 21):
+                for centre in (x + dx, x + w - dx):
+                    m.append(rect(centre - 3, y - 26, 6, 19, "#eab66c", rx=3))
+                    m.append(trait(centre - 1, y - 23, centre - 1, y - 15, "#fff4cf", 1.5))
     return g(m)
 
 
@@ -2081,7 +2276,15 @@ def tapis(x, y, rx=220, ry=45, couleur="#ffc9c9", bord="#ff8787"):
     return g(m)
 
 
-def table(x, y, w=260, h=130, couleur="#c68642", nappe=None):
+def frise(x, y, largeur, motif, fil, pas=48):
+    """Motifs centrés, espacés régulièrement entre les deux ourlets."""
+    nb = max(1, int(largeur / pas))
+    dessin = _broderie(motif, fil)
+    return g([place(dessin, x + (k + 0.5) * largeur / nb, y, flip=k % 2 and motif == "feuille")
+              for k in range(nb)])
+
+
+def table(x, y, w=260, h=130, couleur="#c68642", nappe=None, motif=None):
     pied = cylindre(couleur, 0.2, 0.72)
     m = [ellipse(x, y, w * 0.55, 10, "#000", opacity=0.1),
          rect(x - w / 2 + 14, y - h, 16, h, pied), rect(x + w / 2 - 30, y - h, 16, h, pied),
@@ -2103,7 +2306,37 @@ def table(x, y, w=260, h=130, couleur="#c68642", nappe=None):
         m.append(chemin(f"M {x - w / 2 - 10} {y - h - 20} L {x + w / 2 + 10} {y - h - 20} L {x + w / 2 + 16} {y - h + 30} L {x - w / 2 - 16} {y - h + 30} Z",
                         lineaire([(0, nappe), (1, _assombrir(nappe, 0.88))]) if _rvb(nappe) else nappe))
         m.append(chemin(" ".join(f"M {n(x + k * w / 8)} {y - h - 2} l {n(k * 1.5)} 30" for k in range(-3, 4)), stroke=_assombrir(nappe, 0.8), sw=2, opacity=0.5))
+    if motif:
+        haut = y - h
+        fonce = _assombrir(couleur, 0.65)
+        for px in (x - w / 2 + 22, x + w / 2 - 22):
+            # Pieds tournés, avec deux bagues et un sabot arrondi.
+            m += [rect(px - 12, y - 13, 24, 13, pied, rx=5),
+                  rect(px - 11, y - 21, 22, 6, fonce, rx=3)]
+            if h >= 90:
+                m += [ellipse(px, haut + 46, 13, 14, volume(couleur)),
+                      rect(px - 12, haut + 32, 24, 7, pied, rx=3)]
+        if nappe:
+            fil = _assombrir(nappe, 0.62)
+            for dy in (-10, 23):
+                m.append(trait(x - w / 2 - 8, haut + dy, x + w / 2 + 8, haut + dy,
+                               fil, 2, stroke_dasharray="6 4"))
+            m.append(frise(x - w / 2, haut + 6, w, motif, fil, 40))
+        else:
+            # Traverse sous le plateau, avec une incrustation de bois clair.
+            m += [rect(x - w / 2 + 29, haut + 4, w - 58, 26, cylindre(couleur, vertical=True), rx=3),
+                  trait(x - w / 2 + 30, haut + 6, x + w / 2 - 30, haut + 6, fonce, 4),
+                  frise(x - w / 2 + 32, haut + 18, w - 64, motif, eclaircir(couleur, 0.55), 64)]
     return g(m)
+
+
+def edredon(x, y, w, h, couleur, motif):
+    """Couverture au premier plan, par-dessus le dormeur."""
+    fond = lineaire([(0, eclaircir(couleur, 0.2)), (0.4, couleur), (1, _assombrir(couleur, 0.8))])
+    return g([rect(x, y, w, h, fond, rx=18),
+              rect(x + 8, y + 8, w - 16, h - 16, "none", rx=13, stroke=eclaircir(couleur, 0.72),
+                   stroke_width=2, stroke_dasharray="6 5"),
+              frise(x + 16, y + h / 2, w - 32, motif, "#fff4cf", 54)])
 
 
 def lit(x, y, w=360, couleur="#74c0fc", couverture="#4dabf7", bois="#c68642", motif=None):
@@ -2134,10 +2367,17 @@ def lit(x, y, w=360, couleur="#74c0fc", couverture="#4dabf7", bois="#c68642", mo
                        x - w / 2 + 110, y - 125))
     for bx in (x - w / 2, x + w / 2):
         m.append(cercle(bx, y - 232 if bx < x else y - 172, 16, volume(bois, 0.35, 0.72)))
+    if motif:
+        m.append(frise(x - w / 2 + 150, y - 85, largeur - 50, motif, "#fff4cf"))
+        for bx, by in ((x - w / 2, y - 212), (x + w / 2, y - 152)):
+            m += [rect(bx - 17, by, 34, 8, b, rx=4),
+                  trait(bx - 10, by + 12, bx + 10, by + 12, _assombrir(bois, 0.63), 3),
+                  cercle(bx, y - 35, 5, volume("#eab65c"))]
+        m.append(trait(x - w / 2 + 22, y - 34, x + w / 2 - 22, y - 34, eclaircir(bois, 0.35), 2))
     return g(m)
 
 
-def lampe(x, y, s=1.0, abat="#ffd8a8", allumee=True, halo=True):
+def lampe(x, y, s=1.0, abat="#ffd8a8", allumee=True, halo=True, motif=None):
     if allumee and halo:
         lumiere_auto(x, y - 120 * s, 190 * s, "#ffd43b", 0.6)
     m = []
@@ -2147,11 +2387,26 @@ def lampe(x, y, s=1.0, abat="#ffd8a8", allumee=True, halo=True):
     m += [ellipse(0, 0, 40, 6, "#000", opacity=0.12), rect(-30, -10, 60, 10, cylindre("#868e96", 0.4, 0.7), rx=4), rect(-4, -120, 8, 110, cylindre("#868e96", 0.4, 0.7)),
           poly([(-40, -150), (40, -150), (55, -110), (-55, -110)], cylindre(abat, 0.3, 0.8)),
           ellipse(0, -110, 55, 5, _assombrir(abat, 0.8))]
+    if motif:
+        galon = _assombrir(abat, 0.58)
+        for dx in (-32, -16, 0, 16, 32):
+            m.append(trait(dx, -148, dx * 1.3, -114, galon, 2, opacity=0.36))
+        m += [trait(-40, -149, 40, -149, galon, 3), trait(-53, -113, 53, -113, galon, 3),
+              trait(31, -106, 31, -69, "#c4934f", 3, stroke_dasharray="2 4"),
+              cercle(31, -65, 5, volume("#e8b64d")),
+              chemin("M -8 -69 H 8 Q 7 -53 17 -44 Q 31 -27 12 -10 H -12 Q -31 -27 -17 -44 Q -7 -53 -8 -69",
+                     cylindre("#43748a", 0.48, 0.62)),
+              rect(-11, -70, 22, 6, "#e8b64d", rx=3), place(_broderie(motif), 0, -32, 1.2)]
     return place(m, x, y, s)
 
 
-def etagere(x, y, w=220, couleur="#c68642", objets=None):
+def etagere(x, y, w=220, couleur="#c68642", objets=None, consoles=False):
     m = [rect(x - w / 2, y, w, 14, couleur, rx=4)]
+    if consoles:
+        m.append(trait(x - w / 2 + 5, y + 3, x + w / 2 - 5, y + 3, eclaircir(couleur, 0.5), 3))
+        for sens in (-1, 1):
+            m.append(place([chemin("M 0 14 H 43 V 21 Q 14 24 9 54 H 0 Z", _assombrir(couleur, 0.8)),
+                            cercle(7, 22, 3, "#ffe1a0")], x + sens * (w / 2 - 14), y, flip=sens > 0))
     if objets:
         m.append(objets)
     return g(m)

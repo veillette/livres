@@ -113,7 +113,7 @@ def parc(S, graine=1):
     S.add(nuage(160, 110, 0.6))
     collines(S, 600, "#b2f2bb", graine=graine)
     sol(S, 640, "#8ce99a")
-    S.add(arbre(80, 650, 0.9), buisson(740, 660, 0.8))
+    S.add(arbre(80, 650, 0.9, detail=True), buisson(740, 660, 0.8))
 
 
 def salon(S):
@@ -338,7 +338,7 @@ def p16():
     etoiles(S, 30, 16, (0, 0, 800, 420))
     S.add(lune(650, 120, 45))
     sol(S, 640, "#2b8a3e")
-    S.add(arbre(110, 660, 1.1, "#2f9e44", "#2b8a3e"), arbre(690, 660, 1.1, "#2f9e44", "#2b8a3e"))
+    S.add(arbre(110, 660, 1.1, "#2f9e44", "#2b8a3e", detail=True), arbre(690, 660, 1.1, "#2f9e44", "#2b8a3e", detail=True))
     S.add(chemin("M 140 420 Q 400 640 660 420", stroke="#fff4e6", sw=6))
     S.add(chemin("M 160 430 Q 400 700 640 430 Q 400 610 160 430 Z", "#ff922b"))
     S.add(place(basile(0, 0, 0.8, expr="dort"), 400, 590, rot=0))

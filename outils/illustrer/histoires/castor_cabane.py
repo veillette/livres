@@ -123,19 +123,36 @@ def foret(S, graine=1, y=640):
 
 def grand_chene(S, x=560, y=700, plateforme=False, cabane=False, branche=False, fete=False):
     """Grand arbre ; plateforme à y = 330."""
-    S.add(cercle(x - 120, 170, 120, "#40c057"), cercle(x + 110, 160, 120, "#40c057"), cercle(x, 90, 130, "#51cf66"))
-    S.add(rect(x - 40, 160, 80, y - 160, "#8d5524", rx=14))
-    S.add(chemin(f"M {x - 40} {y} Q {x - 70} {y + 4} {x - 90} {y + 10} L {x + 90} {y + 10} Q {x + 70} {y + 4} {x + 40} {y} Z", "#8d5524"))
+    for cx, cy, r, vert in ((x - 120, 170, 120, "#40c057"), (x + 110, 160, 120, "#40c057"),
+                             (x, 90, 130, "#51cf66")):
+        S.add(cercle(cx, cy, r, volume(vert)), ramure(cx, cy, r, vert, variante=cy % 3))
+    S.add(rect(x - 40, 160, 80, y - 160, cylindre("#8d5524"), rx=14))
+    S.add(chemin(f"M {x - 40} {y-26} Q {x - 44} {y} {x - 90} {y+10} H {x+90} "
+                 f"Q {x+44} {y} {x+40} {y-26} Z", "#8d5524"))
+    S.add(ecorce(x, y, 80, y - 190, "#8d5524"))
+    S.add(cercle(x, 148, 62, volume("#40b853")), ramure(x, 148, 62, "#40b853"))
     if branche:
         S.add(chemin(f"M {x - 30} 250 Q {x - 150} 205 {x - 280} 210 L {x - 280} 226 Q {x - 150} 224 {x - 30} 280 Z", "#8d5524"))
     if plateforme or cabane:
-        S.add(rect(x - 160, 318, 320, 24, BOIS, stroke=BOIS_F, stroke_width=3, rx=4))
+        S.add(planche(x, 330, 320, 24))
+        for dx in (-147, -120, -24, 24, 120, 147):
+            S.add(cercle(x + dx, 330, 4, "#69727c", stroke=BOIS_F, stroke_width=1.5),
+                  trait(x + dx - 1, 329, x + dx + 1, 329, "#f8f9fa", 1.5))
         S.add(trait(x - 120, 342, x - 40, 420, BOIS_F, 10), trait(x + 120, 342, x + 40, 420, BOIS_F, 10))
     if cabane:
         S.add(rect(x - 30, 190, 170, 128, "#ffd8a8", stroke=BOIS_F, stroke_width=4))
         S.add(g([trait(x - 30, 190 + k * 26, x + 140, 190 + k * 26, BOIS_F, 2, opacity=0.5) for k in range(1, 5)]))
         S.add(poly([(x - 50, 196), (x + 55, 120), (x + 160, 196)], "#e03131"))
+        S.add(chemin(f"M {x-50} 196 l 105 -76 105 76", stroke="#9b302d", sw=9))
+        for k in range(3):
+            yy = 147 + 19 * k
+            S.add(trait(x + 55 - 27 * (k + 1), yy, x + 55 + 27 * (k + 1), yy, "#ff9280", 3))
         S.add(rect(x + 70, 228, 46, 40, "#a5d8ff" if not fete else "#ffe066", stroke="#fff", stroke_width=5))
+        S.add(trait(x + 93, 228, x + 93, 268, "#fff", 3),
+              trait(x + 70, 248, x + 116, 248, "#fff", 3),
+              rect(x + 63, 271, 60, 7, BOIS, rx=2))
+        if fete:
+            S.lumiere(x + 93, 248, 68, "#ffe6a2", 0.38)
         S.add(trait(x - 160, 318, x - 160, 270, BOIS_F, 6), trait(x - 160, 276, x - 30, 276, BOIS_F, 6))
     if fete:
         for k, c in enumerate(["#fa5252", "#ffd43b", "#4dabf7", "#69db7c", "#cc5de8"]):
@@ -182,7 +199,7 @@ def p01():
 def p02():
     S = Scene()
     foret(S, 3)
-    S.add(arbre(700, 650, 0.9))
+    S.add(arbre(700, 650, 0.9, detail=True))
     S.add(planche(520, 712, 300, 28, rot=-4))
     S.add(g([trait(390 + k * 30, 735, 370 + k * 30, 735, "#5c3a1e", 3, opacity=0.6) for k in range(9)]))
     S.add(castor(300, 770, 1.15, expr="concentre", bras="tire", rot=-10))
@@ -207,7 +224,7 @@ def p03():
 def p04():
     S = Scene()
     foret(S, 5)
-    S.add(arbre(120, 650, 0.8))
+    S.add(arbre(120, 650, 0.8, detail=True))
     S.add(brouette(560, 760, 1.2))
     S.add(castor(200, 770, 1.0, expr="rire", bras="tire"))
     S.add(mouvement(110, 620, 1.0), texte(420, 220, "Tout léger !", 64, "#e8590c", contour="#fff"))

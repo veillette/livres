@@ -15,7 +15,7 @@ phares) · 7 moyen (le mur d'outils) · 8 moyen (le vélo de Malik) · 9 large
 from base import *
 from base import _assombrir
 from fantastique import personne, mains_personne, ancre
-from metiers import pro, petit, roue, casquette
+from metiers import pro, petit, roue_boulonnee, casquette
 from objets import velo
 
 ID = "garage-sofia"
@@ -47,8 +47,17 @@ def auto(x, y, s=1.0, couleur=BLEU_AUTO, crevee=False, phares=False, clignotant=
          chemin("M -90 -152 Q -60 -212 10 -214 L 10 -152 Z", "#a5d8ff"),
          chemin("M 26 -152 L 26 -214 Q 96 -210 122 -152 Z", "#a5d8ff"),
          trait(18, -214, 18, -50, fonce, 4), trait(-230, -100, 240, -100, fonce, 3, opacity=0.6),
-         rect(-6, -128, 22, 6, "#dee2e6", rx=3),
+         rect(-69, -128, 22, 6, "#dee2e6", rx=3),
          rect(-244, -76, 30, 20, "#adb5bd", rx=6), rect(226, -76, 30, 20, "#adb5bd", rx=6)]
+    m += [chemin("M -88 -149 L -76 -65 Q -75 -54 -61 -54 H 76 Q 91 -54 94 -82 L 120 -149",
+                 stroke=fonce, sw=3),
+          chemin("M -57 -155 L -34 -194 M 47 -158 L 68 -193 M 59 -158 L 76 -186",
+                 stroke="#fff", sw=7, opacity=0.52),
+          rect(31, -128, 23, 6, "#dee2e6", rx=3),
+          trait(110, -141, 126, -157, fonce, 6), ellipse(127, -159, 16, 9, fonce),
+          ellipse(125, -161, 11, 5, "#d0ebff"), cercle(-170, -120, 11, "none", stroke=fonce, stroke_width=3)]
+    for centre in (-140, 140):
+        m.append(chemin(f"M {centre - 50} -42 a 50 50 0 0 1 100 0", stroke=fonce, sw=6))
     if propre:
         m.append(chemin("M -150 -136 Q -40 -150 60 -140", stroke="#fff", sw=8, opacity=0.6))
     m.append(ellipse(232, -118, 12, 10, "#fff3bf" if phares else "#f1f3f5", stroke=fonce, stroke_width=2))
@@ -59,9 +68,12 @@ def auto(x, y, s=1.0, couleur=BLEU_AUTO, crevee=False, phares=False, clignotant=
     for rx_ in (-140, 140):
         if crevee and rx_ == 140:
             m.append(ellipse(rx_, -30, 48, 34, "#343a40"))
-            m.append(ellipse(rx_, -34, 22, 20, "#ced4da"))
+            m.append(cercle(rx_, -34, 23, "#ced4da"))
+            m.append(cercle(rx_, -34, 8, "#576573"))
+            for k in range(5):
+                m.append(place(cercle(0, -13, 3, "#495057"), rx_, -34, rot=k * 72))
         else:
-            m.append(roue(rx_, -42, 44))
+            m.append(roue_boulonnee(rx_, -42, 44))
     if phares:
         m.append(poly([(240, -118), (420, -170), (420, -60)], "#fff3bf", opacity=0.35))
     return place(m, x, y, s, flip=flip) + occuper(x - 250 * s, y - 230 * s, x + 250 * s, y)
@@ -74,7 +86,7 @@ def depanneuse(x, y, s=1.0, charge=None):
          chemin("M 130 -60 L 130 -250 L 250 -250 Q 300 -250 310 -180 L 316 -60 Z", volume("#fa5252", 0.3, 0.8)),
          chemin("M 150 -236 L 240 -236 Q 280 -234 290 -180 L 150 -180 Z", "#a5d8ff"),
          rect(120, -70, 200, 20, "#343a40", rx=6), rect(-330, -94, 450, 30, "#343a40", rx=6),
-         roue(-230, -40, 42), roue(-120, -40, 42), roue(240, -40, 42),
+         roue_boulonnee(-230, -40, 42), roue_boulonnee(-120, -40, 42), roue_boulonnee(240, -40, 42),
          place([rect(-18, -4, 36, 8, "#495057", rx=3), chemin("M -14 -4 Q -14 -24 0 -24 Q 14 -24 14 -4 Z", "#ff922b")], 190, -250)]
     if charge:
         m.append(place(charge, -100, -134))
@@ -95,6 +107,9 @@ def garage(S, y=620):
     S.add(rect(0, 60, 800, 30, "#495057"))
     for k in range(4):
         S.add(rect(40 + k * 190, 110, 150, 80, "#d0ebff", stroke="#495057", stroke_width=6))
+        x = 40 + k * 190
+        S.add(trait(x + 75, 110, x + 75, 190, "#495057", 5),
+              chemin(f"M {x + 12} 173 l 42 -53 M {x + 31} 173 l 42 -53", stroke="#fff", sw=6, opacity=0.6))
     for (tx, ty) in ((150, y + 120), (620, y + 150)):
         S.add(ellipse(tx, ty, 40, 10, "#495057", opacity=0.4))
 
@@ -200,7 +215,14 @@ def p04():
     garage(S)
     S.add(auto(500, 790, 1.4, crevee=False))
     S.add(cric(560, 795, 1.0))
-    S.add(sofia(410, 900, 1.6, expr="concentre", bras="tend", regard=(1, 0.3), objet=cle(*ancre(96, -104, "tend", "adulte"), 0.9, rot=60)))
+    # La clé à œil rejoint l'écrou du haut, à 30 % du rayon de la roue.
+    mx, my = mains_personne(410, 900, 1.6, "tend", stature="adulte", robe=False)[1]
+    ex, ey = 500 + 140 * 1.4, 790 - (42 + 44 * 0.3) * 1.4
+    S.add(trait(mx - 28, my - 2, ex - 11, ey, "#495057", 17),
+          trait(mx - 28, my - 2, ex - 11, ey, "#ced4da", 12),
+          cercle(ex, ey, 11, "none", stroke="#495057", stroke_width=10),
+          cercle(ex, ey, 11, "none", stroke="#ced4da", stroke_width=6))
+    S.add(sofia(410, 900, 1.6, expr="concentre", bras="tend", regard=(1, 0.3)))
     S.camera(1.35, 520, 600)
     S.dessus(bulle(260, 120, 400, 90, "On dévisse les écrous…", 32, pointe=S.vers_page(640, 700)))
     S.cachette(585, 259, "air")

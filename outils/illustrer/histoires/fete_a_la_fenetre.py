@@ -123,10 +123,10 @@ def chambre(S, y=600, soir=False):
     piece(S, "chambre", y)
     if soir:
         S.ambiance("nuit")
-        S.add(fenetre(560, 110, 160, 150, NUIT_H, nuit_=True, rideaux="#f783ac"))
+        S.add(fenetre(560, 110, 160, 150, NUIT_H, nuit_=True, rideaux="#f783ac", vue="village", broderie="flocon"))
     else:
         dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 200, 800, 300, NEIGE), sapin(660, 210, 0.3, neige=True)])
-        S.add(fenetre(560, 110, 160, 150, "#d0ebff", rideaux="#f783ac", contenu=dehors))
+        S.add(fenetre(560, 110, 160, 150, "#d0ebff", rideaux="#f783ac", contenu=dehors, broderie="flocon"))
 
 
 def au_lit(S, qui, x=380, y=770, w=480, h_couette=650, objets_devant=""):
@@ -170,7 +170,8 @@ def facade_romane(S, y_sol=720, fenetre_y=160, contenu=None):
     S.add(rect(140, 40, 520, y_sol - 40, "#e7f5ff"), planches(140, 40, 520, y_sol - 40, "#e7f5ff", larg=26, vertical=False))
     S.add(poly([(110, 60), (400, -60), (690, 60)], "#495057"), rect(110, 40, 580, 24, "#f8f9fa"))
     fx, fy, fw, fh = 240, fenetre_y, 320, 260
-    S.add(fenetre(fx, fy, fw, fh, "#ffe8a3", cadre="#ffffff", rideaux="#f783ac", contenu=contenu or ""))
+    S.add(fenetre(fx, fy, fw, fh, "#ffe8a3", cadre="#ffffff", rideaux="#f783ac", contenu=contenu or "",
+                  broderie="flocon"))
     S.lumiere(400, fy + fh + 40, 260, "#ffd43b", 0.4)
     S.add(rect(fx - 20, fy + fh + 10, fw + 40, 16, "#ffffff"))
     S.add(chemin(f"M {fx - 20} {fy + fh + 12} Q {fx + fw / 2} {fy + fh} {fx + fw + 20} {fy + fh + 12}", stroke=NEIGE, sw=10))

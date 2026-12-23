@@ -12,9 +12,12 @@ SABLE2 = "#e8c170"
 def plage(S, orage=False):
     ciel(S, "#74c0fc" if not orage else "#adb5bd", "#e7f5ff")
     S.add(rect(0, 430, 800, 140, "#339af0"))
+    reflets_eau(S, 0, 438, 800, 104, 42, 0.32 if orage else 0.62)
     for k in range(6):
         S.add(chemin(f"M {k * 150} 470 q 25 -12 50 0", stroke="#a5d8ff", sw=5))
     S.add(chemin("M 0 560 Q 200 540 400 560 T 800 555 L 800 800 L 0 800 Z", SABLE))
+    S.add(chemin("M 0 560 Q 200 540 400 560 T 800 555", stroke="#fffdf4", sw=8, opacity=0.8))
+    rides_sable(S, 595, SABLE, 12)
     for k in range(20):
         S.add(cercle(30 + (k * 97) % 760, 600 + (k * 53) % 190, 3, SABLE2))
 

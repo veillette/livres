@@ -49,10 +49,12 @@ def plage(S, mer_y=440, sable="#f4d58d", ciel_=("#74c0fc", "#e7f5ff"), soleil_=T
     if soleil_:
         S.add(soleil(680, 100, 45))
     S.add(rect(0, mer_y - 20, 800, 140, "#339af0"))
+    reflets_eau(S, 0, mer_y - 15, 800, 94, 6)
     for k in range(6):
         S.add(chemin(f"M {40 + k * 140} {mer_y + 10 + (k % 2) * 30} q 25 -12 50 0", stroke="#a5d8ff", sw=5))
     S.add(chemin(f"M 0 {mer_y + 100} Q 200 {mer_y + 70} 400 {mer_y + 100} T 800 {mer_y + 90} L 800 800 L 0 800 Z", sable))
     S.add(chemin(f"M 0 {mer_y + 100} Q 200 {mer_y + 70} 400 {mer_y + 100} T 800 {mer_y + 90}", stroke="#fff", sw=6, opacity=0.7))
+    rides_sable(S, mer_y + 142, sable, 4)
     for k in range(16):
         S.add(cercle(30 + (k * 97) % 760, mer_y + 140 + (k * 53) % 200, 3, "#e8c170"))
 
@@ -107,7 +109,7 @@ def p03():
     plage(S, 400)
     S.add(rat(400, 760, 1.3, expr="bouche_bee", bras="haut", objet=""))
     S.add(oiseau(150, 200, 0.5, "#f8f9fa", "#fff", ailes="haut"), oiseau(230, 160, 0.4, "#f8f9fa", "#fff", ailes="haut"))
-    S.add(coquillage(620, 700, 1.2), coquillage(140, 740, 0.9, "#ffd8a8", rot=30))
+    S.add(coquillage(620, 700, 1.2, detail=True), coquillage(140, 740, 0.9, "#ffd8a8", rot=30, detail=True))
     return S
 
 

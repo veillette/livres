@@ -34,7 +34,7 @@ def mere_grand_(x, y, s=1.0, **k):
 def chambre(S):
     """La chaumière de la mère-grand : murs chaulés, poutres, larges planches."""
     piece(S, "chaumiere", 560)
-    S.add(fenetre(560, 100, 170, 150, dehors="#b2f2bb", rideaux="#e64980"))
+    S.add(fenetre(560, 100, 170, 150, dehors="#b2f2bb", rideaux="#e64980", vue="bois", broderie="feuille"))
     S.add(cadre_mur(110, 120))
 
 
@@ -88,7 +88,7 @@ def p01():
 def p02():
     S = Scene()
     piece(S, "cuisine", 580)
-    S.add(fenetre(80, 110, 160, 150, dehors="#b2f2bb", rideaux="#fa5252"))
+    S.add(fenetre(80, 110, 160, 150, dehors="#b2f2bb", rideaux="#fa5252", vue="bois", broderie="feuille"))
     hx, hy = mains_personne(0, 0, 1, "donne", stature="adulte")[1]
     S.add(personne(250, 790, 1.2, expr="sourire", bras="donne", regard=(1, 0), objet=panier(hx, hy + 32, 0.7), **MAMAN))
     S.add(chaperon(520, 790, 1.25, expr="content"))
@@ -131,7 +131,8 @@ def p05():
 def p06():
     S = Scene()
     chambre(S)
-    S.add(fenetre(560, 90, 170, 150, dehors="#b2f2bb", rideaux="#e64980", contenu=place(loup(0, 0, 0.6, expr="malin"), 640, 260)))
+    S.add(fenetre(560, 90, 170, 150, dehors="#b2f2bb", rideaux="#e64980", contenu=place(loup(0, 0, 0.6, expr="malin"), 640, 260), vue="bois",
+                  broderie="feuille"))
     S.add(armoire(250, 790, 1.1, ouverte=True, dedans=mere_grand_(0, -40, 1.05, expr="surpris", bras="bouche", acc=("lunettes", "bonnet_nuit"), couleur_acc="#fcc2d7")))
     S.add(texte(560, 330, "Vite !", 60, "#c2255c", contour="#fff"))
     return S

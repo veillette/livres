@@ -16,6 +16,15 @@ def source(S, soir=False, graine=121):
     sol(S, 400, "#8ce99a")
     S.add(rect(0, EAU_Y, 800, 800 - EAU_Y, "#74c0fc"))
     S.add(rect(0, EAU_Y - 6, 800, 12, "#69db7c"))
+    # Deux bandes latérales laissent libre le miroir sous le cerf.
+    for bord in (0, 594):
+        reflets_eau(S, bord, EAU_Y + 30, 205, 275, graine + bord, 0.45)
+    for x, taille in ((39, 1.1), (95, 0.64), (157, 0.9), (653, 0.85), (738, 1.1), (768, 0.6)):
+        touffe = [herbe(0, 0, 1, "#278954"), herbe(16, 0, 0.7, "#55b75a")]
+        S.add(reflet(place(touffe, x, EAU_Y, taille), opacity=0.31),
+              place(touffe, x, EAU_Y, taille))
+    for x, y, taille in ((78, 575, 0.8), (708, 664, 0.96), (621, 706, 0.47)):
+        S.add(nenuphar(x, y, taille, "#ffdac7" if x == 708 else None, detail=True))
 
 
 def reflet(dessin, opacity=0.45):

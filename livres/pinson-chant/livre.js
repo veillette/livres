@@ -12,7 +12,7 @@ Bibliotheque.ajouter({
     "devient le plus précieux de la forêt.",
 
   pages: [
-    { type: "couverture", image: "images/couverture.svg", description: "Pinson, les ailes grandes ouvertes, chante « POUÊT ! » dans l'arbre." },
+    { type: "couverture", image: "images/couverture.svg", description: "Perché sur une branche, Pinson chante « POUÊT ! » les ailes grandes ouvertes." },
 
     { type: "titre", image: "images/pinson-seul.svg", texte: "Pour ceux qui ne chantent comme personne." },
 

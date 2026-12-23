@@ -17,7 +17,10 @@ BLEU = "#339af0"
 
 def plic(x, y, s=1.0, **k):
     k.setdefault("couleur", BLEU)
-    return goutte_perso(x, y, s, **k)
+    return place([goutte_perso(0, 0, **k),
+                  chemin("M 5 -91 Q 37 -45 36 -28 Q 37 -56 5 -91 Z", "#c7fbff", opacity=0.62),
+                  chemin("M -30 -12 Q -4 3 26 -9", stroke="#bdefff", sw=3, opacity=0.75),
+                  ellipse(-15, -66, 3, 6, "#fff", rot=26)], x, y, s)
 
 
 def vapeur(x, y, s=1.0):
@@ -40,7 +43,10 @@ def gros_nuage(x, y, s=1.0, couleur="#e9ecef", ombre="#ced4da"):
 
 
 def caillou_riviere(x, y, s=1.0):
-    return g([ellipse(x, y, 40 * s, 24 * s, "#adb5bd"), ellipse(x - 8 * s, y - 8 * s, 18 * s, 8 * s, "#ced4da")])
+    return place([ellipse(0, 0, 40, 24, volume("#adb5bd")),
+                  chemin("M -31 -5 Q -9 -22 13 -15", stroke="#e9ecef", sw=4),
+                  chemin("M -18 16 Q 13 8 20 -12", stroke="#707b89", sw=3, opacity=0.45),
+                  ellipse(22, 6, 6, 3, "#7e8997", rot=-24)], x, y, s)
 
 
 # ---------------------------------------------------------------------------
@@ -54,6 +60,7 @@ def couverture():
     pluie(S, 22, 2, zone=(430, 360, 720, 560))
     S.add(montagnes(None, 620, ("#9775fa", "#845ef7")))
     eau(S, 640, "#1c7ed6", "#4dabf7")
+    reflets_eau(S, 0, 646, 800, 146, 31)
     S.add(plic(260, 600, 2.2, expr="rire"))
     S.add(soleil(110, 300, 45))
     S.cachette(70, 520, "air")
@@ -129,6 +136,7 @@ def p05():
     collines(S, 430, "#b2f2bb", graine=4)
     S.add(rect(0, 420, 800, 120, "#8ce99a"))
     eau(S, 520, "#4dabf7", "#74c0fc")
+    reflets_eau(S, 0, 526, 800, 260, 31)
     # pont de pierre
     S.add(chemin("M 120 420 L 680 420 L 680 560 L 580 560 A 180 130 0 0 0 220 560 L 120 560 Z", "#ced4da"))
     for k in range(6):
@@ -174,6 +182,7 @@ def p08():
     ciel(S, "#4dabf7", "#d0ebff")
     S.add(cercle(180, 140, 140, "#ffe066", opacity=0.3), soleil(180, 140, 70, visage=True))
     eau(S, 560, "#1c7ed6", "#4dabf7")
+    reflets_eau(S, 0, 566, 800, 131, 31)
     S.add(rayons_soleil(240, 200, 420, 560, nb=3))
     for k, (x, y) in enumerate([(560, 480), (600, 330), (520, 200)]):
         S.add(vapeur(x, y, 0.55 + 0.1 * k))

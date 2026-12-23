@@ -322,7 +322,7 @@ def bol_porridge(x, y, s=1.0, couleur="#74c0fc", vide=False, fumee=False):
     return place(m, x, y, s)
 
 
-def chaise(x, y, s=1.0, couleur="#c68642", cassee=False):
+def chaise(x, y, s=1.0, couleur="#c68642", cassee=False, sculptee=False):
     """Chaise vue de face ; (x, y) = entre les pieds au sol."""
     fonce = _assombrir(couleur, 0.8)
     if cassee:
@@ -330,11 +330,19 @@ def chaise(x, y, s=1.0, couleur="#c68642", cassee=False):
              place(rect(-6, -60, 12, 60, fonce), -70, 0, rot=-60),
              place(rect(-6, -60, 12, 60, fonce), 60, 0, rot=70),
              place(g([rect(-50, -120, 12, 120, fonce), rect(38, -120, 12, 120, fonce), rect(-50, -120, 100, 24, couleur, rx=6), rect(-50, -76, 100, 14, couleur, rx=4)]), 30, -4, rot=80)]
+        if sculptee:
+            m.append(place(frise(-34, -108, 68, "losange", "#ffe9b6", 22), 30, -4, rot=80))
         return place(m, x, y, s)
+    decor = []
+    if sculptee:
+        decor = [frise(-34, -187, 68, "losange", "#ffe9b6", 22),
+                 trait(-50, -96, 50, -96, eclaircir(couleur, 0.5), 3)]
+        for dx in (-44, 44):
+            decor += [cercle(dx, -187, 4, volume("#ffcd69")), cercle(dx, -91, 4, fonce)]
     m = [rect(-50, -200, 12, 200, fonce), rect(38, -200, 12, 200, fonce),
          rect(-50, -200, 100, 26, couleur, rx=8), rect(-50, -156, 100, 14, couleur, rx=5),
          rect(-58, -100, 116, 18, couleur, rx=6)]
-    return place(m, x, y, s)
+    return place(m + decor, x, y, s)
 
 
 def ours_famille(nom):
@@ -353,7 +361,7 @@ def ours_(nom, x, y, s=None, **k):
     return perso("ours", x, y, s or sc, **d)
 
 
-def foret(S, ciel_haut="#a5d8ff", ciel_bas="#ebfbee", y=600, graine=2, sombre=False):
+def foret(S, ciel_haut="#a5d8ff", ciel_bas="#ebfbee", y=600, graine=2, sombre=False, detail=False):
     """Clairière entourée de grands arbres."""
     if sombre:
         ciel(S, "#364fc7", "#748ffc")
@@ -363,7 +371,7 @@ def foret(S, ciel_haut="#a5d8ff", ciel_bas="#ebfbee", y=600, graine=2, sombre=Fa
     f1, f2 = ("#2b8a3e", "#237032") if sombre else ("#51cf66", "#40c057")
     for k in range(7):
         xx = -40 + k * 140 + r.uniform(-30, 30)
-        S.add(arbre(xx, y - 20 + r.uniform(-20, 20), r.uniform(0.9, 1.25), f1, f2, "#7c4a1e"))
+        S.add(arbre(xx, y - 20 + r.uniform(-20, 20), r.uniform(0.9, 1.25), f1, f2, "#7c4a1e", detail=detail))
     sol(S, y, "#69db7c" if not sombre else "#2f9e44")
 
 
@@ -606,7 +614,7 @@ def panier(x, y, s=1.0, contenu="galette"):
 # Ponts, rivières, prés
 # ---------------------------------------------------------------------------
 
-def pont_bois(x, y, w=420, s=1.0):
+def pont_bois(x, y, w=420, s=1.0, detail=False):
     """Pont de bois en arche ; (x, y) = milieu du tablier."""
     m = [ellipse(0, 84, w * 0.5, 16, "#000", opacity=0.14),
          chemin(f"M {-w / 2} 40 Q 0 -30 {w / 2} 40", stroke="#4a2e16", sw=30),
@@ -616,6 +624,9 @@ def pont_bois(x, y, w=420, s=1.0):
         px = -w / 2 + w * t
         py = 40 - 70 * 4 * t * (1 - t) * 0.5
         m.append(rect(px - w / 22, py - 14, w / 11 - 2, 16, "#c68642", rx=3))
+        if detail:
+            m += [chemin(f"M {px - 17} {py - 10} q 8 4 17 1 t 15 0", stroke="#f5b971", sw=2),
+                  cercle(px - 14, py - 4, 2.4, "#563c2b"), cercle(px + 12, py - 4, 2.4, "#563c2b")]
     for sgn in (-1, 1):
         m.append(rect(sgn * w * 0.3 - 8, 0, 16, 90, cylindre("#6d4424", 0.3, 0.65)))
     m.append(chemin(f"M {-w / 2} 0 Q 0 -70 {w / 2} 0", stroke="#8d5524", sw=8))

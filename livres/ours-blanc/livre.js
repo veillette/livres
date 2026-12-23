@@ -27,7 +27,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/03-il-nage.svg",
-      description: "L'ours blanc nage entre deux plaques de glace ; seuls son dos et sa tête dépassent de l'eau.",
+      description: "L'ours blanc nage entre deux plaques de glace ; sous l'eau, ses pattes avant rament et ses pattes arrière restent tendues derrière lui.",
       texte: "L'ours blanc est un très bon nageur. Il rame avec ses grosses pattes de devant pour aller d'une plaque de glace à l'autre.",
     },
     {

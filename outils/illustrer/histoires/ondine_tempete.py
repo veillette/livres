@@ -108,6 +108,9 @@ def vagues_devant(S, y, couleur, amp=30, longueur=200, decal=0, ecume=None, opac
             if k % 2 == 0:
                 S.add(chemin(f"M {x + longueur * 0.2} {y - amp * 0.35} Q {x + longueur / 2} {y - amp * 0.75} {x + longueur * 0.8} {y - amp * 0.35}",
                              stroke=ecume, sw=7, opacity=0.9))
+                for t, rayon in ((0.25, 3), (0.34, 5), (0.57, 4), (0.72, 2)):
+                    S.add(cercle(x + longueur * t, y - amp * 2 * t * (1 - t) - 12,
+                                 rayon, ecume, opacity=0.75))
             x += longueur
 
 
@@ -155,12 +158,12 @@ def grotte(x, y, s=1.0):
 
 def fond_marin(S, sombre=False):
     if sombre:
-        ocean(S, "#1d3f6e", "#0b1d38", "#b89b62", rayons=False)
+        ocean(S, "#1d3f6e", "#0b1d38", "#b89b62", rayons=False, detail=True)
     else:
-        ocean(S, "#22b8cf", "#1864ab", "#f4d58d")
-    S.add(algue(70, 740, 1.1, "#2f9e44" if sombre else "#40c057", graine=3),
-          algue(740, 750, 1.0, "#2b8a3e", graine=4))
-    S.add(corail(650, 760, 0.8, "#c2255c" if sombre else "#ff8787"), coquillage(170, 770, 0.7))
+        ocean(S, "#22b8cf", "#1864ab", "#f4d58d", detail=True)
+    S.add(algue(70, 740, 1.1, "#2f9e44" if sombre else "#40c057", graine=3, detail=True),
+          algue(740, 750, 1.0, "#2b8a3e", graine=4, detail=True))
+    S.add(corail(650, 760, 0.8, "#c2255c" if sombre else "#ff8787"), coquillage(170, 770, 0.7, detail=True))
 
 
 def surface_dessous(S, y=120, couleur="#a5d8ff", agitee=False):
@@ -244,7 +247,7 @@ def p04():
     S.add(dans_barque(560, 250, 0.7, rot=-12, expr_malo="pleure", expr_chien="triste"))
     vagues_devant(S, 290, "#1d3f6e", amp=40, longueur=180, ecume=ECUME)
     S.add(rect(0, 330, 800, 470, "#0b1d38", opacity=0.35))
-    S.add(algue(720, 800, 1.0, "#2b8a3e", graine=8))
+    S.add(algue(720, 800, 1.0, "#2b8a3e", graine=8, detail=True))
     S.add(dauphin(560, 600, 0.9, expr="surpris", flip=True, rot=-10))
     S.add(ondine(220, 750, 1.1, expr="surpris", bras="bas", regard=(1, -1)))
     S.add(bulle(560, 440, 440, 100, "Une barque est perdue\nlà-haut !", 34, pointe=(600, 540)))

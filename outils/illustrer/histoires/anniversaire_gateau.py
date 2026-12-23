@@ -69,6 +69,11 @@ def gateau_travers(x, y, s=1.0, bougies=5, allumees=True):
     """Le gâteau fait maison : un peu penché, plein de fraises, et ses bougies."""
     m = [gateau(0, 0, 1.0, couleur="#f8c291", glacage="#fff0f6", fruits="#fa5252", bougies=0),
          chemin("M -85 -88 Q -40 -110 0 -96 Q 40 -84 85 -100", stroke="#fff0f6", sw=12)]
+    # Deux couches de génoise séparées par la crème et le coulis de fraise.
+    m += [chemin("M -84 -49 Q 0 -35 84 -49 V -39 Q 0 -25 -84 -39 Z", "#fff4e6"),
+          chemin("M -83 -39 Q 0 -25 83 -39", stroke="#e86a76", sw=4)]
+    for dx in range(-72, 73, 24):
+        m.append(coeur(dx, -19 - (dx / 30) ** 2, 0.26, "#fff4e6"))
     for k in range(bougies):
         bx = -52 + k * 104 / max(1, bougies - 1)
         m.append(bougie_flamme(bx, -92 - (k % 2) * 6, 1.0, ("#74c0fc", "#ffd43b", "#69db7c", "#f783ac", "#b197fc")[k % 5],
@@ -104,7 +109,7 @@ def couverture():
     S.add(tom(120, 770, 1.05, chapeau=True, expr="rire", bras="applaudit", regard=(1, 0)))
     S.add(jo(680, 770, 0.95, chapeau=True, expr="rire", bras="applaudit", regard=(-1, 0)))
     S.add(mina(400, 640, 1.4, chapeau=True, expr="joie", bras="ouverts"))
-    S.add(table(400, 800, 380, 120, "#c68642", nappe="#ffdeeb"))
+    S.add(table(400, 800, 380, 120, "#c68642", nappe="#ffdeeb", motif="coeur"))
     S.add(gateau_travers(400, 690, 0.9))
     S.lumiere(400, 590, 140, "#ffd43b", 0.35)
     S.add(mia(250, 790, 0.85, chapeau=True, expr="rire", bras="saute"))
@@ -122,7 +127,7 @@ def p01():
     S = Scene()
     piece(S, "chambre", 600)
     S.add(fenetre(560, 90, 170, 150, "#a5d8ff", rideaux="#f783ac", contenu=soleil(690, 140, 26, rayons=False)))
-    S.add(lit(330, 780, 440, "#fff0f6", "#f783ac"))
+    S.add(lit(330, 780, 440, "#fff0f6", "#f783ac", motif="coeur"))
     S.add(mina(330, 640, 1.3, expr="joie", bras="haut", pas="saute"))
     for k in range(5):
         S.add(texte(130 + k * 50, 230 - (k % 2) * 20, str(k + 1), 44, ("#fa5252", "#fab005", "#40c057", "#1c7ed6", "#cc5de8")[k], contour="#fff"))
@@ -139,7 +144,7 @@ def p02():
                objet=g([rect(-80, -150, 160, 110, "#f8f9fa", stroke="#dee2e6", stroke_width=3),
                         trait(-60, -130, 60, -130, "#adb5bd", 6), trait(-60, -110, 40, -110, "#adb5bd", 4),
                         trait(-60, -94, 50, -94, "#adb5bd", 4), trait(-60, -78, 30, -78, "#adb5bd", 4)])))
-    S.add(table(400, 800, 560, 130, "#c68642", nappe="#e7f5ff"))
+    S.add(table(400, 800, 560, 130, "#c68642", nappe="#e7f5ff", motif="coeur"))
     S.add(bol(300, 670, 1.1, "#fab005", "#ffe8a3"))
     S.add(tasse(560, 670, 1.0, "#1c7ed6"))
     S.add(mina(230, 720, 1.25, expr="inquiet", bras="pense", regard=(1, 0)))
@@ -230,7 +235,7 @@ def p08():
     salle_fete(S)
     S.add(tom(560, 690, 1.25, chapeau=True, farine=True, expr="fier", bras="ouverts", regard=(-1, 0.3)))
     S.add(mina(240, 690, 1.25, chapeau=True, expr="bouche_bee", bras="joues", regard=(1, 0.3)))
-    S.add(table(400, 800, 560, 130, "#c68642", nappe="#ffdeeb"))
+    S.add(table(400, 800, 560, 130, "#c68642", nappe="#ffdeeb", motif="coeur"))
     S.add(gateau_travers(400, 670, 1.15, allumees=False))
     S.add(bulle(560, 260, 380, 90, "On l'a fait nous-mêmes !", 30, pointe=(560, 410)))
     return S
@@ -273,7 +278,7 @@ def p11():
     maison_mina(S)
     S.ambiance("soir")
     S.add(fenetre(560, 100, 170, 150, "#ff922b", rideaux="#f783ac"))
-    S.add(lampe(110, 600, 0.95))
+    S.add(lampe(110, 600, 0.95, motif="coeur"))
     S.add(papa(520, 760, 1.65, expr="content", bras="calin", regard=(-1, 0)))
     S.add(mina(330, 770, 1.35, expr="malin", bras="chut", regard=(1, 0)))
     S.add(place(g([cercle(-40, -200, 10, "#fff0f6"), cercle(46, -196, 9, "#fff0f6"), cercle(10, -128, 8, "#fff0f6")]), 330, 770, 1.35))

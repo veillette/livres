@@ -39,6 +39,13 @@ def voilier(x, y, s=1, couleur=JAUNE, rot=0, dans_eau=True):
           trait(-6, -23, -7, -105, "#785030", 4),
           chemin("M -6 -101 Q 5 -80 41 -32 Q 12 -36 -6 -31 Z", couleur, stroke="#ffffff", sw=2.5),
           chemin("M -14 -82 L -45 -34 L -14 -30 Z", "#faf4db", stroke="#ffffff", sw=2)]
+    m += [chemin("M -2 -88 Q 11 -65 32 -37 Q 15 -40 -2 -36 Z M -17 -71 L -38 -37 L -17 -34 Z",
+                 stroke="#8d652c", sw=1.3, stroke_dasharray="3 3", opacity=0.64),
+          chemin("M -54 -16 L 54 -20", stroke="#ffd79a", sw=3),
+          chemin("M -46 -9 Q 0 -5 46 -13", stroke="#6d4127", sw=1.8),
+          cercle(-7, -106, 3.5, "#ba7842")]
+    for xx in (-36, -24, 25, 37):
+        m.append(cercle(xx, -12 - xx * 0.04, 1.5, "#ffdfa5"))
     return place(m, x, y, s, rot=rot)
 
 

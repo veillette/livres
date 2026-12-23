@@ -39,8 +39,13 @@ def alveoles(S, x0=-40, y0=-40, r=46, cols=12, lignes=14, contenu=None, graine=1
             S.add(poly(pts, CIRE, stroke="#e8a33d", stroke_width=6))
             quoi = contenu(i, j, cx, cy) if contenu else None
             pi = [(cx + (r - 9) * math.cos(math.radians(a)), cy + (r - 9) * math.sin(math.radians(a))) for a in range(-90, 270, 60)]
+            # Les parois du fond restent dans l'ombre sous le rebord de cire.
+            if quoi is None or quoi == "miel":
+                S.add(poly(pi, "#f6ce70" if quoi is None else MIEL))
+                S.add(poly([pi[5], pi[0], pi[1], (cx, cy - r * 0.52)], "#bd6920", opacity=0.32))
+                S.add(poly([pi[2], pi[3], pi[4], (cx, cy + r * 0.58)], "#fff5bd", opacity=0.6))
             if quoi == "miel":
-                S.add(poly(pi, MIEL, opacity=0.85))
+                S.add(cercle(cx + 9, cy + 7, 3, "#ffe066"))
                 S.add(ellipse(cx - 10, cy - 12, 8, 5, "#fff3bf", opacity=0.7))
             elif quoi == "ferme":
                 S.add(poly(pi, "#fff3bf"))
@@ -66,6 +71,14 @@ def ruche(x, y, s=1.0, couleur="#e9c46a", toit="#c92a2a"):
          rect(-100, -280, 200, 90, eclaircir(couleur, 0.15), rx=6),
          poly([(-120, -280), (120, -280), (110, -310), (-110, -310)], toit),
          rect(-36, -76, 72, 14, "#495057", rx=7)]
+    m.append(rect(-100, -280, 200, 9, fonce, opacity=0.55))
+    for niveau in (-233, -161, -103):
+        for cote in (-1, 1):
+            m.append(cercle(cote * 90, niveau, 3, "#91572d"))
+            m.append(cercle(cote * 89, niveau - 1, 1.2, "#fff4bf"))
+        m.append(place(chemin("M -80 3 Q -57 4 -44 -3 T -9 -2 T 76 1 M -41 4 q 11 -9 24 0 q -12 6 -24 0",
+                              stroke=fonce, sw=2, opacity=0.72), 0, niveau, flip=niveau == -161))
+    m.append(rect(-48, -63, 96, 6, "#c68642", rx=2))
     return place(m, x, y, s)
 
 

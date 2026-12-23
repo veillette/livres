@@ -74,7 +74,7 @@ def feuille_vole(x, y, rot=0, c="#69db7c"):
 def couverture():
     S = Scene()
     colline(S)
-    S.add(arbre(700, 640, 0.9))
+    S.add(arbre(700, 640, 0.9, detail=True))
     hx, hy = main_droite(330, 770, 1.5, "tient")
     S.add(cerf_volant_losange(560, 210, 0.9, ROUGE, JAUNE, rot=-15, queue=QUEUE, fil_vers=(hx, hy)))
     S.add(papa(530, 770, 1.3, expr="rire", bras="epaule", flip=True, regard=(-1, -0.5)))
@@ -105,7 +105,7 @@ def p02():
     """Plan large : pas un brin de vent ; plouf ! dans l'herbe."""
     S = Scene()
     colline(S, "#74c0fc", "#fff9db")
-    S.add(arbre(680, 640, 1.0))
+    S.add(arbre(680, 640, 1.0, detail=True))
     S.add(cerf_volant_losange(470, 700, 0.55, ROUGE, JAUNE, rot=60))
     S.add(texte(470, 600, "Plouf !", 50, "#495057", contour="#fff", rot=-8))
     S.add(leo(250, 760, 1.25, expr="oups", bras="lance", regard=(1, 0.5)))
@@ -183,7 +183,7 @@ def p07():
     S.add(nuage(160, 260, 1.0), nuage(620, 420, 0.8))
     S.add(cerf_volant_losange(470, 170, 0.8, ROUGE, JAUNE, rot=-12, queue=QUEUE, fil_vers=(330, 820)))
     S.add(oiseau(260, 420, 0.5), oiseau(330, 470, 0.4), oiseau(200, 500, 0.35))
-    S.add(arbre(80, 980, 2.0), arbre(760, 1000, 2.2))
+    S.add(arbre(80, 980, 2.0, detail=True), arbre(760, 1000, 2.2, detail=True))
     S.cachette(150, 380, "air")
     return S
 
@@ -206,7 +206,7 @@ def p09():
     """Plan large : crac ! le cerf-volant dans le grand chêne."""
     S = Scene()
     colline(S)
-    S.add(arbre(470, 700, 2.4))
+    S.add(arbre(470, 700, 2.4, detail=True))
     S.add(cerf_volant_losange(560, 220, 0.5, ROUGE, JAUNE, rot=35, queue=QUEUE[:2]))
     S.add(texte(640, 120, "Crac !", 54, "#8d5524", contour="#fff", rot=10))
     S.add(leo(130, 770, 1.2, expr="pleure", bras="joues", regard=(1, -1)))
@@ -219,7 +219,7 @@ def p10():
     """Plan moyen : sur les épaules de Papa, Léo décroche le cerf-volant."""
     S = Scene()
     colline(S)
-    S.add(arbre(560, 980, 3.4))
+    S.add(arbre(560, 980, 3.4, detail=True))
     S.add(cerf_volant_losange(470, 140, 0.45, ROUGE, JAUNE, rot=20, queue=QUEUE[:2]))
     S.add(leo(400, 470, 1.15, expr="concentre", bras="haut", regard=(0.5, -1)))
     S.add(papa(400, 800, 1.45, expr="rire", bras="tete", regard=(0, -1)))

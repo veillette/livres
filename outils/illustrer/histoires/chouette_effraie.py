@@ -79,6 +79,10 @@ def effraie(x, y, s=1.0, flip=False, expr="sourire", regard=(0, 0), dos=False, a
             for sgn in (-1, 1):
                 m.append(ellipse(sgn * 48, -96, 22, 70, DORE, rot=sgn * -8))
                 m.append(trait(sgn * 44, -120, sgn * 52, -60, GRIS, 3, opacity=0.8))
+                if not bebe:
+                    for dx, dy in ((38, -105), (56, -100), (44, -83), (61, -76), (48, -61), (55, -46)):
+                        m.append(ellipse(sgn * dx, dy, 3.5, 5, DORE_F))
+                        m.append(cercle(sgn * dx, dy + 2, 2.4, "#fff9f0"))
     if proie:
         m.append(place(souris_champs(0, 0, 1.0), -40, -10, 0.9))
     m.append(ellipse(0, -172, 60, 54, DORE))
@@ -98,6 +102,9 @@ def effraie_vol(x, y, s=1.0, rot=0, expr="sourire", regard=(0, 1), serres=False)
         m.append(chemin(f"M {sgn * 40} 6 Q {sgn * 120} -50 {sgn * 220} -48", stroke="#fff9f0", sw=16, opacity=0.6))
         for k in range(4):
             m.append(trait(sgn * (90 + k * 36), -62 + k * 2, sgn * (100 + k * 36), -30 + k * 4, GRIS, 3))
+        for dx, dy in ((85, -51), (116, -61), (147, -65), (178, -65), (211, -61)):
+            m.append(ellipse(sgn * dx, dy, 5, 4, DORE_F))
+            m.append(cercle(sgn * dx, dy + 2, 3, "#fff9f0"))
     m.append(ellipse(0, 20, 38, 56, "#fff9f0"))
     if serres:
         for sgn in (-1, 1):
@@ -128,6 +135,10 @@ def clocher(S, nuit_=False):
             S.add(rect(x, j * 80, 144, 74, "#d8c7aa" if not nuit_ else "#6b6380", rx=8))
     ciel_c = "#a5d8ff" if not nuit_ else "#1c2a52"
     S.add(chemin("M 520 520 L 520 250 Q 520 150 620 150 Q 720 150 720 250 L 720 520 Z", ciel_c))
+    pierre = "#968ba8" if nuit_ else "#f2dfbe"
+    for k in range(9):
+        S.add(place(chemin("M -16 -101 L -21 -131 L 21 -131 L 16 -101 Z", pierre), 620, 250, rot=(k - 4) * 20))
+    S.add(rect(496, 517, 248, 16, pierre, rx=4))
     if nuit_:
         S.add(lune(660, 240, 30))
     S.add(rect(0, 640, 800, 160, "#8d5524"))
@@ -137,6 +148,9 @@ def clocher(S, nuit_=False):
 def cloche(x, y, s=1.0):
     m = [rect(-12, -30, 24, 30, "#8d5524"), chemin("M -70 160 Q -70 40 -40 0 Q 0 -20 40 0 Q 70 40 70 160 Q 0 140 -70 160 Z", "#fab005"),
          ellipse(0, 158, 74, 14, "#e67700"), cercle(0, 170, 14, "#e67700")]
+    m += [chemin("M -53 42 Q 0 32 53 42 M -63 129 Q 0 118 63 129", stroke="#c57211", sw=6),
+          chemin("M -35 55 Q -46 78 -46 111", stroke="#fff1a8", sw=10, opacity=0.8),
+          cercle(0, 169, 12, "#95521a")]
     return place(m, x, y, s)
 
 

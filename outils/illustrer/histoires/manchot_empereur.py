@@ -20,6 +20,16 @@ JAUNE = "#ffc078"
 
 # --- Personnages ------------------------------------------------------------
 
+def plumage(x, y, couleur, angle=0):
+    """Trois rangées décalées de petites plumes sur le poitrail."""
+    m = []
+    for rang in range(3):
+        for col in range(3 - rang % 2):
+            dx = 12 * (col - 1) + 6 * (rang % 2)
+            m.append(chemin(f"M {dx - 4} {rang * 12} q 4 8 8 0", stroke=couleur, sw=2, opacity=0.65))
+    return place(m, x, y, rot=angle)
+
+
 def manchot(x, y, s=1.0, flip=False, expr="sourire", oeuf_=False, poussin_=False, penche=0, bec_ouvert=False,
             aile="bas", maigre=False, poisson_=False):
     """Manchot empereur de profil, tête à droite ; (x, y) = sous les pieds.
@@ -33,16 +43,18 @@ def manchot(x, y, s=1.0, flip=False, expr="sourire", oeuf_=False, poussin_=False
     m.append(ellipse(0, -112, 50 * k, 106, DOS))
     m.append(ellipse(16, -104, 36 * k, 94, "#f8f9fa"))
     m.append(chemin(f"M {n(-8 * k)} -186 Q 30 -196 {n(44 * k)} -150 Q 30 -150 {n(-4 * k)} -160 Z", "#fff3bf"))
+    m.append(plumage(23, -139, "#c2d1de", -8))
     if oeuf_:
         m.append(ellipse(22, -24, 20, 17, "#fff4e6", stroke="#adb5bd", stroke_width=3))
         m.append(chemin("M -10 -40 Q 20 -58 48 -36 Q 30 -30 20 -32 Q 2 -32 -10 -30 Z", "#e9ecef"))
     if poussin_:
         m.append(poussin_gris(24, -10, 0.42, expr="content"))
         m.append(chemin("M -10 -46 Q 20 -64 52 -44 Q 34 -40 18 -42 Q 2 -40 -10 -36 Z", "#e9ecef"))
-    if aile == "bas":
-        m.append(ellipse(-14, -120, 13, 62, _assombrir(DOS, 0.85), rot=12))
-    elif aile == "haut":
-        m.append(ellipse(-40, -150, 13, 62, _assombrir(DOS, 0.85), rot=-50))
+    if aile in ("bas", "haut"):
+        relevee = aile == "haut"
+        m.append(place([ellipse(0, 0, 13, 62, _assombrir(DOS, 0.85)),
+                        chemin("M -6 -38 Q -13 0 -4 43 M 0 -22 Q -4 7 2 27", stroke="#617487", sw=2, opacity=0.7)],
+                       -40 if relevee else -14, -150 if relevee else -120, rot=-50 if relevee else 12))
     m.append(cercle(10, -214, 32, DOS))
     m.append(ellipse(16, -186, 11, 20, JAUNE, rot=-20))
     m.append(ellipse(22, -176, 8, 12, "#fff3bf", rot=-20, opacity=0.8))
@@ -69,6 +81,7 @@ def manchot_face(x, y, s=1.0, expr="sourire", ailes="bas"):
     m = [ellipse(-18, -4, 18, 7, "#495057"), ellipse(18, -4, 18, 7, "#495057"),
          ellipse(0, -110, 56, 106, DOS), ellipse(0, -100, 40, 92, "#f8f9fa"),
          chemin("M -30 -180 Q 0 -192 30 -180 Q 20 -150 0 -146 Q -20 -150 -30 -180 Z", "#fff3bf")]
+    m.append(plumage(0, -129, "#b8cadb"))
     if ailes == "bas":
         m += [ellipse(-52, -110, 13, 58, _assombrir(DOS, 0.85), rot=12), ellipse(52, -110, 13, 58, _assombrir(DOS, 0.85), rot=-12)]
     else:
@@ -97,6 +110,8 @@ def poussin_gris(x, y, s=1.0, flip=False, expr="sourire", bec_ouvert=False):
     for k in range(8):
         a = math.radians(100 + k * 20)
         m.append(cercle(math.cos(a) * 46, -60 + math.sin(a) * 54, 9, "#ced4da"))
+    m.append(pelage(ellipse(0, -60, 46, 54, "#000"), "#ced4da", 0, -60, 48, 56, 60, long=7))
+    m.append(plumage(12, -74, "#f7fbff"))
     m.append(cercle(8, -130, 34, DOS))
     m.append(chemin("M -6 -140 Q 20 -164 40 -132 Q 40 -112 18 -108 Q -4 -112 -6 -140 Z", "#ffffff"))
     m.append(oeil(16, -132, ys, (0.5, 0), taille=0.75))
@@ -125,7 +140,11 @@ def mer_glace(S, y=520):
     ciel(S, "#a5d8ff", "#e7f5ff")
     S.add(rect(0, y, 800, 800 - y, S.degrade(["#339af0", "#1864ab"])))
     S.add(poly([(0, y - 40), (260, y - 40), (300, y), (0, y)], "#f8f9fa"))
+    lumiere_sous_eau(S, y, 800 - y)
     S.add(rect(0, y, 300, 30, "#d0ebff"))
+    for x in range(18, 296, 40):
+        S.add(poly([(x - 14, y), (x + 16, y), (x, y + 28)], "#a5d8ff"))
+    reflets_eau(S, 310, y, 490, 36)
 
 
 # --- Pages ------------------------------------------------------------------
@@ -257,11 +276,11 @@ def p10():
     S = Scene()
     mer_glace(S, 380)
     S.add(manchot(120, 340, 0.8, expr="rire", aile="haut"))
-    S.add(manchot(560, 560, 1.3, penche=70, expr="rire"))
-    S.add(manchot(300, 680, 1.0, penche=100, expr="content", flip=False))
-    for x, y in [(680, 470), (720, 700), (180, 520)]:
+    S.add(manchot(440, 567, 1.1, penche=77, expr="rire"))
+    S.add(manchot(224, 653, 1.0, penche=97, expr="content", flip=False))
+    for x, y in [(577, 439), (720, 700), (180, 520)]:
         S.add(poisson_simple(x, y, 1.0, flip=True))
-    S.add(g([cercle(470 + k * 16, 520 - k * 34, 6 + k * 2, "none", stroke="#fff", stroke_width=3) for k in range(3)]))
+    S.add(g([cercle(384 + k * 16, 520 - k * 34, 6 + k * 2, "none", stroke="#fff", stroke_width=3) for k in range(3)]))
     S.add(texte(560, 140, "Plouf !", 70, "#1971c2", contour="#fff"))
     S.cachette(730, 260, "air")
     return S

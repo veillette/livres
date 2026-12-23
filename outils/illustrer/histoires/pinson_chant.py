@@ -17,6 +17,15 @@ def foret(S, brume=False):
     for d, ep in (("M 400 300 Q 600 260 820 280", 34), ("M 400 520 Q 200 470 -20 490", 34), ("M 420 700 Q 600 660 820 690", 30)):
         S.add(chemin(d, stroke="#6d4424", sw=ep + 4), chemin(d, stroke="#8d5524", sw=ep),
               place(chemin(d, stroke="#b5835a", sw=6, opacity=0.6), 0, -ep * 0.28))
+    # Un nœud dans l'écorce et de jeunes rameaux sous les perchoirs.
+    for rayon in (13, 23, 33):
+        S.add(ellipse(377, 403, rayon * 0.65, rayon, "none", stroke="#603a20", stroke_width=4, rot=18, opacity=0.55))
+    for x, y, sens in ((510, 286, 1), (251, 492, -1), (661, 680, 1)):
+        rameau = [chemin("M 0 0 q 18 51 88 62", stroke="#754826", sw=7)]
+        for dx, dy, angle in ((34, 42, 25), (64, 56, -137), (87, 62, -54)):
+            rameau.append(place([chemin("M 0 0 Q -27 17 0 42 Q 27 17 0 0", "#789888" if brume else "#52ae50"),
+                                  trait(0, 2, 0, 33, "#c2e9a6", 2)], dx, dy, rot=angle))
+        S.add(place(rameau, x, y, flip=sens < 0))
     S.add(rect(300, 0, 200, 260, lineaire([(0, "#000", 0.3), (1, "#000", 0)])))
     vert = "#40c057" if not brume else "#8ca99a"
     S.add(feuillage([(x, y, r, vert) for x, y, r in [(80, 80, 140), (400, 30, 170), (720, 90, 150), (760, 460, 90), (40, 380, 90)]]))
@@ -30,6 +39,8 @@ def pouet(x, y, taille=70, rot=-8):
 def couverture():
     S = Scene()
     foret(S)
+    S.add(chemin("M 347 509 Q 431 533 506 509", stroke="#6d4424", sw=24),
+          chemin("M 347 504 Q 431 528 506 504", stroke="#b5835a", sw=5))
     S.add(oiseau(420, 520, 2.0, expr="chante", bec_ouvert=True, ailes="ouvertes", **PINSON))
     S.add(texte(420, 680, "POUÊT !", 80, "#e03131", contour="#fff", rot=-6))
     S.add(oiseau(200, 500, 1.0, expr="rire", **MESANGE), oiseau(660, 690, 1.0, expr="rire", flip=True, **COUCOU))

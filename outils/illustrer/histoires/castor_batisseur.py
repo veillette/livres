@@ -152,8 +152,8 @@ def foret_riviere(S, y=520, soir=False, graine=1, automne=False):
     f1, f2 = ("#fd7e14", "#fab005") if automne else ("#40c057", "#69db7c")
     r = random.Random(graine)
     for k in range(8):
-        S.add(sapin(r.uniform(0, 800), y - 10 + r.uniform(-10, 10), r.uniform(0.5, 0.8), "#2b8a3e", "#2f9e44") if k % 2 else
-              arbre(r.uniform(0, 800), y + r.uniform(-10, 10), r.uniform(0.5, 0.7), f1, f2))
+        S.add(sapin(r.uniform(0, 800), y - 10 + r.uniform(-10, 10), r.uniform(0.5, 0.8), "#2b8a3e", "#2f9e44", detail=True) if k % 2 else
+              arbre(r.uniform(0, 800), y + r.uniform(-10, 10), r.uniform(0.5, 0.7), f1, f2, detail=True))
     S.add(rect(0, y, 800, 40, terrain("#8ce99a")))
     riviere(S, y + 30, "#4dabf7", "#a5d8ff")
 
@@ -229,7 +229,7 @@ def p05():
     ciel(S, "#74c0fc", "#e7f5ff")
     S.add(rect(0, 360, 800, 60, terrain("#8ce99a")))
     for k in range(6):
-        S.add(sapin(60 + k * 140, 380, 0.6, "#2b8a3e", "#2f9e44"))
+        S.add(sapin(60 + k * 140, 380, 0.6, "#2b8a3e", "#2f9e44", detail=True))
     S.add(rect(0, 410, 800, 180, lineaire([(0, "#74c0fc"), (1, "#339af0")])))
     S.add(texte(400, 470, "l'étang", 34, "#fff", contour="#1864ab"))
     S.add(barrage(400, 650, 760, 1.0))

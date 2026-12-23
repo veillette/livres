@@ -118,13 +118,13 @@ def cuisine(S, mur="#e7f5ff", y=600, papier=None):
 def cuisine_papa(S, y=600):
     piece(S, "cuisine", y)
     S.add(fenetre(560, 90, 170, 150, "#d0ebff", rideaux="#1971c2",
-                  contenu=g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 200, 800, 100, "#f8f9fa")])))
+                  contenu=paysage_fenetre(560, 90, 170, 150, "hiver"), broderie="flocon"))
 
 
 def cuisine_maman(S, y=600):
     interieur(S, "#fff9db", "#d9a066", y, papier="#ffe066")
     S.add(fenetre(80, 90, 170, 150, "#d0ebff", rideaux="#e64980",
-                  contenu=g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 200, 800, 100, "#f8f9fa")])))
+                  contenu=paysage_fenetre(80, 90, 170, 150, "hiver"), broderie="flocon"))
 
 
 def voiture(x, y, s=1.0, couleur="#1971c2", flip=False):
@@ -355,7 +355,7 @@ def p12():
     S = Scene()
     piece(S, "chambre", 600)
     S.ambiance("nuit")
-    S.add(fenetre(560, 110, 160, 150, "#1c2a52", nuit_=True, rideaux="#e64980"))
+    S.add(fenetre(560, 110, 160, 150, "#1c2a52", nuit_=True, rideaux="#e64980", vue="village", broderie="flocon"))
     S.add(lampe(720, 610, 0.9))
     S.add(lit(420, 780, 520, "#fff9db", "#ffd43b"))
     cid = uid("lit")

@@ -34,6 +34,15 @@ def saumon(x, y, s=1.0, flip=False, rot=0, stade="adulte", expr="sourire", bouch
          chemin(corps, lineaire([(0, dos), (0.55, eclaircir(dos, 0.3)), (0.7, ventre), (1, ventre)])),
          chemin("M -20 -42 L 0 -72 L 30 -44 Z", _assombrir(dos, 0.85)), chemin("M -40 36 L -24 56 L -4 40 Z", _assombrir(ventre, 0.85)),
          chemin("M 60 -10 Q 70 10 60 30", stroke=_assombrir(dos, 0.7), sw=3)]
+    # Les rayons suivent les bords de la queue et de la nageoire dorsale.
+    m += [chemin("M -112 0 L -151 -29 M -112 0 L -149 -14 M -112 0 H -148 "
+                 "M -112 0 L -149 14 M -112 0 L -151 29 M -11 -45 L 0 -64 M -2 -46 L 4 -61 M 8 -46 L 9 -56",
+                 stroke=eclaircir(dos, 0.55), sw=2, opacity=0.75),
+          chemin("M -87 1 Q -16 -5 58 1", stroke="#ffffff", sw=2, opacity=0.65)]
+    if stade != "alevin":
+        ecailles = " ".join(f"M {x} {y} q -6 4 0 8" for x in range(-48, 54, 10)
+                            for y in (5, 14) if x > -38 or y == 5)
+        m.append(chemin(ecailles, stroke=dos, sw=1.4, opacity=0.37))
     r = random.Random(7)
     if stade in ("adulte", "frai"):
         for k in range(14):
@@ -66,7 +75,7 @@ def gravier(S, y=640, graine=1, oeufs=0):
 
 
 def riviere_dessous(S, y_fond=640, graine=1, haut="#a5d8ff", bas="#1971c2", plantes=True):
-    sous_l_eau(S, haut, bas, "#8d7b6a", y_fond, graine=graine, plantes=plantes)
+    sous_l_eau(S, haut, bas, "#8d7b6a", y_fond, graine=graine, plantes=plantes, detail=True)
 
 
 def ocean_large(S, graine=1):

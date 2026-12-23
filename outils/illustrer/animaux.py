@@ -154,7 +154,7 @@ def roseau(x, y, s=1.0, h=220, couleur="#5c940d", epi="#7c4a1e", rot=0):
     return place(m, x, y, s, rot=rot)
 
 
-def mare(S, y=500, graine=1, nenuphars=True):
+def mare(S, y=500, graine=1, nenuphars=True, detail=False):
     """Mare vue de la berge : ciel, herbe, eau, roseaux et nénuphars."""
     ciel(S, "#74c0fc", "#e7f5ff")
     S.add(chemin(f"M 0 {y - 100} Q 150 {y - 160} 330 {y - 110} Q 520 {y - 60} 800 {y - 130} L 800 {y} L 0 {y} Z", "#a5d8c0", opacity=0.45))
@@ -163,6 +163,8 @@ def mare(S, y=500, graine=1, nenuphars=True):
     S.add(ellipse(400, y + 190, 470, 190, "#2f9e44", opacity=0.35))
     S.add(ellipse(400, y + 190, 470, 184, radial([(0, "#74c0fc"), (0.7, "#4dabf7"), (1, "#339af0")], cy=0.4)))
     S.add(ellipse(400, y + 190, 440, 165, "#74c0fc", opacity=0.35))
+    if detail:
+        reflets_eau(S, 30, y + 88, 740, 204, graine)
     for k in range(5):
         S.add(chemin(f"M {150 + k * 120} {y + 90 + (k % 2) * 80} q 20 -10 40 0", stroke="#a5d8ff", sw=5))
     for k, (x, h) in enumerate([(-6, 230), (22, 270), (48, 200), (770, 240), (800, 200), (740, 180)]):
@@ -187,7 +189,7 @@ def nenuphar_haut(x, y, s=1.0, fleur_c=None):
     return place(_nenuphar_simple(fleur_c), x, y, s)
 
 
-def sous_l_eau(S, haut="#a9e34b", bas="#2b8a3e", fond_c="#8d6e4a", y_fond=690, graine=3, plantes=True):
+def sous_l_eau(S, haut="#a9e34b", bas="#2b8a3e", fond_c="#8d6e4a", y_fond=690, graine=3, plantes=True, detail=False):
     """Vue sous l'eau d'une mare : eau verte, vase au fond, plantes."""
     S._decor("eau")
     _cachettes_sol(S, y_fond, 12)
@@ -197,6 +199,9 @@ def sous_l_eau(S, haut="#a9e34b", bas="#2b8a3e", fond_c="#8d6e4a", y_fond=690, g
     r = random.Random(graine)
     for _ in range(14):
         S.add(cercle(r.uniform(10, 790), r.uniform(y_fond + 20, 790), r.uniform(4, 9), _assombrir(fond_c, 0.85)))
+    if detail:
+        lumiere_sous_eau(S, 0, y_fond)
+        rides_sable(S, y_fond + 24, fond_c, graine)
     if plantes:
         for x in (60, 150, 690, 760):
             S.add(_herbe_eau(x, y_fond + 10, r.uniform(0.9, 1.3), r.randint(1, 9)))
@@ -250,7 +255,7 @@ def montagnes_fond(S, y=420, couleurs=("#b197fc", "#9775fa"), neige=True):
         S.add(pic(x0, y0, xs, ys, x1, y1, couleurs[k % 2], neige))
 
 
-def plage(S, y=470, haut="#74c0fc", bas="#e7f5ff", nuit_=False, sable_c="#f4d58d", lune_=None):
+def plage(S, y=470, haut="#74c0fc", bas="#e7f5ff", nuit_=False, sable_c="#f4d58d", lune_=None, detail=False):
     """Plage : mer au fond, sable au premier plan."""
     if nuit_:
         nuit(S, "#1c2a52", "#4c5b9a")
@@ -271,6 +276,9 @@ def plage(S, y=470, haut="#74c0fc", bas="#e7f5ff", nuit_=False, sable_c="#f4d58d
     r = random.Random(6)
     for _ in range(26):
         S.add(cercle(r.uniform(0, 800), r.uniform(y + 40, 790), r.uniform(2, 4), "#e0b85a" if not nuit_ else "#857a5c"))
+    if detail:
+        reflets_eau(S, 0, y - 106, 800, 75, 15, 0.25 if nuit_ else 0.56)
+        rides_sable(S, y + 43, "#a39470" if nuit_ else sable_c, 27)
 
 # ---------------------------------------------------------------------------
 # Petites bêtes

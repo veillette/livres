@@ -135,7 +135,8 @@ def balancoire(x, y, s=1.0):
 
 def chambre_parents(S, y=600):
     interieur(S, "#fff5f5", "#d9a066", y, papier="#ffc9c9")
-    S.add(fenetre(560, 90, 170, 150, "#a5d8ff", rideaux="#f783ac", contenu=soleil(700, 140, 22, rayons=False)))
+    S.add(fenetre(560, 90, 170, 150, "#a5d8ff", rideaux="#f783ac", contenu=soleil(700, 140, 22, rayons=False), vue="printemps",
+                  broderie="fleur"))
 
 
 # ---------------------------------------------------------------------------
@@ -165,7 +166,8 @@ def p01():
     """Plan moyen : dimanche matin, « Chut ! On prépare une surprise. »"""
     S = Scene()
     piece(S, "cuisine", 600)
-    S.add(fenetre(80, 100, 170, 150, "#ffe8cc", rideaux="#f783ac", contenu=soleil(150, 230, 30, rayons=False)))
+    S.add(fenetre(80, 100, 170, 150, "#ffe8cc", rideaux="#f783ac", contenu=soleil(150, 230, 30, rayons=False),
+                  broderie="fleur"))
     S.add(horloge(620, 160, 44, 7, 30))
     S.add(papa(530, 770, 1.4, expr="malin", bras="chut", regard=(-1, 0.3)))
     S.add(zoe(300, 780, 1.35, expr="malin", bras="chut", regard=(1, -0.3)))
@@ -241,7 +243,7 @@ def p07():
     """Plan moyen : Zoé dessine toute la famille."""
     S = Scene()
     piece(S, "cuisine", 600)
-    S.add(fenetre(330, 90, 170, 150, "#a5d8ff", rideaux="#f783ac"))
+    S.add(fenetre(330, 90, 170, 150, "#a5d8ff", rideaux="#f783ac", vue="printemps", broderie="fleur"))
     S.add(horloge(650, 150, 40, 8, 0))
     S.add(papa(620, 700, 1.4, expr="content", bras="mains_jointes", regard=(-1, 0.5)))
     S.add(zoe(260, 700, 1.4, expr="concentre", bras="porte", regard=(1, 1)))

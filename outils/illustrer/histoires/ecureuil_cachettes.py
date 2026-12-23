@@ -100,7 +100,7 @@ def arbre_automne(x, y, s=1.0, k=0, neige=False):
     f1, f2 = AUTOMNE[k % 3]
     if neige:
         f1, f2 = "#f8f9fa", "#e9ecef"
-    return arbre(x, y, s, feuillage=f1, feuillage2=f2)
+    return arbre(x, y, s, feuillage=f1, feuillage2=f2, detail=True)
 
 
 def foret_automne(S, y=600, graine=1, neige=False):
@@ -110,7 +110,7 @@ def foret_automne(S, y=600, graine=1, neige=False):
         ciel(S, "#a5d8ff", "#fff4e6")
     for k, (x, sc) in enumerate([(80, 1.0), (300, 0.8), (520, 0.9), (740, 1.05)]):
         if neige:
-            S.add(sapin(x, y + 10, sc * 1.2, neige=True))
+            S.add(sapin(x, y + 10, sc * 1.2, neige=True, detail=True))
         else:
             S.add(arbre_automne(x, y + 10, sc, k + graine))
     S.add(rect(0, y, 800, 800 - y, "#f8f9fa" if neige else "#c0a36e"))
@@ -266,7 +266,7 @@ def pousse(x, y, s=1.0, feuilles=4):
 def p10():
     S = Scene()
     ciel(S, "#a5d8ff", "#ebfbee")
-    S.add(arbre(120, 560, 1.2, "#69db7c", "#51cf66"), arbre(700, 560, 1.1, "#8ce99a", "#69db7c"))
+    S.add(arbre(120, 560, 1.2, "#69db7c", "#51cf66", detail=True), arbre(700, 560, 1.1, "#8ce99a", "#69db7c", detail=True))
     S.add(rect(0, 560, 800, 240, "#8ce99a"))
     for x, y, sc in [(250, 700, 1.1), (420, 650, 0.9), (560, 730, 1.3), (330, 770, 0.8)]:
         S.add(pousse(x, y, sc))

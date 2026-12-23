@@ -25,12 +25,22 @@ def etang_chateau(S, nuit_=False):
         S.add(nuage(160, 110, 0.7))
     sol(S, 470, "#94d82d" if not nuit_ else "#2b8a3e")
     S.add(ellipse(520, 750, 380, 140, "#4dabf7" if not nuit_ else "#1c7ed6"))
+    reflets_eau(S, 245, 658, 550, 136, 13, 0.3 if nuit_ else 0.6)
+    if nuit_:
+        for k, largeur in enumerate((34, 62, 41, 86, 54, 95, 63)):
+            S.add(ellipse(640 + (k % 3 - 1) * 12, 636 + k * 23, largeur / 2, 3,
+                          "#fff3bf", opacity=0.8 - k * 0.065))
     for k in range(4):
         S.add(chemin(f"M {300 + k * 120} {690 + (k % 2) * 70} q 20 -10 40 0", stroke="#a5d8ff", sw=5))
     for x in (40, 760):
         for dx in (-20, 0, 20):
             S.add(trait(x + dx, 560, x + dx * 1.4, 440, "#5c940d", 7))
             S.add(ellipse(x + dx * 1.4, 440, 8, 22, "#8d5524"))
+            S.add(ellipse(x + dx * 1.4 - 2, 433, 2, 10, "#d99a63"))
+        for sens in (-1, 1):
+            S.add(place([chemin("M 0 0 Q 6 -54 42 -76 Q 21 -55 0 0 Z", "#368e48"),
+                         chemin("M 0 0 Q 23 -29 48 -30 Q 31 -14 0 0 Z", "#74b816")],
+                        x, 562, flip=sens == -1))
 
 
 def pensee_prince(x, y):
@@ -42,7 +52,7 @@ def pensee_prince(x, y):
 def couverture():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(470, 700, 1.9, "#ffc9d6"))
+    S.add(nenuphar(470, 700, 1.9, "#ffc9d6", detail=True))
     S.add(crapouille(480, 700, 1.4, expr="rire", bras="haut"))
     S.add(personne(190, 640, 1.4, expr="rire", bras="joues", **LEA))
     S.add(texte(560, 330, "Croa !", 60, "#5c940d", contour="#fff"))
@@ -58,7 +68,7 @@ def vignette():
 def p01():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(400, 690, 1.8, "#ffc9d6"), nenuphar(300, 790, 1.0), nenuphar(660, 760, 1.1))
+    S.add(nenuphar(400, 690, 1.8, "#ffc9d6", detail=True), nenuphar(300, 790, 1.0, detail=True), nenuphar(660, 760, 1.1, detail=True))
     S.add(crapouille(410, 690, 1.3, expr="content", bras="salut"))
     return S
 
@@ -66,7 +76,7 @@ def p01():
 def p02():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(520, 700, 1.6))
+    S.add(nenuphar(520, 700, 1.6, detail=True))
     S.add(crapouille(530, 700, 1.1, expr="surpris", regard=(-1, -1)))
     S.add(personne(220, 640, 1.4, expr="bouche_bee", bras="montre", regard=(1, 1), **LEA))
     S.add(eclat(560, 420, 1.2, "#ffd43b"))
@@ -76,7 +86,7 @@ def p02():
 def p03():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(540, 700, 1.6))
+    S.add(nenuphar(540, 700, 1.6, detail=True))
     S.add(crapouille(550, 700, 1.1, expr="oups", bras="ouverts", regard=(-1, 0)))
     S.add(personne(240, 640, 1.4, expr="content", bras="calin", regard=(1, 0), **LEA))
     S.add(coeur(360, 290, 1.4))
@@ -87,7 +97,7 @@ def p03():
 def p04():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(560, 720, 1.6))
+    S.add(nenuphar(560, 720, 1.6, detail=True))
     S.add(crapouille(570, 720, 1.1, expr="degoute", bras="pense", regard=(-1, -1)))
     S.add(pensee(330, 250, 170, pensee_prince(330, 330), depuis=(520, 560)))
     S.add(personne(140, 650, 1.1, expr="surpris", **LEA))
@@ -97,7 +107,7 @@ def p04():
 def p05():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(260, 740, 1.2), nenuphar(620, 700, 1.3))
+    S.add(nenuphar(260, 740, 1.2, detail=True), nenuphar(620, 700, 1.3, detail=True))
     S.add(crapouille(260, 740, 0.8, expr="rire", bras="haut"))
     S.add(crapouille(410, 480, 0.9, expr="joie", bras="haut", rot=20))
     S.add(chemin("M 280 640 Q 340 380 400 440", stroke="#fff", sw=4, opacity=0.7, stroke_dasharray="10 12"))
@@ -109,7 +119,7 @@ def p05():
 def p06():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(640, 720, 1.4))
+    S.add(nenuphar(640, 720, 1.4, detail=True))
     S.add(crapouille(650, 720, 0.9, expr="inquiet", regard=(-1, 0)))
     S.add(personne(120, 620, 1.0, expr="neutre", **CONSEILLERS[0]))
     S.add(personne(470, 600, 1.0, expr="neutre", **CONSEILLERS[1]))
@@ -123,7 +133,7 @@ def p07():
     etang_chateau(S)
     S.add(roi(140, 630, 1.1, expr="surpris"))
     S.add(personne(380, 600, 1.4, expr="fache", bras="hanches", **LEA))
-    S.add(nenuphar(620, 720, 1.4))
+    S.add(nenuphar(620, 720, 1.4, detail=True))
     S.add(crapouille(630, 720, 0.95, expr="timide", regard=(-1, 0)))
     S.add(bulle(420, 120, 460, 110, "Non ! Il a dit non.\nUn bisou, ça se demande !", 32, pointe=(390, 300)))
     return S
@@ -143,7 +153,7 @@ def p08():
 def p09():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(530, 700, 1.5))
+    S.add(nenuphar(530, 700, 1.5, detail=True))
     S.add(crapouille(540, 700, 1.1, expr="rire", bras="salut", regard=(-1, 0)))
     S.add(personne(230, 640, 1.4, expr="rire", bras="joues", regard=(1, 0), **LEA))
     S.add(bulle(560, 130, 460, 110, "Je t'apprends à sauter\ncomme une grenouille ?", 32, pointe=(560, 460)))
@@ -165,7 +175,7 @@ def p10():
 def p11():
     S = Scene()
     etang_chateau(S, nuit_=True)
-    S.add(nenuphar(520, 720, 1.5))
+    S.add(nenuphar(520, 720, 1.5, detail=True))
     S.add(crapouille(530, 720, 1.0, expr="chante", bras="ouverts"))
     S.add(personne(250, 640, 1.3, expr="chante", bras="ouverts", **LEA))
     S.add(notes(360, 300, 1.1, "#ffe066"), notes(560, 380, 0.9, "#ffe066"))
@@ -175,7 +185,7 @@ def p11():
 def p12():
     S = Scene()
     etang_chateau(S)
-    S.add(nenuphar(470, 700, 1.4))
+    S.add(nenuphar(470, 700, 1.4, detail=True))
     S.add(personne(260, 640, 1.4, expr="rire", bras="salut", **LEA))
     S.add(crapouille(480, 700, 1.0, expr="rire", bras="salut", flip=True))
     S.add(coeur(380, 250, 1.6), coeur(440, 190, 1.0, "#94d82d"))

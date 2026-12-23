@@ -111,7 +111,7 @@ def cuillere(x, y, s=1.0, rot=0, couleur="#adb5bd"):
 def p03():
     S = Scene()
     salon(S, "#f3f0ff", "#e5dbff")
-    S.add(table(200, 760, 300, 150, "#c68642"))
+    S.add(table(200, 760, 300, 150, "#c68642", motif="losange"))
     S.add(cuillere(200, 600, 1.4, rot=-80, couleur="#d9a066"))
     S.add(texte(200, 520, "bois", 40, "#a0693a", contour="#fff"))
     hx, hy = main_haute(580, 800, 2.0, "tient", True)
@@ -146,7 +146,7 @@ def canette(x, y, s=1.0):
 def p05():
     S = Scene()
     salon(S, "#fff9db", "#fff3bf")
-    S.add(table(400, 720, 520, 170, "#c68642"))
+    S.add(table(400, 720, 520, 170, "#c68642", motif="losange"))
     S.add(canette(280, 552, 1.3))
     S.add(texte(280, 330, "aluminium", 38, "#868e96"))
     S.add(lina(600, 780, 1.4, expr="triste", bras="montre", flip=True, regard=(-1, 0)))
@@ -189,7 +189,7 @@ def p07():
 def p08():
     S = Scene()
     salon(S, "#e7f5ff", "#d0ebff")
-    S.add(table(360, 740, 460, 150, "#c68642"))
+    S.add(table(360, 740, 460, 150, "#c68642", motif="losange"))
     S.add(verre(300, 590, 170, 260, niveau=0.8))
     S.add(trombone(352, 400, 1.4, 0, ACIER))
     S.add(aimant_u(420, 400, 0.5, rot=-90))
@@ -224,7 +224,7 @@ def p09():
 def p10():
     S = Scene()
     fond(S, "#fff9db")
-    S.add(table(400, 760, 700, 120, "#c68642"))
+    S.add(table(400, 760, 700, 120, "#c68642", motif="losange"))
     S.add(barreau(270, 520, 240, 70, nord_a_droite=False), barreau(532, 520, 240, 70, nord_a_droite=False))
     S.add(fleche(250, 400, 360, 400, "#2f9e44", 7), fleche(550, 400, 440, 400, "#2f9e44", 7))
     S.add(eclat(401, 520, 1.1, "#fab005"))
@@ -236,14 +236,14 @@ def p10():
 def p11():
     S = Scene()
     fond(S, "#fff5f5")
-    S.add(table(400, 760, 700, 120, "#c68642"))
+    S.add(table(400, 760, 700, 120, "#c68642", motif="losange"))
     S.add(barreau(200, 520, 240, 70, nord_a_droite=True), barreau(600, 520, 240, 70, nord_a_droite=False))
     for k in range(3):
         S.add(chemin(f"M {372 + k * 28} 460 q -16 60 0 120", stroke="#fa5252", sw=5, opacity=0.8 - k * 0.2))
         S.add(chemin(f"M {428 - k * 28} 460 q 16 60 0 120", stroke="#fa5252", sw=5, opacity=0.8 - k * 0.2) if k else "")
     S.add(fleche(340, 400, 200, 400, "#c92a2a", 7), fleche(460, 400, 600, 400, "#c92a2a", 7))
     S.add(texte(400, 250, "Pousse !", 90, "#c92a2a", contour="#fff", rot=3))
-    S.cachette(690, 670, "air")
+    S.cachette(685, 710, "air")
     return S
 
 

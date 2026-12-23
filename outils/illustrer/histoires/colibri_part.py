@@ -35,8 +35,15 @@ def colibri(x, y, s=1.0, flip=False, goutte_=False, rot=0, expr="sourire"):
          cercle(28, -11, 3.5, ENCRE), cercle(29, -12, 1, "#fff")]
     if expr == "content":
         m[-2] = chemin("M 24 -11 q 4 -4 8 0", stroke=ENCRE, sw=2)
+    m += [chemin("M -30 3 L -57 0 M -30 5 L -54 11", stroke="#8ce99a", sw=1.5),
+          place(chemin("M -7 -3 Q 7 -8 24 -3 M -8 1 Q 10 -3 22 3", stroke="#6796af", sw=1.3), -24, -24, rot=-50),
+          place(chemin("M -24 -2 Q -12 -6 1 -2 M -23 3 Q -13 1 -4 4", stroke="#6796af", sw=1.3), -30, -18, rot=-30),
+          chemin("M -25 0 q 4 5 8 0 q 4 5 8 0 M -18 5 q 4 5 8 0", stroke="#087e70", sw=1.5),
+          chemin("M 1 6 q 3 4 6 0 q 3 4 6 0 q 3 4 6 0 M 6 11 q 3 4 6 0 q 3 4 6 0", stroke="#ff9890", sw=1.2),
+          chemin("M 16 -13 Q 19 -17 25 -17", stroke="#a7f3d0", sw=1.6)]
     if goutte_:
         m.append(chemin("M 76 -6 q 6 10 0 14 q -6 -4 0 -14 Z", "#74c0fc", stroke="#4dabf7", sw=1.5))
+        m.append(ellipse(75, 2, 0.9, 2, "#fff"))
     return place(m, x, y, s, flip=flip, rot=rot) + occuper(x - 60 * s, y - 50 * s, x + 80 * s, y + 24 * s)
 
 
@@ -44,6 +51,9 @@ def toucan(x, y, s=1.0, flip=False, eau=False):
     m = [ellipse(0, 0, 34, 44, volume("#212529", 0.3, 0.8)), ellipse(6, -10, 16, 20, "#fff3bf"), cercle(4, -40, 22, "#212529"),
          chemin("M 18 -50 Q 80 -56 96 -34 Q 70 -24 18 -30 Z", volume("#fd7e14", 0.35, 0.8)), cercle(12, -44, 6, "#74c0fc"), cercle(13, -44, 3, ENCRE),
          trait(-6, 40, -10, 56, "#495057", 4), trait(8, 40, 10, 56, "#495057", 4)]
+    m += [chemin("M 19 -40 Q 63 -45 91 -34", stroke="#9d4416", sw=2),
+          chemin("M 76 -45 Q 91 -42 96 -34 L 82 -31 Z", "#343a40"),
+          chemin("M -22 -9 q -9 14 0 30 M -15 -5 q -7 9 0 23", stroke="#66748a", sw=3)]
     if eau:
         m.append(chemin("M 30 -36 Q 60 -38 86 -34", stroke="#74c0fc", sw=6))
     return place(m, x, y, s, flip=flip)
@@ -141,7 +151,7 @@ def p01():
     S.add(toucan(140, 420, 1.2), perso("singe", 620, 800, 0.9, expr="rire", bras="haut"))
     S.add(tatou(330, 790, 1.0, expr="sourire"), tortue(500, 790, 0.9))
     S.add(fleur(260, 640, 1.5, "#e64980"))
-    S.add(colibri(340, 500, 1.4))
+    S.add(colibri(364, 538, 1.4, flip=True, rot=-8))
     S.add(texte(400, 120, "La grande forêt", 52, "#2b8a3e", contour="#fff"))
     return S
 
@@ -175,7 +185,7 @@ def p04():
     S.add(rect(0, 500, 800, 300, volume("#4dabf7", 0.3, 0.8)))
     for k in range(6):
         S.add(chemin(f"M {60 + k * 130} {560 + (k % 2) * 60} q 20 -8 40 0", stroke="#d0ebff", sw=4))
-    S.add(colibri(360, 440, 3.6, rot=40, goutte_=True))
+    S.add(colibri(315, 382, 3.6, rot=27, goutte_=True))
     for k in range(3):
         S.add(ellipse(560, 510, 40 + k * 30, 8 + k * 4, "none", stroke="#d0ebff", stroke_width=3, opacity=0.8 - k * 0.2))
     S.add(texte(400, 110, "Une goutte d'eau", 54, "#1c7ed6", contour="#fff"))

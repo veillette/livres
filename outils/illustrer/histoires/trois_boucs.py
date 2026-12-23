@@ -22,11 +22,12 @@ def riviere_pont(S, y_pont=560, troll_=None):
         S.add(fleur(560 + k * 50, 430 - (k % 2) * 30, 0.6, ["#ff8787", "#fcc419"][k % 2]))
     sol(S, 470, "#94d82d")
     S.add(chemin("M 0 800 L 0 640 Q 400 560 800 640 L 800 800 Z", "#4dabf7"))
+    reflets_eau(S, 0, 644, 800, 151, 19)
     for k in range(5):
         S.add(chemin(f"M {80 + k * 150} {700 + (k % 2) * 40} q 20 -10 40 0", stroke="#a5d8ff", sw=5))
     if troll_:
         S.add(troll_)
-    S.add(pont_bois(400, y_pont, 520))
+    S.add(pont_bois(400, y_pont, 520, detail=True))
 
 
 def couverture():

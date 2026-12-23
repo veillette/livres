@@ -96,7 +96,7 @@ def vignette():
 def p01():
     S = Scene()
     chambre_mamie(S, nuit=False)
-    S.add(fenetre(560, 80, 170, 150, "#a5d8ff", rideaux="#ffa8a8"))
+    S.add(fenetre(560, 80, 170, 150, "#a5d8ff", rideaux="#ffa8a8", vue="verger", broderie="fleur"))
     S.add(sac_dos(520, 760, 1.2))
     S.add(pyjama_plie(680, 760, 0.9), brosse_dents(720, 700, 0.8, rot=70))
     S.add(lilou(240, 790, 1.2, expr="joie", bras="porte", objet=doudou(0, -64, 0.5)))
@@ -121,7 +121,7 @@ def p03():
     S = Scene()
     interieur(S, "#fff4e6", "#e8c39e", 560, papier="#ffd8a8")
     S.add(fenetre(80, 80, 200, 170, "#a5d8ff", rideaux="#69db7c",
-                  contenu=g([rect(80, 200, 200, 50, "#8ce99a"), arbre(220, 250, 0.4)])))
+                  contenu=g([rect(80, 200, 200, 50, "#8ce99a"), arbre(220, 250, 0.4)]), broderie="fleur"))
     S.add(table(560, 760, 300, 120, "#c68642"))
     S.add(pile_crepes(560, 622, 0.9))
     S.add(mamie(330, 790, 1.15, expr="rire", bras="tient", objet=poele(70, -146, 0.6)))
@@ -133,7 +133,7 @@ def p03():
 def p04():
     S = Scene()
     chambre_mamie(S)
-    S.add(fenetre(530, 70, 180, 170, "#141c3a", nuit_=True))
+    S.add(fenetre(530, 70, 180, 170, "#141c3a", nuit_=True, vue="verger"))
     S.add(oiseau(620, 230, 0.5, "#a9805b"))
     S.add(horloge(140, 160, 44, heure=9))
     dans_lit(S, 330, 780, 420, "#ffd43b", lilou(230, 725, 0.75, expr="surpris", regard=(1, -1)))
@@ -145,7 +145,7 @@ def p04():
 def p05():
     S = Scene()
     chambre_mamie(S)
-    S.add(fenetre(530, 70, 180, 170, "#141c3a", nuit_=True))
+    S.add(fenetre(530, 70, 180, 170, "#141c3a", nuit_=True, vue="verger"))
     dans_lit(S, 300, 780, 420, "#ffd43b", lilou(195, 725, 0.75, expr="pleure", larmes=True))
     S.add(rect(0, 0, 800, 800, "#ffe066", opacity=0.08))
     S.add(mamie(640, 790, 1.15, expr="inquiet", bras="ouverts", flip=True))

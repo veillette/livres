@@ -16,11 +16,11 @@ def marina(x, y, s=1.0, **k):
 
 def fond(S, sombre=False):
     if sombre:
-        ocean(S, "#1864ab", "#0b2f5a", "#d9b56a", rayons=False)
+        ocean(S, "#1864ab", "#0b2f5a", "#d9b56a", rayons=False, detail=True)
     else:
-        ocean(S)
-    S.add(algue(70, 720, 1.1, graine=1), algue(740, 730, 1.0, "#2f9e44", graine=2))
-    S.add(corail(640, 740, 0.8, "#ff8787"), coquillage(160, 760, 0.7))
+        ocean(S, detail=True)
+    S.add(algue(70, 720, 1.1, graine=1, detail=True), algue(740, 730, 1.0, "#2f9e44", graine=2, detail=True))
+    S.add(corail(640, 740, 0.8, "#ff8787"), coquillage(160, 760, 0.7, detail=True))
     S.add(bulles_eau(700, 400, 1.0, graine=3), bulles_eau(110, 300, 0.8, graine=5))
 
 
@@ -51,7 +51,7 @@ def vignette():
     S.add(ellipse(200, 150, 150, 110, "#d0ebff"))
     S.add(bulles_eau(90, 200, 0.7, graine=4), bulles_eau(320, 180, 0.6, graine=8))
     S.add(perle(200, 140, 2.2))
-    S.add(coquillage(200, 262, 1.0, "#fcc2d7"))
+    S.add(coquillage(200, 262, 1.0, "#fcc2d7", detail=True))
     return S
 
 
@@ -81,7 +81,7 @@ def p03():
         S.add(perle(px, py, 0.5 + k * 0.05, brille=False))
         S.add(cercle(px, py, 30, "none", stroke="#fff", stroke_width=2, opacity=0.3))
     S.add(perle(700, 560, 0.8))
-    S.add(algue(700, 760, 1.4, "#37b24d", graine=9))
+    S.add(algue(700, 760, 1.4, "#37b24d", graine=9, detail=True))
     S.add(texte(560, 120, "Boing ! Boing !", 52, "#fff", contour="#1971c2"))
     return S
 
@@ -135,7 +135,7 @@ def p08():
 def p09():
     S = Scene()
     fond(S)
-    S.add(algue(250, 780, 1.8, "#40c057", graine=5), algue(420, 790, 2.0, "#2f9e44", graine=6), algue(590, 780, 1.7, "#51cf66", graine=7))
+    S.add(algue(250, 780, 1.8, "#40c057", graine=5, detail=True), algue(420, 790, 2.0, "#2f9e44", graine=6, detail=True), algue(590, 780, 1.7, "#51cf66", graine=7, detail=True))
     for k in range(6):
         S.add(poisson(120 + k * 110, 300 + (k % 2) * 30, 0.6, ["#ff922b", "#ffd43b", "#ff6b6b"][k % 3], expr="concentre" if k % 2 else "sourire"))
     return S
@@ -145,9 +145,9 @@ def p10():
     S = Scene()
     fond(S)
     for x, c in [(200, "#ffc9d6"), (340, "#ffe8cc"), (620, "#d0ebff")]:
-        S.add(coquillage(x, 780, 1.1, c))
+        S.add(coquillage(x, 780, 1.1, c, detail=True))
     S.add(crabe(470, 720, 1.4, expr="concentre"))
-    S.add(coquillage(470, 520, 1.0, "#fff3bf", rot=20))
+    S.add(coquillage(470, 520, 1.0, "#fff3bf", rot=20, detail=True))
     S.add(bulle(420, 160, 420, 90, "Pas ici… pas ici…", 38, pointe=(460, 430)))
     return S
 

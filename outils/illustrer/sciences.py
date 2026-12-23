@@ -118,7 +118,7 @@ def enfant(x=0, y=0, s=1.0, habit="#4dabf7", jambes="#364fc7", robe=False, **k):
     return personne(x, y, s, habit=habit, jambes=jambes, robe=robe, **k)
 
 
-def canard(x, y, s=1.0, expr="sourire", flip=False, regard=(1, 0), couleur="#ffd43b", nage=True, rot=0, ailes="bas"):
+def canard(x, y, s=1.0, expr="sourire", flip=False, regard=(1, 0), couleur="#ffd43b", nage=True, rot=0, ailes="bas", detail=False):
     """Caneton de profil, la tête à droite. Si `nage`, (x, y) est sur la ligne
     d'eau et le bas du corps est caché sous l'eau ; sinon (x, y) = sous les pattes."""
     ys, bs, ss = EXPRESSIONS[expr]
@@ -141,6 +141,18 @@ def canard(x, y, s=1.0, expr="sourire", flip=False, regard=(1, 0), couleur="#ffd
     else:
         m.append(ellipse(-12, -22 + dy, 36, 20, fonce, rot=-8))
         m.append(chemin(f"M -40 {-16 + dy} q 14 8 30 4 q 12 -2 22 -10", stroke=_assombrir(couleur, 0.75), sw=3))
+    if detail:
+        # Les rémiges pivotent avec l'aile en vol.
+        plumes = [chemin("M -25 -3 q 5 10 12 0 q 5 10 12 0 q 5 10 12 0 q 5 10 12 0",
+                         stroke=eclaircir(couleur, 0.66), sw=2.4),
+                  chemin("M -17 -9 q 5 7 11 0 q 5 7 11 0 q 5 7 11 0",
+                         stroke=_assombrir(couleur, 0.71), sw=2)]
+        if ailes == "haut":
+            m.append(place(plumes, -20, -62 + dy, 0.92, rot=50))
+        else:
+            m.append(place(plumes, -12, -22 + dy, rot=-8))
+        m.append(chemin(f"M -77 {-48 + dy} l 16 18 M -68 {-45 + dy} l 14 13",
+                        stroke=fonce, sw=2.5))
     # tête
     hx, hy = 42, -82 + dy
     m.append(cercle(hx, hy, 36, couleur))

@@ -32,6 +32,12 @@ def pigeon_vol(x, y, s=1.0, flip=False, expr="sourire", couleur="#868e96", aile=
         m.insert(2, chemin("M -20 -8 Q -30 -50 -6 -70 L 0 -52 L 14 -74 L 20 -10 Z", aile))
     else:
         m.insert(2, chemin("M -20 -8 Q -10 -90 50 -104 Q 26 -60 20 -10 Z", aile))
+    if froisse:
+        plumes = "M -13 -17 L -10 -53 M 0 -17 L 9 -47 M 11 -16 L 15 -56"
+    else:
+        plumes = "M -12 -20 Q -2 -60 25 -84 M 0 -20 Q 8 -59 32 -86 M 12 -21 L 24 -65"
+    m.append(chemin(plumes, stroke="#606c81", sw=3, opacity=0.8))
+    m.append(chemin("M 28 -3 q 4 6 9 2 q 4 6 9 2 M 30 4 q 5 6 10 3", stroke="#5c9491", sw=3))
     return place(m, x, y, s, flip=flip, rot=rot)
 
 
@@ -47,6 +53,14 @@ def pigeonnier(x, y, s=1.0):
     m = [rect(-14, -200, 28, 200, "#a0693a"),
          rect(-110, -380, 220, 180, "#fff4e6"), poly([(-130, -380), (0, -470), (130, -380)], "#e8590c"),
          rect(-120, -206, 240, 16, "#c68642", rx=4)]
+    for niveau in (-353, -323, -293, -263, -233):
+        m.append(trait(-108, niveau, 108, niveau, "#e6c49a", 3))
+    for rang in range(1, 4):
+        largeur = 28 * rang
+        m.append(trait(-largeur, -470 + rang * 21, largeur, -470 + rang * 21, "#b94811", 4))
+    m += [chemin("M -130 -380 L 0 -470 L 130 -380", stroke="#bc4316", sw=10),
+          rect(-110, -380, 220, 10, "#ac682d", opacity=0.4),
+          rect(-84, -335, 168, 9, "#ae713e", rx=4)]
     for k in range(3):
         m.append(chemin(f"M {-80 + k * 60} -250 L {-80 + k * 60} -290 Q {-60 + k * 60} -320 {-40 + k * 60} -290 L {-40 + k * 60} -250 Z", "#495057"))
         m.append(rect(-90 + k * 60, -252, 60, 8, "#c68642", rx=3))

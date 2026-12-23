@@ -6,6 +6,19 @@ ID = "escargot-promenade"
 LEON = dict(coquille="#f59f00", corps="#ffe3c2")
 
 
+def trefle(x, y, taille, soir):
+    vert, clair = ("#4264ab", "#9baaf4") if soir else ("#299759", "#9beb92")
+    m = [chemin("M 0 0 Q -12 -38 0 -66", stroke=vert, sw=4)]
+    for angle in (-109, 0, 109):
+        m.append(place([
+            chemin("M 0 0 C -46 -17 -25 -55 0 -35 C 25 -55 46 -17 0 0", vert),
+            chemin("M -19 -25 L 0 -15 L 19 -25 M 0 -32 V -4", stroke=clair, sw=3, opacity=0.74),
+        ], 0, -66, rot=angle))
+    m.append(cercle(-10, -96, 5, "#c5f6fa", opacity=0.8))
+    m.append(cercle(-11, -98, 2, "#fff"))
+    return place(m, x, y, taille, flip=x > 400)
+
+
 def pre(S, graine=1, y=620, soir=False):
     if soir:
         ciel(S, "#5f3dc4", "#ffa8a8")
@@ -13,6 +26,8 @@ def pre(S, graine=1, y=620, soir=False):
         ciel(S, "#74c0fc", "#e7f5ff")
     collines(S, y, "#b2f2bb" if not soir else "#9775fa", graine=graine)
     sol(S, y, "#8ce99a" if not soir else "#748ffc", couleur2="#69db7c" if not soir else "#5c7cfa", y2=y + 100)
+    for x, dy, taille in ((34, 98, 1.38), (92, 112, 0.84), (701, 65, 0.76), (767, 91, 1.24)):
+        S.add(trefle(x, y + dy, taille, soir))
 
 
 def guirlande(x0, x1, y, eteinte=False):
@@ -141,10 +156,15 @@ def p08():
     sol(S, 620, "#364fc7", couleur2="#3b5bdb", y2=720)
     S.add(g([ellipse(400, 690, 130, 30, "#6b4226"), rect(270, 610, 260, 80, "#8d5524"), ellipse(400, 610, 130, 30, "#c68642"),
              ellipse(400, 610, 90, 18, "#a0693a", opacity=0.5)]))
+    for rayon in (35, 65, 106):
+        S.add(ellipse(400, 610, rayon, rayon * 0.21, "none", stroke="#754122", stroke_width=3))
+    for x in (281, 300, 338, 461, 498, 518):
+        S.add(trait(x, 640, x - 4, 678, "#65351d", 4))
     S.add(escargot(390, 612, 1.4, expr="rire", **LEON))
     for k, (esp, x, s_) in enumerate([("lapin", 150, 1.0), ("ours", 640, 1.15), ("renard", 250, 0.9), ("herisson", 540, 0.85)]):
         S.add(perso(esp, x, 790, s_, expr="bouche_bee" if k % 2 else "content", regard=(1 if x < 400 else -1, -0.5)))
     for x, y in [(300, 400), (520, 360), (690, 470), (90, 500)]:
+        S.lumiere(x, y, 52)
         S.add(cercle(x, y, 6, "#ffe066"), cercle(x, y, 16, "#ffe066", opacity=0.3))
     S.add(pensee(560, 200, 110, papillon(520, 200, 0.9) + toile(610, 200, 40, perles=False) + coccinelle(570, 240, 0.9), depuis=(520, 440)))
     S.cachette(756, 716)

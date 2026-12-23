@@ -89,7 +89,7 @@ voiture ou en vacances : ouvrir avant de partir les livres qu'on emporte).
 - Dans la bibliothèque, une couverture n'est chargée et dessinée qu'en
   approchant de l'écran (`loading="lazy"`, `content-visibility`).
 - **Après l'ajout d'un livre ou la modification d'images**, augmenter `VERSION`
-  en haut de `sw.js` (aujourd'hui `"v43"`, donc `"v43"` → `"v44"`) pour que le
+  en haut de `sw.js` (aujourd'hui `"v53"`, donc `"v53"` → `"v54"`) pour que le
   nouveau livre et les nouvelles images soient aussi disponibles hors ligne.
   Les fichiers inchangés sont seulement revalidés, pas re-téléchargés.
 - Sur `localhost`, tout est demandé au réseau d'abord : les images régénérées

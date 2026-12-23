@@ -28,7 +28,7 @@ def bois(S, nuit_=True, lune_=(640, 130)):
     else:
         ciel(S, "#ffc078", "#fff4e6")
     for tx, s_ in ((60, 1.3), (160, 1.0), (720, 1.2), (640, 0.8)):
-        S.add(sapin(tx, 620, s_, "#2b8a3e" if nuit_ else "#2f9e44", "#237032" if nuit_ else "#37b24d"))
+        S.add(sapin(tx, 620, s_, "#2b8a3e" if nuit_ else "#2f9e44", "#237032" if nuit_ else "#37b24d", detail=True))
     sol(S, 620, "#2f9e44" if nuit_ else "#69db7c")
 
 
@@ -36,7 +36,7 @@ def lisiere(S, soir=True):
     ciel(S, "#9775fa" if soir else "#a5d8ff", "#ffc9c9" if soir else "#e7f5ff")
     S.add(lune(660, 120, 36) if soir else soleil(660, 120, 50))
     for tx, s_ in ((60, 1.3), (160, 1.0)):
-        S.add(sapin(tx, 620, s_))
+        S.add(sapin(tx, 620, s_, detail=True))
     collines(S, 600, "#8ce99a", graine=5)
     sol(S, 620, "#69db7c")
     S.add(maison(680, 640, 0.7, lumiere=soir))
@@ -201,7 +201,7 @@ def p12():
     S = Scene()
     lisiere(S)
     S.add(loup(250, 760, 1.35, expr="content", bras="pense", regard=(1, -1)))
-    reve = g([rect(330, 90, 400, 260, "#1c2a52", rx=120), lune(620, 160, 26), sapin(400, 320, 0.4, "#2b8a3e"),
+    reve = g([rect(330, 90, 400, 260, "#1c2a52", rx=120), lune(620, 160, 26), sapin(400, 320, 0.4, "#2b8a3e", detail=True),
               place(perso("loup", 0, 0, 0.5, expr="rire", bras="course"), 520, 310)])
     S.add(pensee(530, 220, 230, depuis=(330, 420), contenu=reve))
     return S

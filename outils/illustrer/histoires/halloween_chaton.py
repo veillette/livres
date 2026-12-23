@@ -398,7 +398,7 @@ def p11():
     S.ambiance("interieur")
     S.add(cheminee(130, 600, 0.6, feu=True))
     S.lumiere(130, 550, 170, "#ff922b", 0.55)
-    S.add(fenetre(560, 100, 170, 150, "#1a1238", nuit_=True, rideaux="#da77f2"))
+    S.add(fenetre(560, 100, 170, 150, "#1a1238", nuit_=True, rideaux="#da77f2", vue="village", broderie="etoile"))
     S.add(cadre_mur(330, 120, 110, 90, "#d0bfff"))
     S.add(tapis(420, 730, 320, 50, "#e5dbff", "#9775fa"))
     S.add(papa(500, 700, 1.05, expr="content", bras="calin", regard=(-1, 0.4)))

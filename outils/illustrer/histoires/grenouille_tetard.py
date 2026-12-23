@@ -138,7 +138,7 @@ def mouche_vol(x, y, s=1.0, rot=0):
 
 def couverture():
     S = Scene()
-    mare(S, 470, nenuphars=False)
+    mare(S, 470, detail=True, nenuphars=False)
     S.add(nenuphar_haut(420, 700, 1.6, None))
     S.add(grenouille(400, 690, 1.9, expr="rire"))
     S.add(tetard(130, 740, 0.9, regard=(1, 0.2)), tetard(700, 700, 0.8, stade=1, flip=True, regard=(1, 0)))
@@ -157,7 +157,7 @@ def vignette():
 
 def p01():
     S = Scene()
-    mare(S, 470)
+    mare(S, 470, detail=True)
     S.add(fleur(90, 520, 0.8, "#ffd43b"), fleur(710, 500, 0.7, "#ff8787"))
     S.add(grenouille(300, 520, 1.3, expr="content", regard=(1, 0.4)))
     S.add(mouvement(200, 470, 0.8, "#2f9e44"))
@@ -167,7 +167,7 @@ def p01():
 
 def p02():
     S = Scene()
-    sous_l_eau(S)
+    sous_l_eau(S, detail=True)
     S.add(_herbe_eau_centre())
     S.add(ponte(380, 470, 1.6, graine=2))
     S.add(grenouille_nage(600, 170, 1.2, rot=-20))
@@ -192,7 +192,7 @@ def _oeuf_zoom(x, y, contenu):
 
 def p03():
     S = Scene()
-    sous_l_eau(S, plantes=False)
+    sous_l_eau(S, plantes=False, detail=True)
     S.add(_oeuf_zoom(160, 380, cercle(160, 380, 34, ENCRE)))
     S.add(_oeuf_zoom(400, 380, chemin("M 360 370 Q 390 420 430 380", stroke=ENCRE, sw=22) + cercle(432, 376, 22, ENCRE)))
     S.add(_oeuf_zoom(640, 380, tetard(640, 380, 1.0, rot=-25, expr="dort")))
@@ -202,7 +202,7 @@ def p03():
 
 def p04():
     S = Scene()
-    sous_l_eau(S)
+    sous_l_eau(S, detail=True)
     S.add(_herbe_eau_centre())
     S.add(ponte(360, 470, 1.5, graine=2, stade=1, vides=20))
     for x, y, r in [(560, 330, -10), (620, 470, 15), (180, 300, 170), (520, 600, 5), (150, 590, 190), (640, 210, -25)]:
@@ -213,7 +213,7 @@ def p04():
 
 def p05():
     S = Scene()
-    sous_l_eau(S)
+    sous_l_eau(S, detail=True)
     S.add(ellipse(400, 690, 170, 60, "#868e96"))
     S.add(g([chemin(f"M {300 + k * 22} 650 q 6 -24 -4 -40", stroke="#94d82d", sw=7) for k in range(10)]))
     S.add(tetard(420, 560, 2.2, expr="miam", regard=(1, 0.5), rot=12))
@@ -224,7 +224,7 @@ def p05():
 
 def p06():
     S = Scene()
-    sous_l_eau(S)
+    sous_l_eau(S, detail=True)
     S.add(tetard(400, 420, 2.6, stade=1, expr="surpris", regard=(0, 1)))
     S.add(eclat(250, 520, 0.7, "#ffffff"))
     S.add(tetard(140, 220, 0.8, stade=1, rot=-15), tetard(650, 640, 0.8, stade=1, flip=True))
@@ -233,7 +233,7 @@ def p06():
 
 def p07():
     S = Scene()
-    sous_l_eau(S)
+    sous_l_eau(S, detail=True)
     S.add(rect(0, 0, 800, 40, "#a5d8ff"))
     S.add(tetard(420, 230, 2.8, stade=2, rot=-30, expr="content", regard=(1, -1)))
     S.add(bulles_(600, 90, 0.9))
@@ -244,7 +244,7 @@ def p07():
 
 def p08():
     S = Scene()
-    mare(S, 430, nenuphars=False)
+    mare(S, 430, detail=True, nenuphars=False)
     S.add(nenuphar_haut(400, 690, 1.7, "#ffc9d6"))
     S.add(grenouille(400, 680, 1.25, expr="rire", queue=34))
     S.add(nenuphar_haut(640, 770, 0.9))
@@ -255,7 +255,7 @@ def p08():
 
 def p09():
     S = Scene()
-    mare(S, 430, nenuphars=False)
+    mare(S, 430, detail=True, nenuphars=False)
     S.add(nenuphar_haut(330, 700, 1.7))
     S.add(grenouille(320, 690, 1.6, expr="concentre", regard=(1, -1), langue=(250, -230)))
     S.add(mouche(720, 300, 1.4, rot=60))

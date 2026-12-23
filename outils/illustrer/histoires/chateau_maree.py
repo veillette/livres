@@ -14,11 +14,13 @@ def plage(avance=0):
     ciel(S, "#84dafa", "#fff0d1")
     S.add(nuage(133, 190, 0.88), nuage(682, 144, 0.64))
     eau(S, 395, "#4ab9c2", "#8de1da")
+    reflets_eau(S, 0, 400, 800, 76 + avance, 20)
     S.add(chemin(f"M 0 {476 + avance} Q 350 {544 + avance} 800 {500 + avance} V 800 H 0 Z", "#ebc78b"),
           chemin(f"M 0 {490 + avance} Q 350 {558 + avance} 800 {514 + avance} M 0 {478 + avance} Q 350 {548 + avance} 800 {503 + avance}",
                  stroke="#fff8da", sw=8),
           caillou(75, 680, 0.45, "#d2b199"), caillou(756, 741, 0.54, "#c49f84"),
-          coquillage(696, 736, 0.45, "#eab498", rot=-22))
+          coquillage(696, 736, 0.45, "#eab498", rot=-22, detail=True))
+    rides_sable(S, 555 + avance, "#ebc78b", 14)
     S.cachette(748, 669)
     return S
 
@@ -37,7 +39,7 @@ def tour(x, y, s=1, crenelee=True):
 
 def chateau(S, mur=0):
     S.add(tour(429, 659, 1.16), tour(353, 682, 0.78), tour(509, 688, 0.86),
-          coquillage(429, 522, 0.74, "#fff9ea", rot=10))
+          coquillage(429, 522, 0.74, "#fff9ea", rot=10, detail=True))
     if mur:
         S.add(chemin("M 285 725 Q 294 669 342 655 Q 427 627 533 670 L 562 718 L 539 729 Q 524 686 467 687 "
                      + ("L 455 714 L 414 715 L 398 685 " if mur == 2 else "Q 424 680 394 693 ")
@@ -58,7 +60,7 @@ def couverture():
 
 def vignette():
     S = Scene(400, 270)
-    S.add(tour(199, 224, 1.38), tour(116, 242, 0.94), tour(286, 245, 1.02), coquillage(200, 64, 1, "#fff9ea"))
+    S.add(tour(199, 224, 1.38), tour(116, 242, 0.94), tour(286, 245, 1.02), coquillage(200, 64, 1, "#fff9ea", detail=True))
     return S
 
 
@@ -122,7 +124,7 @@ def p06():
     chenal(S, rempli=True)
     S.add(tour(415, 660, 1.01), ellipse(483, 677, 96, 32, "#7fd1c6"),
           ellipse(497, 684, 42, 10, "none", stroke="#d9f4df", stroke_width=3),
-          coquillage(496, 677, 0.90, "#fff9ea", rot=-11))
+          coquillage(496, 677, 0.90, "#fff9ea", rot=-11, detail=True))
     S.camera(1.67, 464, 562)
     S.cachette(616, 686)
     return S
@@ -134,7 +136,7 @@ def p07():
     S.add(tour(454, 656, 0.41, False),
           chemin("M 302 656 Q 402 628 521 656 T 739 650", stroke="#fff9db", sw=9, opacity=0.85))
     enfants(S, 321, 596, 1.13)
-    S.add(coquillage(363, 670, 0.51, "#fff9ea"))
+    S.add(coquillage(363, 670, 0.51, "#fff9ea", detail=True))
     return S
 
 
@@ -144,7 +146,7 @@ def p08():
     enfants(S, 240, 618, 1.24, joie="rire")
     S.add(chemin("M 339 709 L 346 659 H 383 L 391 710 M 394 693 L 406 625 H 452 L 464 692 "
                  "M 471 713 L 480 664 H 521 L 534 712 M 339 713 Q 424 744 534 712", stroke="#b58858", sw=6),
-          coquillage(435, 709, 0.75, "#fff9ea"))
+          coquillage(435, 709, 0.75, "#fff9ea", detail=True))
     return S
 
 

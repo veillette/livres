@@ -155,7 +155,7 @@ def salle(S, y=600, fenetre_=True):
     if fenetre_:
         dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 300, 800, 300, NEIGE),
                     sapin(650, 330, 0.4, neige=True), mangeoire(560, 360, 0.36)])
-        S.add(fenetre(470, 100, 260, 220, "#d0ebff", rideaux="#c2255c", contenu=dehors))
+        S.add(fenetre(470, 100, 260, 220, "#d0ebff", rideaux="#c2255c", contenu=dehors, broderie="coeur"))
 
 
 def guirlande_coeurs(S, x0, x1, y, nb=9):
@@ -177,7 +177,7 @@ def couverture():
     dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 380, 800, 300, NEIGE), sapin(620, 400, 0.6, neige=True),
                 arbre(200, 420, 0.8, feuillage="#ced4da", feuillage2="#adb5bd", tronc="#7c4a1e"),
                 mangeoire(420, 500, 0.7), mesange(380, 280, 0.9), mesange(470, 282, 0.9, flip=True), cardinal(440, 190, 0.8)])
-    S.add(fenetre(fx, fy, fw, fh, "#d0ebff", rideaux="#c2255c", contenu=dehors))
+    S.add(fenetre(fx, fy, fw, fh, "#d0ebff", rideaux="#c2255c", contenu=dehors, broderie="coeur"))
     S.add(gustave(470, 800, 1.45, expr="content", bras="tient", regard=(-1, 0), flip=True,
                   objet=carte_cardinal(*ancre(68, -146, "tient", "ancien", "fine"), 0.6)))
     S.add(anouk(260, 800, 1.3, expr="rire", bras="designe", regard=(1, -1)))
@@ -259,7 +259,7 @@ def p05():
     fx, fy, fw, fh = 140, 90, 520, 380
     dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 360, 800, 300, NEIGE), sapin(560, 380, 0.5, neige=True),
                 mangeoire(380, 470, 0.6), mesange(350, 250, 0.8)])
-    S.add(fenetre(fx, fy, fw, fh, "#d0ebff", rideaux="#c2255c", contenu=dehors))
+    S.add(fenetre(fx, fy, fw, fh, "#d0ebff", rideaux="#c2255c", contenu=dehors, broderie="coeur"))
     S.add(gustave(560, 800, 1.3, expr="surpris", bras="bas", regard=(-1, 0), flip=True))
     S.add(anouk(300, 800, 1.2, expr="joie", bras="designe", regard=(0.5, -1)))
     S.add(bulle(560, 160, 300, 90, "Tu connais\nles mésanges ?", 28, pointe=(570, 520)))
@@ -287,7 +287,7 @@ def p07():
     piece(S, "manoir", 640)
     S.ambiance("interieur")
     dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 300, 800, 300, NEIGE), mangeoire(580, 420, 0.5), mesange(560, 200, 0.7, bec_ouvert=True)])
-    S.add(fenetre(420, 90, 300, 260, "#d0ebff", rideaux="#c2255c", contenu=dehors))
+    S.add(fenetre(420, 90, 300, 260, "#d0ebff", rideaux="#c2255c", contenu=dehors, broderie="coeur"))
     S.add(gustave(300, 790, 1.35, expr="chante", bras="porte", regard=(1, -0.5),
                   objet=livre_oiseaux(*ancre(0, -74, "porte", "ancien", "fine"), 0.6)))
     S.add(anouk(520, 790, 1.15, expr="bouche_bee", bras="mains_jointes", regard=(-1, 0)))
@@ -374,7 +374,7 @@ def p12():
                 trait(160, 260, 660, 230, "#7c4a1e", 16), trait(160, 252, 660, 222, "#fff", 6),
                 cocotte(300, 262, 0.6, ficelle=10), cocotte(520, 250, 0.6, ficelle=14),
                 mesange(240, 252, 0.6), mesange(400, 246, 0.6, flip=True), cardinal(600, 230, 0.55)])
-    S.add(fenetre(fx, fy, fw, fh, "#d0ebff", rideaux="#c2255c", contenu=dehors))
+    S.add(fenetre(fx, fy, fw, fh, "#d0ebff", rideaux="#c2255c", contenu=dehors, broderie="coeur"))
     S.add(carte_cardinal(610, 470, 0.6, rot=-8))
     S.add(gustave(460, 800, 1.35, expr="chante", bras="mains_jointes", regard=(-0.5, -0.6)))
     S.add(anouk(260, 800, 1.2, expr="rire", bras="applaudit", regard=(1, -0.5)))

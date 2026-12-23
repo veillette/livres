@@ -125,14 +125,14 @@ def salon(S, y=600, soir=True):
     S.ambiance("interieur")
     dehors = g([rect(0, 0, 800, 800, "#14204a"), rect(0, 210, 800, 300, "#dbe4ff"),
                 *[cercle(560 + (k * 37) % 160, 110 + (k * 29) % 80, 2, "#fff") for k in range(10)]])
-    S.add(fenetre(560, 100, 170, 150, "#14204a", rideaux="#c92a2a", contenu=dehors))
+    S.add(fenetre(560, 100, 170, 150, "#14204a", rideaux="#c92a2a", contenu=dehors, broderie="etoile"))
     S.add(guirlande_lumineuse(10, 40, 790, 40, creux=18, nb=14))
 
 
 def chambre_amis(S, y=600):
     piece(S, "chambre", y)
     S.ambiance("nuit")
-    S.add(fenetre(570, 110, 150, 140, "#14204a", nuit_=True, rideaux="#748ffc"))
+    S.add(fenetre(570, 110, 150, 140, "#14204a", nuit_=True, rideaux="#748ffc", vue="village", broderie="etoile"))
     # le rai de lumière qui vient du couloir
     S.add(poly([(40, 0), (140, 0), (330, 800), (0, 800), (0, 380)], "#fff3bf", opacity=0.25))
     S.lumiere(120, 300, 200, "#ffd43b", 0.35)
@@ -165,7 +165,8 @@ def couverture():
     piece(S, "chambre", 640)
     S.ambiance("nuit")
     fx, fy, fw, fh = 140, 90, 520, 400
-    S.add(fenetre(fx, fy, fw, fh, "#0b1433", rideaux="#748ffc", contenu=vue_feux(fx, fy, fw, fh, 3)))
+    S.add(fenetre(fx, fy, fw, fh, "#0b1433", rideaux="#748ffc", contenu=vue_feux(fx, fy, fw, fh, 3),
+                  broderie="etoile"))
     S.lumiere(fx + fw * 0.3, fy + fh * 0.28, 100, "#ffd43b", 0.5)
     S.lumiere(fx + fw * 0.7, fy + fh * 0.2, 90, "#f783ac", 0.5)
     S.add(grand_maman(500, 800, 1.45, oreilles=True, expr="content", bras="epaule", flip=True, regard=(-1, -0.6)))
@@ -331,7 +332,8 @@ def p10():
     piece(S, "chambre", 620)
     S.ambiance("nuit")
     fx, fy, fw, fh = 100, 80, 600, 420
-    S.add(fenetre(fx, fy, fw, fh, "#0b1433", rideaux="#748ffc", contenu=vue_feux(fx, fy, fw, fh, 5)))
+    S.add(fenetre(fx, fy, fw, fh, "#0b1433", rideaux="#748ffc", contenu=vue_feux(fx, fy, fw, fh, 5),
+                  broderie="etoile"))
     S.lumiere(fx + fw * 0.3, fy + fh * 0.28, 110, "#ffd43b", 0.5)
     S.lumiere(fx + fw * 0.7, fy + fh * 0.2, 90, "#f783ac", 0.5)
     S.add(theo(330, 790, 1.15, oreilles=True, expr="bouche_bee", bras="bas", regard=(0, -1)))

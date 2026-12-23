@@ -111,7 +111,7 @@ def p01():
 def p02():
     S = Scene()
     chambre(S, nuit_=False)
-    S.add(fenetre(560, 100, 180, 170, "#a5d8ff", rideaux="#ffa94d"))
+    S.add(fenetre(560, 100, 180, 170, "#a5d8ff", rideaux="#ffa94d", vue="village", broderie="etoile"))
     S.add(table(400, 760, 560, 180, "#c68642"))
     S.add(sofia(400, 680, 1.25, expr="inquiet", bras="bouche", regard=(0, 0)))
     S.add(rect(400 - 280, 760 - 198, 560, 30, "#c68642", rx=6))
@@ -189,7 +189,7 @@ def p07():
 def p08():
     S = Scene()
     chambre(S)
-    S.add(fenetre(520, 100, 200, 180, "#1c2a52", "#e5dbff", nuit_=True))
+    S.add(fenetre(520, 100, 200, 180, "#1c2a52", "#e5dbff", nuit_=True, vue="village"))
     S.add(lit(490, 760, 480, "#e5dbff", "#20c997"))
     S.add(sofia(170, 770, 1.2, dents="trou", expr="content", bras="donne", regard=(1, 1)))
     S.add(rect(270, 636, 10, 13, "#ffffff", rx=3, stroke="#adb5bd", stroke_width=2))
@@ -200,7 +200,7 @@ def p08():
 def p09():
     S = Scene()
     chambre(S)
-    S.add(fenetre(520, 100, 200, 180, "#1c2a52", "#e5dbff", nuit_=True))
+    S.add(fenetre(520, 100, 200, 180, "#1c2a52", "#e5dbff", nuit_=True, vue="village"))
     lit_et_tete(S, sofia(230, 770, 0.95, expr="dort"), h_couette=670)
     S.add(cercle(330, 610, 90, "#ffe066", opacity=0.15))
     S.add(petite_souris(330, 640, 0.55, expr="content", bras="tient", objet=place([cercle(0, 0, 18, "#fcc419", stroke="#f59f00", stroke_width=4)], 68, -146)))
@@ -214,7 +214,7 @@ def p09():
 def p10():
     S = Scene()
     chambre(S, nuit_=False)
-    S.add(fenetre(520, 100, 200, 180, "#a5d8ff", rideaux="#63e6be"))
+    S.add(fenetre(520, 100, 200, 180, "#a5d8ff", rideaux="#63e6be", vue="village", broderie="etoile"))
     S.add(soleil(640, 160, 30, rayons=False))
     S.add(lit(360, 760, 480, "#e5dbff", "#20c997"))
     S.add(sofia(330, 760, 1.35, dents="trou", expr="rire", bras="haut"))

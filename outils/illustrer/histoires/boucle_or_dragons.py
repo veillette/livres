@@ -64,12 +64,12 @@ def dehors(S, soir=False, ouverte=False, lumiere=False):
 def cuisine(S):
     grotte_dedans(S, 580, papier=None)
     S.add(etagere(170, 200, 230, objets=g([bol_porridge(110, 200, 0.5, "#e03131"), bol_porridge(170, 200, 0.5, "#7048e8"),
-                                           bol_porridge(230, 200, 0.5, "#f08c00")])))
+                                           bol_porridge(230, 200, 0.5, "#f08c00")]), consoles=True))
     S.add(torche(700, 260, 1.0, S=S))
 
 
 def table_bols(S, y=640, vides=(), fumee=False, w=600, x=400):
-    S.add(table(x, y, w, 140, couleur="#a0693a", nappe="#ffd8a8"))
+    S.add(table(x, y, w, 140, couleur="#a0693a", nappe="#ffd8a8", motif="losange"))
     pas_ = w * 0.3
     for k, (c, s) in enumerate(BOLS):
         nom = ("papa", "maman", "bebe")[k]
@@ -175,10 +175,10 @@ def p05():
     """Gros plan : la petite chaise se casse."""
     S = Scene()
     cuisine(S)
-    S.add(chaise(200, 760, 1.5, "#868e96"))
+    S.add(chaise(200, 760, 1.5, "#868e96", sculptee=True))
     S.add(place(coussins(0, 0, 0.45, ("#9775fa", "#e599f7")), 385, 616))
-    S.add(chaise(385, 745, 1.2, "#7048e8"))
-    S.add(chaise(590, 770, 0.85, "#f08c00", cassee=True))
+    S.add(chaise(385, 745, 1.2, "#7048e8", sculptee=True))
+    S.add(chaise(590, 770, 0.85, "#f08c00", cassee=True, sculptee=True))
     S.add(boucle(600, 790, 1.15, expr="oups", bras="haut", rot=-14))
     S.add(eclat(580, 700, 1.2, "#ffd43b"))
     S.camera(1.3, 420, 560)
@@ -229,10 +229,10 @@ def p09():
     """Plan moyen : la petite chaise cassée."""
     S = Scene()
     cuisine(S)
-    S.add(chaise(110, 740, 1.4, "#868e96"))
+    S.add(chaise(110, 740, 1.4, "#868e96", sculptee=True))
     S.add(place(coussins(0, 0, 0.42, ("#9775fa", "#e599f7")), 300, 618))
-    S.add(chaise(300, 740, 1.1, "#7048e8"))
-    S.add(chaise(500, 770, 0.8, "#f08c00", cassee=True))
+    S.add(chaise(300, 740, 1.1, "#7048e8", sculptee=True))
+    S.add(chaise(500, 770, 0.8, "#f08c00", cassee=True, sculptee=True))
     S.add(maman(700, 800, 1.25, expr="surpris", bras="bouche", regard=(-1, 0)))
     S.add(bebe(400, 800, 0.95, expr="pleure", larmes=True, bras="montre", flip=True))
     S.dessus(bulle(400, 100, 440, 100, "Et quelqu'un a cassé\nma petite chaise !", 32, pointe=(400, 520)))

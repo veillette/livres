@@ -18,6 +18,14 @@ def macro(S, graine=1, y=640, pente=False):
         S.add(chemin(f"M 0 {y + 30} L 360 {y + 30} Q 560 {y - 50} 800 {y - 300}", stroke="#c68642", sw=6))
     else:
         S.add(rect(0, y, 800, 800 - y, "#d9a066"))
+    for x, h in ((65, 196), (182, 132), (675, 153), (760, 225)):
+        if pente and x > 360:
+            continue
+        brin = [chemin("M 0 0 Q -24 -74 0 -145", stroke="#499850", sw=4)]
+        for k in range(7):
+            cote = 1 if k % 2 else -1
+            brin.append(ellipse(-7 + cote * 7, -93 - 8 * k, 6, 13, "#a3bd52", rot=cote * 38))
+        S.add(place(brin, x, y, h / 160, flip=x > 400))
     for k in range(18):
         S.add(ellipse(r.uniform(0, 800), r.uniform(y + 30, 790), r.uniform(6, 14), r.uniform(4, 8), "#c68642"))
 
@@ -25,8 +33,15 @@ def macro(S, graine=1, y=640, pente=False):
 def miette(x, y, s=1.0, rot=0):
     m = [chemin("M -120 0 Q -140 -80 -80 -110 Q -30 -150 30 -120 Q 110 -130 124 -60 Q 140 -10 110 0 Z", "#f4c27a"),
          chemin("M -110 -20 Q -120 -70 -80 -96 Q -40 -124 20 -106", stroke="#e8a354", sw=10, opacity=0.6)]
+    m.append(chemin("M -120 0 Q -125 -24 -124 -40 Q -110 -10 -60 -14 T 70 -15 Q 116 -16 126 -40 Q 130 -8 110 0 Z",
+                    "#cb7938", opacity=0.78))
+    for px, py, taille in [(-93, -38, 5), (-72, -85, 7), (-28, -94, 4), (-33, -62, 6),
+                           (38, -98, 7), (25, -47, 5), (96, -56, 8), (80, -26, 4), (-64, -28, 4)]:
+        m.append(ellipse(px, py + 2, taille, taille * 0.76, "#ffe0a3"))
+        m.append(ellipse(px, py, taille, taille * 0.68, "#d68a46"))
     for cx, cy, r in [(-60, -60, 12), (10, -80, 9), (60, -40, 14), (-20, -30, 7), (80, -90, 6)]:
-        m.append(ellipse(cx, cy, r, r * 0.7, "#e8a354"))
+        m.append(ellipse(cx, cy + 3, r, r * 0.7, "#ffe2a5"))
+        m.append(ellipse(cx, cy, r, r * 0.7, "#da9146"))
     m.append(chemin("M -40 -130 Q 0 -150 40 -126 L 30 -116 Q 0 -136 -30 -118 Z", "#ffffff", opacity=0.8))
     return place(m, x, y, s, rot=rot)
 

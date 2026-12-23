@@ -32,6 +32,10 @@ def hirondelle_vol(x, y, s=1.0, flip=False, rot=0, expr="sourire", boue=False, i
          ellipse(0, 0, 50, 22, DOS), ellipse(4, 8, 40, 13, VENTRE),
          chemin("M 0 -4 Q 30 -80 110 -120 Q 50 -50 26 6 Z", DOS),
          cercle(46, -6, 18, DOS), ellipse(54, 4, 13, 10, GORGE), ellipse(56, -16, 9, 5, GORGE)]
+    # Reflets bleus dans les rémiges et marques claires sur la queue.
+    m += [chemin("M 9 -14 Q 28 -59 78 -93 M 16 -10 Q 33 -52 64 -73 M -24 -19 Q -48 -72 -92 -98 M -31 -16 Q -53 -65 -76 -78",
+                 stroke="#7799cf", sw=2, opacity=0.72),
+          chemin("M -79 -5 l 9 3 M -80 9 l 10 -3", stroke="#e7f5ff", sw=3)]
     m.append(oeil(52, -10, ys, (1, 0), taille=0.6))
     if bec_ouvert or bs in ("ouverte", "o"):
         m.append(poly([(62, -6), (80, -8), (64, -2)], ENCRE) + poly([(62, 0), (78, 4), (62, 4)], ENCRE))
@@ -52,6 +56,8 @@ def hirondelle_posee(x, y, s=1.0, flip=False, expr="sourire", regard=(1, 0), bec
          ellipse(0, -34, 30, 26, VENTRE), chemin("M -30 -40 Q 0 -70 30 -50 Q 20 -20 -30 -20 Z", DOS),
          chemin("M -24 -36 Q -60 -30 -84 -16 Q -50 -20 -20 -24 Z", _assombrir(DOS, 0.85)),
          cercle(22, -62, 18, DOS), ellipse(30, -50, 12, 10, GORGE), ellipse(32, -70, 8, 4, GORGE)]
+    m.append(chemin("M -22 -38 Q -6 -48 8 -44 M -18 -32 Q -5 -38 3 -37 M -62 -22 L -30 -30",
+                    stroke="#809fd2", sw=2))
     m.append(oeil(28, -66, ys, regard, taille=0.6))
     m.append(joue(30, -54, 0.5))
     if bec_ouvert or bs in ("ouverte", "o"):
@@ -74,6 +80,9 @@ def nid_boue(x, y, s=1.0, coupe=False, contenu=""):
         m.append(cercle(math.cos(a) * 82 * d, math.sin(a) * 82 * d, r.uniform(9, 13), r.choice(["#7c5a3c", "#a0806a", "#8d6e4a"])))
     for k in range(5):
         m.append(trait(-70 + k * 30, 20 + (k % 2) * 20, -40 + k * 30, 30 + (k % 2) * 20, "#e9c46a", 3))
+    for dx, dy, angle in ((-62, 34, 38), (-36, 58, 24), (4, 68, -8), (41, 52, -32), (58, 22, -21)):
+        m.append(place(chemin("M -21 0 q 16 -5 40 1 M -14 5 q 12 -3 24 1 M -6 0 l -7 -5",
+                              stroke="#f4ce89", sw=1.8), dx, dy, rot=angle))
     m.append(contenu)
     return place(m, x, y, s)
 

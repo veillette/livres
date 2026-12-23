@@ -171,7 +171,8 @@ def salon(S, y=620, nuit_=False, feu="vif", sapin_x=640, cadeaux=False):
         S.ambiance("nuit")
     dehors = g([rect(0, 0, 800, 800, "#1c2a52" if nuit_ else "#a5d8ff"), rect(0, 220, 800, 200, "#f1f3f5"),
                 sapin(320, 240, 0.3, "#2f9e44", "#37b24d", neige=True), sapin(380, 250, 0.25, "#2f9e44", "#37b24d", neige=True)])
-    S.add(fenetre(300, 100, 170, 160, "#a5d8ff", cadre="#fff", rideaux="#2b8a3e", contenu=dehors))
+    S.add(fenetre(300, 100, 170, 160, "#a5d8ff", cadre="#fff", rideaux="#2b8a3e", contenu=dehors,
+                  broderie="flocon"))
     S.add(cheminee(140, y + 4, 0.8, feu=feu))
     if feu:
         S.lumiere(140, y - 50, 160, "#ff922b", 0.6)
@@ -188,7 +189,7 @@ def cuisine(S, y=610):
     piece(S, "cuisine", y)
     dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 210, 800, 200, "#f8f9fa"),
                 sapin(600, 220, 0.35, neige=True), sapin(680, 230, 0.28, neige=True)])
-    S.add(fenetre(540, 80, 180, 150, "#d0ebff", cadre="#fff", rideaux="#e03131", contenu=dehors))
+    S.add(fenetre(540, 80, 180, 150, "#d0ebff", cadre="#fff", rideaux="#e03131", contenu=dehors, broderie="flocon"))
     S.add(guirlande_lumineuse(20, 40, 780, 40, creux=16, nb=12))
 
 
@@ -198,7 +199,7 @@ def chambre(S, y=600, fenetre_=True):
     if not fenetre_:
         return
     dehors = g([rect(0, 0, 800, 800, "#1c2a52"), lune(600, 140, 26, halo=False)])
-    S.add(fenetre(520, 90, 180, 170, "#1c2a52", rideaux="#2b8a3e", contenu=dehors))
+    S.add(fenetre(520, 90, 180, 170, "#1c2a52", rideaux="#2b8a3e", contenu=dehors, broderie="flocon"))
     flocons(S, 14, 3, (520, 90, 700, 260))
     S.add(lampe(130, y + 10, 0.85, abat="#ffd8a8"))
 
@@ -401,7 +402,8 @@ def p09():
     ciel_nuit = g([rect(0, 0, 800, 800, lineaire([(0, "#0b1433"), (1, "#364fc7")])),
                    lune(420, 230, 120, halo=False), silhouettes_traineau(300, 250, 0.8),
                    rect(0, 380, 800, 200, "#e7f5ff"), sapin(260, 400, 0.4, neige=True), sapin(580, 410, 0.35, neige=True)])
-    S.add(fenetre(180, 70, 440, 360, "#0b1433", cadre="#fff", rideaux="#2b8a3e", contenu=ciel_nuit))
+    S.add(fenetre(180, 70, 440, 360, "#0b1433", cadre="#fff", rideaux="#2b8a3e", contenu=ciel_nuit,
+                  broderie="flocon"))
     S.lumiere(420, 230, 220, "#fff3bf", 0.4)
     S.add(ines(400, 790, 1.3, nuit_=True, expr="bouche_bee", bras="porte", regard=(0, -1),
                objet=caramel(0, -20, 0.55, expr="surpris", bras="bas", regard=(0, -1))))

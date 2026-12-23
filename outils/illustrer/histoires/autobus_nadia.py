@@ -15,7 +15,7 @@ place) · 7 large (le feu rouge sous la pluie) · 8 gros plan (le doudou) ·
 from base import *
 from base import _assombrir
 from fantastique import personne, mains_personne, ancre
-from metiers import pro, petit, roue, casquette
+from metiers import pro, petit, roue_boulonnee, casquette
 
 ID = "autobus-nadia"
 
@@ -50,19 +50,34 @@ def autobus(x, y, s=1.0, flip=False, numero="12", porte_ouverte=False, abaisse=F
     caisse += [chemin("M 200 -290 L 330 -290 Q 340 -290 340 -270 L 340 -160 L 200 -160 Z", "#a5d8ff"),
                rect(210, -290, 120, 30, "#212529", rx=4)]
     caisse.append(texte(270, -267, f"{numero} École", 22, "#ffd43b"))
+    caisse += [trait(316, -232, 350, -239, "#343a40", 6),
+               rect(344, -244, 18, 46, "#343a40", rx=6), rect(348, -239, 9, 32, "#d0ebff", rx=4),
+               chemin("M 228 -165 L 274 -207 M 252 -216 L 302 -193", stroke="#495057", sw=4)]
+    for hauteur in range(-146, -116, 7):
+        caisse.append(rect(-320, hauteur, 78, 4, "#12538b", rx=2))
     # portes : avant (droite) et milieu
     for px in (170, -30):
-        if porte_ouverte and px == 170:
+        if porte_ouverte and px == (-30 if rampe else 170):
             caisse.append(rect(px - 40, -250, 80, 210, "#343a40", rx=4))
+            for bord in (-32, 32):
+                caisse.append(trait(px + bord, -236, px + bord, -65, JAUNE_BUS, 5))
+            caisse.append(rect(px - 40, -48, 80, 8, JAUNE_BUS))
         else:
             caisse += [rect(px - 40, -250, 80, 210, "#a5d8ff", rx=4, stroke="#1864ab", stroke_width=4), trait(px, -250, px, -40, "#1864ab", 4)]
+            for bord in (-20, 20):
+                caisse.append(trait(px + bord, -180, px + bord, -115, "#f8f9fa", 5))
+            caisse.append(rect(px - 40, -56, 80, 16, "#214872"))
     if phares:
         caisse.append(cercle(336, -70, 12, "#fff3bf"))
     caisse += [rect(330, -80, 14, 20, "#fff3bf", rx=4), rect(-344, -80, 10, 24, "#fa5252", rx=3)]
     if rampe:
-        caisse.append(poly([(130, -40), (210, -40), (250, 10), (90, 10)], "#868e96"))
+        caisse.append(poly([(-70, -40), (10, -40), (142, 10), (-2, 10)], "#868e96"))
+        caisse += [trait(-70, -40, -2, 10, JAUNE_BUS, 5), trait(10, -40, 142, 10, JAUNE_BUS, 5)]
+        for k in range(1, 6):
+            t = k / 6
+            caisse.append(trait(-64 + 68 * t, -40 + 50 * t, 4 + 132 * t, -40 + 50 * t, "#495057", 3))
     m.append(place(caisse, 0, dy))
-    m += [roue(-220, -40, 46), roue(220, -40, 46)]
+    m += [roue_boulonnee(-220, -40, 46), roue_boulonnee(220, -40, 46)]
     return place(m, x, y, s, flip=flip) + occuper(x - 350 * s, y - 300 * s, x + 350 * s, y)
 
 
@@ -123,6 +138,9 @@ def dedans_bus(S, graine=1):
     for x0 in (140, 400, 660):
         S.add(rect(x0 - 8, 0, 16, 600, cylindre(JAUNE_BUS, 0.3, 0.7), rx=6))
     S.add(rect(0, 40, 800, 14, cylindre(JAUNE_BUS, 0.3, 0.7, vertical=True), rx=6))
+    for x0 in (70, 270, 530, 730):
+        S.add(rect(x0 - 8, 42, 16, 18, "#495057", rx=4),
+              chemin(f"M {x0} 60 v 32 l -23 34 h 46 l -23 -34", stroke="#36405a", sw=7))
     S.ambiance("interieur")
     S.proposer_cachette(60, 640)
     S.proposer_cachette(740, 640)
@@ -214,12 +232,10 @@ def p05():
     S = Scene()
     rue_ville(S, 640, graine=5)
     S.add(arret(70, 600, 0.9))
-    S.add(autobus(400, 770, 0.95, porte_ouverte=True, abaisse=True, rampe=False))
-    rampe = poly([(400 - 40 * 0.95 - 30, 770 - 40 * 0.95 + 10), (400 + 40 * 0.95 + 30, 770 - 40 * 0.95 + 10), (400 + 230, 790), (400 + 90, 790)], "#868e96")
-    S.add(place(rampe, 0, 0))
-    S.add(jacques_fauteuil(560, 790, 0.95, flip=True, expr="rire", bras="salut"))
+    S.add(autobus(400, 770, 0.95, porte_ouverte=True, abaisse=True, rampe=True))
+    S.add(jacques_fauteuil(469, 790, 0.95, flip=True, expr="rire", bras="salut"))
     S.add(nadia(200, 790, 1.25, expr="content", bras="designe", regard=(1, 0)))
-    S.add(bulle(600, 150, 340, 90, "Merci, Nadia !", 36, pointe=(560, 460)))
+    S.add(bulle(600, 150, 340, 90, "Merci, Nadia !", 36, pointe=(469, 460)))
     return S
 
 

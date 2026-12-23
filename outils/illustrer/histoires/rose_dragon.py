@@ -12,7 +12,7 @@ MAMAN = dict(couleur="#40c057", ventre="#c0eb75")
 def foret(S, sombre=False):
     ciel(S, "#8ce99a" if not sombre else "#63c174", "#ebfbee")
     for x, s in [(80, 1.3), (260, 1.0), (560, 1.1), (740, 1.4)]:
-        S.add(sapin(x, 600, s, "#2b8a3e", "#2f9e44"))
+        S.add(sapin(x, 600, s, "#2b8a3e", "#2f9e44", detail=True))
     sol(S, 600, "#69db7c", couleur2="#51cf66", y2=700)
     S.add(buisson(160, 700, 0.8), buisson(660, 720, 0.7, baies="#fa5252"))
 
@@ -34,7 +34,7 @@ def rocher(x, y, s=1.0):
 def couverture():
     S = Scene()
     jardin_chateau(S, "#ffdeeb", "#fff0f6", chateau_s=0.55, chateau_x=620, y=600)
-    S.add(sapin(90, 620, 1.1, "#2b8a3e"), sapin(200, 610, 0.8, "#2f9e44"))
+    S.add(sapin(90, 620, 1.1, "#2b8a3e", detail=True), sapin(200, 610, 0.8, "#2f9e44", detail=True))
     S.add(personne(250, 770, 1.7, expr="rire", bras="calin", **ROSE_P))
     S.add(dragon(500, 770, 1.45, expr="rire", bras="salut", **PISTACHE))
     S.add(bulles_savon(560, 380, 1.0, graine=2))
@@ -61,7 +61,7 @@ def p02():
     S = Scene()
     interieur(S, "#f3d9fa", "#c9a27e", 600, papier="#e599f7")
     S.add(fenetre(90, 120, 170, 170, "#a5d8ff", rideaux="#e64980",
-                  contenu=sapin(170, 300, 0.5) + sapin(230, 300, 0.4)))
+                  contenu=sapin(170, 300, 0.5, detail=True) + sapin(230, 300, 0.4, detail=True)))
     S.add(roi(470, 760, 1.55, expr="surpris", bras="ouverts"))
     S.add(personne(180, 770, 1.3, expr="surpris", **ROSE_P))
     S.add(bulle(560, 150, 380, 100, "Un DRAGON !", 54, pointe=(500, 370)))
@@ -146,7 +146,7 @@ def p10():
     ciel(S, "#74c0fc", "#e7f5ff")
     S.add(dragon_vol(420, 250, 1.0, flip=False, **MAMAN))
     for x, s in [(60, 1.4), (240, 1.0), (560, 1.1), (760, 1.3)]:
-        S.add(sapin(x, 640, s, "#2b8a3e", "#2f9e44"))
+        S.add(sapin(x, 640, s, "#2b8a3e", "#2f9e44", detail=True))
     sol(S, 630, "#69db7c")
     S.add(chevalier(170, 780, 1.1, plumet="#fa5252", expr="oups", bras="haut"))
     S.add(chevalier(320, 780, 1.1, plumet="#4dabf7", expr="bouche_bee", bras="joues"))

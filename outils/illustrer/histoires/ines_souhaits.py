@@ -126,7 +126,7 @@ def maison_ines(S, x=400, y=780, w=640, h=560, porte_h=300, porte_w=190, px=None
 def couverture():
     S = Scene()
     jardin(S)
-    S.add(arbre(110, 660, 1.3), fleur(700, 700, 1.8, "#f06595", tige=70), fleur(620, 720, 1.4, "#ffd43b", tige=60))
+    S.add(arbre(110, 660, 1.3, detail=True), fleur(700, 700, 1.8, "#f06595", tige=70), fleur(620, 720, 1.4, "#ffd43b", tige=60))
     S.add(ines(340, 770, 2.0, expr="rire", bras="donne2", regard=(1, -1)))
     S.add(plumette(510, 588, 0.5, expr="rire", bras="salut"))
     S.add(etincelles(560, 420, 1.4, graine=4), etincelles(640, 300, 1.0, graine=7, couleur="#f783ac"))
@@ -145,7 +145,7 @@ def vignette():
 def p01():
     S = Scene()
     jardin(S)
-    S.add(arbre(130, 660, 1.4, fruits="#fa5252"))
+    S.add(arbre(130, 660, 1.4, fruits="#fa5252", detail=True))
     S.add(rect(560, 440, 8, 210, "#adb5bd"), rect(752, 440, 8, 210, "#adb5bd"))
     S.add(toile(660, 470, 90, perles=True))
     S.add(cercle(660, 470, 9, "#e599f7"))
@@ -213,7 +213,7 @@ def p06():
     sol(S, 680, "#8ce99a")
     for x, c in [(70, "#e8590c"), (650, "#5c7cfa"), (750, "#e8590c")]:
         S.add(maison(x, 700, 0.42, toit=c))
-    S.add(arbre(160, 700, 0.5), arbre(560, 705, 0.45))
+    S.add(arbre(160, 700, 0.5, detail=True), arbre(560, 705, 0.45, detail=True))
     S.add(ines(390, 790, 3.05, expr="rire", bras="ouverts"))
     S.add(oiseau(250, 140, 0.45, "#ffd43b", ailes="haut"), oiseau(560, 120, 0.4, "#ff8787", ailes="haut", flip=True))
     S.add(plumette(660, 420, 0.3, expr="surpris", bras="tient"))
@@ -236,7 +236,7 @@ def p08():
     S = Scene()
     jardin(S, y=600)
     haie(S, 600)
-    S.add(arbre(700, 660, 1.0))
+    S.add(arbre(700, 660, 1.0, detail=True))
     S.add(ines(260, 770, 1.6, expr="neutre", bras="pense", regard=(1, -1)))
     S.add(plumette(160, 580, 0.36, expr="sourire", bras="tient"))
     contenu = g([chateau(470, 260, 0.16), sucette(580, 220, 0.8, "#cc5de8"), texte(530, 160, "?", 60, "#ae3ec9")])

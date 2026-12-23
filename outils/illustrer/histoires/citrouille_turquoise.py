@@ -182,7 +182,7 @@ def cuisine_soir(S, y=600):
     piece(S, "cuisine", y)
     S.ambiance("interieur")
     S.add(fenetre(560, 90, 170, 150, "#1a1238", nuit_=True, rideaux="#e8590c"))
-    S.add(lampe(110, y - 10, 0.9))
+    S.add(lampe(110, y - 10, 0.9, motif="feuille"))
 
 
 # ---------------------------------------------------------------------------
@@ -373,7 +373,7 @@ def p09():
     cuisine_soir(S, 560)
     S.add(lea(200, 660, 1.3, expr="triste", bras="joues", regard=(1, 1)))
     S.add(papa(650, 660, 1.2, expr="concentre", bras="porte", regard=(-1, 1), objet=barre_chocolat(*ancre(0, -84, "porte", "adulte"), 0.8, rot=-15)))
-    S.add(table(400, 800, 760, 200, "#c68642", nappe="#ffc9c9"))
+    S.add(table(400, 800, 760, 200, "#c68642", nappe="#ffc9c9", motif="feuille"))
     # le petit tas des « oui »
     for k, (px, py, c) in enumerate(((290, 590, "#f06595"), (330, 594, "#74c0fc"), (310, 578, "#ffd43b"))):
         S.add(bonbon(px, py, 1.0, c, rot=k * 40))
@@ -394,7 +394,7 @@ def p10():
     S = Scene()
     cuisine_soir(S, 600)
     S.add(papa(680, 700, 1.15, expr="rire", bras="hanches", regard=(-1, 0)))
-    S.add(table(400, 800, 520, 110, "#c68642", nappe="#fff3bf"))
+    S.add(table(400, 800, 520, 110, "#c68642", nappe="#fff3bf", motif="feuille"))
     S.add(hugo(500, 720, 1.1, expr="rire", bras="donne", flip=True, regard=(-1, 0),
                objet=g([sucon(84, -110, 0.9, "#f06595", rot=-20), sucon(96, -104, 0.9, "#4dabf7", rot=10)])))
     S.add(zia(640, 760, 1.0, expr="rire", bras="tend", flip=True, regard=(-1, 0),
@@ -411,7 +411,7 @@ def p11():
     S = Scene()
     cuisine_soir(S, 560)
     S.add(lea(400, 640, 1.4, costume=True, expr="content", bras="joues", regard=(0, 1)))
-    S.add(table(400, 800, 760, 220, "#c68642", nappe="#ffc9c9"))
+    S.add(table(400, 800, 760, 220, "#c68642", nappe="#ffc9c9", motif="feuille"))
     S.add(seau_bonbons(400, 470, 2.0, "#0ca678"))
     for k, c in enumerate(("#f06595", "#4dabf7", "#ffd43b", "#cc5de8")):
         S.add(sucon(330 + k * 46, 520, 0.9, c, rot=(k - 1.5) * 18))

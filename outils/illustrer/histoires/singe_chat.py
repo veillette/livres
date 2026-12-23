@@ -53,7 +53,7 @@ def vignette():
 def p01():
     S = Scene()
     interieur(S, "#fff4e6", "#c9a27e", 600, papier="#ffe8cc")
-    S.add(fenetre(300, 140, 200, 170, rideaux="#d9480f"))
+    S.add(fenetre(300, 140, 200, 170, rideaux="#d9480f", vue="village", broderie="feuille"))
     S.add(bertrand(240, 760, 1.4, expr="malin", bras="hanches"))
     S.add(raton(560, 760, 1.4, expr="malin", bras="croises"))
     return S
@@ -142,7 +142,7 @@ def p09():
 def p10():
     S = Scene()
     interieur(S, "#fff4e6", "#c9a27e", 600, papier="#ffe8cc")
-    S.add(fenetre(80, 140, 170, 150, "#ffc078", rideaux="#d9480f"))
+    S.add(fenetre(80, 140, 170, 150, "#ffc078", rideaux="#d9480f", vue="couchant", broderie="feuille"))
     S.add(raton(420, 770, 1.5, expr="pleure", bras="porte"))
     S.add(texte(560, 260, "Ffff… ffff…", 46, ROUGE, contour="#fff"))
     return S
@@ -151,7 +151,7 @@ def p10():
 def p11():
     S = Scene()
     interieur(S, "#fff4e6", "#c9a27e", 600, papier="#ffe8cc")
-    S.add(fenetre(80, 140, 170, 150, "#ffc078", rideaux="#d9480f"))
+    S.add(fenetre(80, 140, 170, 150, "#ffc078", rideaux="#d9480f", vue="couchant", broderie="feuille"))
     S.add(bertrand(250, 770, 1.3, expr="miam", bras="hanches", regard=(1, 0)))
     S.add(raton(560, 770, 1.3, expr="fache", bras="croises", regard=(-1, 0)))
     S.add(texte(250, 330, "Miam !", 46, ROUGE, contour="#fff"))
@@ -161,7 +161,7 @@ def p11():
 def p12():
     S = Scene()
     interieur(S, "#fff4e6", "#c9a27e", 600, papier="#ffe8cc")
-    S.add(fenetre(80, 140, 170, 150, "#ffc078", rideaux="#d9480f"))
+    S.add(fenetre(80, 140, 170, 150, "#ffc078", rideaux="#d9480f", vue="couchant", broderie="feuille"))
     S.add(bertrand(230, 770, 1.2, expr="timide", bras="calin", regard=(1, 0)))
     S.add(raton(560, 770, 1.35, expr="fache", bras="montre", regard=(-1, 0), flip=True))
     S.add(bulle(500, 130, 560, 150, "Tu m'as fait des compliments\npour que je me brûle\nà ta place !", 32, pointe=(560, 410)))

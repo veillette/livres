@@ -33,10 +33,19 @@ def epeire(x, y, s=1.0, rot=0, expr="sourire", regard=(0, 0), fil=False, soie=Fa
     for sgn in (-1, 1):
         for (kx, ky), (px, py) in [((44, -70), (66, -120)), ((58, -40), (104, -62)), ((58, -12), (104, 16)), ((44, 10), (70, 64))]:
             m.append(chemin(f"M {sgn * 12} -30 L {sgn * kx} {ky} L {sgn * px} {py}", stroke=CORPS2, sw=7))
+            for t in (0.28, 0.65):
+                m.append(trait(sgn * (kx + t * (px - kx)), ky + t * (py - ky),
+                               sgn * (kx + (t + 0.07) * (px - kx)), ky + (t + 0.07) * (py - ky),
+                               "#efb66b", 7))
             m.append(cercle(sgn * kx, ky, 4, "#e9c46a"))
     if soie:
         m.append(chemin("M 0 70 Q 6 120 -4 180", stroke=FIL, sw=3))
-    m.append(ellipse(0, 26, 42, 48, CORPS))
+    m.append(ellipse(0, 26, 42, 48, volume(CORPS)))
+    for cote in (-1, 1):
+        m.append(place(chemin("M 14 -8 Q 39 2 26 14 L 34 19 Q 38 30 27 34 L 31 40 Q 29 51 10 59",
+                              stroke="#713718", sw=3, opacity=0.7), flip=cote < 0))
+        for dx, dy in ((23, 9), (27, 26), (13, 49)):
+            m.append(ellipse(cote * dx, dy, 3.5, 2, "#ffcf86", rot=-25 * cote))
     m.append(chemin("M 0 0 L 0 56 M -18 22 L 18 22", stroke="#fff4e6", sw=6))
     for px, py in [(-16, 0), (16, 0), (-22, 42), (22, 42), (0, 64)]:
         m.append(cercle(px, py, 4, "#fff4e6"))
@@ -57,6 +66,11 @@ def toile_(cx, cy, R=260, etape=3, rosee=False, nb=16, graine=1, cadre=None, cou
     angles = [math.radians(k * 360 / nb + r.uniform(-4, 4)) for k in range(nb)]
     bords = [R * r.uniform(0.9, 1.05) for _ in angles]
     pts = [(cx + math.cos(a) * b, cy + math.sin(a) * b) for a, b in zip(angles, bords)]
+    # Un fin liseré bleuté détache les fils blancs du ciel pastel.
+    if etape >= 1 and couleur == FIL:
+        rayons = " ".join(f"M {n(cx)} {n(cy)} L {n(px)} {n(py)}" for px, py in pts)
+        m.append(chemin(rayons, stroke="#568ca8", sw=5, opacity=0.32))
+        m.append(poly(pts, "none", stroke="#568ca8", stroke_width=5, opacity=0.32))
     if etape >= 1:
         m.append(poly(pts, "none", stroke=couleur, stroke_width=3, opacity=0.9))
         for px, py in pts:
@@ -69,7 +83,10 @@ def toile_(cx, cy, R=260, etape=3, rosee=False, nb=16, graine=1, cadre=None, cou
             t = 0.18 + 0.78 * (1 - k / (tours * nb))
             a = angles[i]
             spirale.append((cx + math.cos(a) * bords[i] * t, cy + math.sin(a) * bords[i] * t))
-        m.append(chemin("M " + " L ".join(f"{n(px)} {n(py)}" for px, py in spirale), stroke=couleur, sw=1.8, opacity=0.9))
+        trace = "M " + " L ".join(f"{n(px)} {n(py)}" for px, py in spirale)
+        if couleur == FIL:
+            m.append(chemin(trace, stroke="#568ca8", sw=3.5, opacity=0.32))
+        m.append(chemin(trace, stroke=couleur, sw=1.8, opacity=0.9))
         if rosee:
             for k in range(0, len(spirale), 3):
                 px, py = spirale[k]
@@ -90,6 +107,11 @@ def jardin_toile(S, nuit_=False, matin=False):
     S.add(rect(0, 680, 800, 120, "#8ce99a"))
     herbes(S, 690, 790, 18, 2, "#40c057", 0.9)
     S.add(rect(40, 0, 40, 800, "#8d5524"), rect(720, 0, 40, 800, "#8d5524"))
+    for x in (40, 720):
+        S.add(rect(x, 0, 7, 800, "#5c321f", opacity=0.55))
+        for y in (48, 283, 552, 766):
+            S.add(place(chemin("M 14 -64 Q 21 -24 14 -9 T 16 76 M 30 -50 Q 24 -30 31 -8 T 28 54",
+                               stroke="#c48a51", sw=3, opacity=0.65), x, y))
     S.add(branche_(60, 120, 400, 90, 14), branche_(740, 140, 420, 100, 14))
 
 

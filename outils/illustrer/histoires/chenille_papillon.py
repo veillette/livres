@@ -40,7 +40,7 @@ def chenille(x, y, s=1.0, flip=False, rot=0, expr="sourire", regard=(1, 0), boss
         if k >= 1:
             m.append(trait(px, py + 12, px, py + r + 2, "#2f9e44" if not bebe else ENCRE, 7))
     for k, (px, py) in enumerate(pts[:-1]):
-        m.append(cercle(px, py, r, c))
+        m.append(cercle(px, py, r, volume(c, 0.22, 0.74)))
     for k, (px, py) in enumerate(pts[:-1]):
         if bebe:
             if k == 4 or k == 5:
@@ -64,7 +64,7 @@ def chenille(x, y, s=1.0, flip=False, rot=0, expr="sourire", regard=(1, 0), boss
 def _aile(forme, bord, points, extra=()):
     """Aile jaune bordée de noir : `bord` = chemin du bord extérieur."""
     cid = uid("w")
-    m = [el("clipPath", chemin(forme, "#000"), id=cid), chemin(forme, JAUNE)]
+    m = [el("clipPath", chemin(forme, "#000"), id=cid), chemin(forme, volume(JAUNE, 0.32, 0.86))]
     m.append(g([chemin(bord, stroke=NOIR, sw=34)] + list(extra), clip_path=f"url(#{cid})"))
     for px, py, c in points:
         m.append(cercle(px, py, 4.5, c))
@@ -84,10 +84,13 @@ def machaon(x, y, s=1.0, rot=0, expr="sourire", regard=(0, 0), ailes=1.0, fripe=
     m = []
     def ailes_():
         veines = [chemin(f"M 8 0 L {px} {py}", stroke=NOIR, sw=3, opacity=0.7) for px, py in [(70, -84), (96, -60), (104, -30)]]
+        veines.append(chemin("M 39 -67 l 15 23 -27 -9 M 62 -83 l 13 23 -27 -10 M 86 -94 l 7 21 -22 -11", NOIR))
+        veines.append(chemin("M 70 -84 L 84 -49 L 94 -27 L 92 -6 M 8 0 L 94 -8", stroke=NOIR, sw=2))
         avant = _aile(AVANT, AVANT_BORD, [(122, -84, JAUNE), (122, -60, JAUNE), (114, -34, JAUNE)],
                       veines + [chemin("M 10 -10 C 30 -50 60 -80 110 -96", stroke=NOIR, sw=10)])
         arriere = _aile(ARRIERE, ARRIERE_BORD, [(94, 44, "#4dabf7"), (82, 60, "#4dabf7"), (64, 66, "#4dabf7")],
-                        [chemin("M 8 6 L 90 40", stroke=NOIR, sw=3, opacity=0.6)])
+                        [chemin("M 8 6 L 90 40 M 8 6 Q 45 34 68 61 M 8 6 Q 30 40 42 53", stroke=NOIR, sw=3, opacity=0.6)])
+        arriere.append(cercle(24, 46, 11, NOIR))
         arriere.append(cercle(24, 46, 9, "#fa5252"))
         arriere.insert(0, chemin("M 74 70 L 80 112", stroke=NOIR, sw=8))
         return avant, arriere
@@ -123,7 +126,8 @@ def machaon_profil(x, y, s=1.0, flip=False, trompe=False):
     m += _aile(av, "M 34 -204 C 60 -160 54 -80 16 -34",
                [(46, -170, JAUNE), (50, -130, JAUNE), (44, -90, JAUNE)],
                [chemin(f"M 0 -36 L {px} {py}", stroke=NOIR, sw=3, opacity=0.6) for px, py in [(10, -170), (30, -140), (36, -100)]]
-               + [chemin("M -12 -60 C -16 -120 0 -170 30 -200", stroke=NOIR, sw=8)])
+               + [chemin("M -8 -103 l 21 -11 -18 -6 M 0 -137 l 22 -10 -15 -6 M 15 -170 l 15 -7 -9 -5", NOIR),
+                  chemin("M -12 -60 C -16 -120 0 -170 30 -200", stroke=NOIR, sw=8)])
     m.append(ellipse(4, -26, 36, 9, NOIR, rot=-6))
     m.append(cercle(42, -32, 11, NOIR))
     m.append(cercle(46, -35, 4.5, "#fff") + cercle(47, -35, 2.6, NOIR))

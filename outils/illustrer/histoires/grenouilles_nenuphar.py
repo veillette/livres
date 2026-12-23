@@ -60,16 +60,17 @@ def mare(S, page, soleil_=True):
         S.add(soleil(660, 100 + page * 32, 52, "#ffd43b" if page < 7 else "#ff922b"))
     collines(S, 470, "#69db7c", graine=3)
     S.add(rect(0, 470, 800, 330, "#339af0"))
+    reflets_eau(S, 0, 480, 800, 306, page)
     for k in range(6):
         S.add(chemin(f"M {60 + k * 130} {520 + (k % 2) * 40} q 25 -12 50 0", stroke="#74c0fc", sw=5))
     S.add(g([herbe(30 + k * 40, 480, 1.3, "#2f9e44") for k in range(4)]), g([herbe(650 + k * 40, 480, 1.3, "#2f9e44") for k in range(4)]))
-    S.add(nenuphar(700, 520, 0.9, "#ffc9de"))
+    S.add(nenuphar(700, 520, 0.9, "#ffc9de", detail=True))
 
 
 def scene_n(nb, penche=0):
     S = Scene()
     mare(S, nb)
-    m = [nenuphar(400, 650, 4.2)]
+    m = [nenuphar(400, 650, 4.2, detail=True)]
     for k in range(1, nb + 1):
         m.append(grenouille(k, 0.62 if k != nb else 0.72))
     if penche:
@@ -84,7 +85,7 @@ def scene_n(nb, penche=0):
 def couverture():
     S = Scene()
     mare(S, 5)
-    S.add(nenuphar(400, 650, 4.2))
+    S.add(nenuphar(400, 650, 4.2, detail=True))
     for k in range(1, 11):
         S.add(grenouille(k, 0.62, expr="rire"))
     S.cachette(70, 350, "air")
@@ -93,7 +94,7 @@ def couverture():
 
 def vignette():
     S = Scene(400, 270)
-    S.add(nenuphar(200, 250, 2.0, "#ffc9de"))
+    S.add(nenuphar(200, 250, 2.0, "#ffc9de", detail=True))
     S.add(perso("grenouille", 200, 252, 0.85, expr="rire", bras="haut"))
     return S
 
@@ -115,7 +116,7 @@ def p(nb):
 def p11():
     S = Scene()
     mare(S, 10)
-    S.add(nenuphar(400, 690, 4.2))
+    S.add(nenuphar(400, 690, 4.2, detail=True))
     S.add(rect(0, 690, 800, 110, "#339af0", opacity=0.6))
     r = random.Random(11)
     for k in range(1, 11):
@@ -139,7 +140,7 @@ def p12():
     S.add(ellipse(640, 640, 90, 14, "#fff3bf", opacity=0.4))
     for k in range(10):
         S.add(perso("grenouille", 70 + k * 73, 560 - (k % 2) * 20, 0.38, expr="dort"))
-    S.add(nenuphar(400, 700, 3.2, "#ffc9de"))
+    S.add(nenuphar(400, 700, 3.2, "#ffc9de", detail=True))
     S.add(zzz(560, 380, 1.1, "#fff3bf"))
     S.cachette(70, 660, "air")
     return S

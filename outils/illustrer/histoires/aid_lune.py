@@ -135,7 +135,7 @@ def p01():
     """Plan moyen : pendant le ramadan, au soleil couchant, Yasmine met les dattes sur la table."""
     S = Scene()
     salon(S, soir=True)
-    S.add(table(400, 790, 540, 150, "#c68642", nappe="#fff4e6"))
+    S.add(table(400, 790, 540, 150, "#c68642", nappe="#fff4e6", motif="etoile"))
     S.add(plat_dattes(330, 622, 0.9), verre_eau(460, 628, 0.9), verre_eau(520, 628, 0.9))
     S.add(yasmine(160, 790, 1.25, expr="content", bras="donne", regard=(1, 0.3), objet=datte(96, -100, 1.2)))
     S.add(personne(660, 790, 1.35, expr="content", bras="mains_jointes", regard=(-1, 0), **FRERE))
@@ -148,7 +148,7 @@ def p02():
     """Gros plan : au coucher du soleil, Karim rompt le jeûne avec une datte et un verre d'eau."""
     S = Scene()
     salon(S, soir=True)
-    S.add(table(400, 790, 600, 150, "#c68642", nappe="#fff4e6"))
+    S.add(table(400, 790, 600, 150, "#c68642", nappe="#fff4e6", motif="etoile"))
     S.add(personne(420, 900, 1.9, expr="miam", bras="donne", regard=(0.4, 0.2), objet=datte(*ancre(96, -100, "donne", "ado"), 1.4), **FRERE))
     S.add(plat_dattes(250, 620, 1.0), verre_eau(580, 630, 1.1))
     S.camera(1.25, 420, 520)
@@ -204,7 +204,7 @@ def p05():
     """Plan moyen : la veille, Jedda dessine du henné sur la main de Yasmine."""
     S = Scene()
     salon(S, nuit_=True)
-    S.add(lampe(700, 610, 0.8))
+    S.add(lampe(700, 610, 0.8, motif="etoile"))
     S.add(personne(230, 790, 1.4, expr="concentre", bras="tend", regard=(1, 0.4), **JEDDA))
     S.add(yasmine(500, 790, 1.3, expr="content", bras="tend", flip=True, regard=(-1, 0.3)))
     S.add(mains_henne(380, 600, 0.9))
@@ -274,7 +274,7 @@ def p09():
     """Gros plan : le plateau de douceurs : cornes de gazelle, baklavas et dattes."""
     S = Scene()
     salon(S)
-    S.add(table(400, 790, 600, 150, "#c68642", nappe="#d3f9d8"))
+    S.add(table(400, 790, 600, 150, "#c68642", nappe="#d3f9d8", motif="etoile"))
     S.add(ellipse(400, 620, 220, 44, volume("#dee2e6", 0.5, 0.75)))
     for k in range(5):
         S.add(corne_gazelle(260 + k * 30, 610 - (k % 2) * 10, 1.0, rot=(k % 2) * 180))

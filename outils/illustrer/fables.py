@@ -234,7 +234,7 @@ def chene(x, y, s=1.0, expr="fier", regard=(0, 0), penche=0, tombe=False, feuill
     return place(m, x, y, s, rot=penche)
 
 
-def roseau(x, y, s=1.0, expr="sourire", penche=0, regard=(0, 0), h=260, visage_=True):
+def roseau(x, y, s=1.0, expr="sourire", penche=0, regard=(0, 0), h=260, visage_=True, detail=False):
     """Roseau souple avec une tête de massette ; (x, y) = au pied.
 
     penche : inclinaison en degrés (0 = tout droit, 90 = couché vers la droite,
@@ -248,6 +248,14 @@ def roseau(x, y, s=1.0, expr="sourire", penche=0, regard=(0, 0), h=260, visage_=
          chemin(f"M 6 0 Q 34 {-h * 0.25} 46 {-h * 0.5}", stroke="#74b816", sw=7),
          chemin(f"M 0 0 Q {cx} {n(cy)} {n(ex)} {n(ey)}", stroke="#5c940d", sw=10)]
     tete = [rect(-30, -130, 60, 130, "#8d5524", rx=30), trait(0, -130, 0, -160, "#5c940d", 5)]
+    if detail:
+        m.append(chemin(f"M -6 0 Q -18 {-h*0.38} -44 {-h*0.55} Q -37 {-h*0.28} -6 0 "
+                        f"M 6 0 Q 17 {-h*0.3} 46 {-h*0.5} Q 39 {-h*0.22} 6 0", "#8ac848"))
+        tete.append(chemin("M -18 -37 Q -25 -96 -15 -113 M 19 -103 V -90",
+                           stroke="#d9a564", sw=4, opacity=0.65))
+        for i in range(12):
+            tete.append(ellipse(-15 + i % 4 * 10, (-115 if i < 4 else -35 + (i // 4) * 9),
+                                2.5, 4, "#603918", rot=25, opacity=0.68))
     if visage_:
         tete.append(visage(0, -74, 0.62, expr, regard, joues=True))
     m.append(place(tete, ex, ey, 1.0, rot=rot))

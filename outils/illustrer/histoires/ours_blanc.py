@@ -29,7 +29,12 @@ def ours_blanc(x, y, s=1.0, flip=False, expr="sourire", regard=(1, 0), nage=Fals
     flaire : museau levé ; couche : allongé à plat ventre."""
     ys, bs, ss = EXPRESSIONS[expr]
     m = [ellipse(0, 0, 190, 18, "#1864ab", opacity=0.12)]
-    if not couche:
+    if nage:
+        # Les pattes arrière suivent le corps, une patte avant se tend.
+        m += [trait(-86, -164, -204, -140, OMBRE_O, 44),
+              trait(65, -155, 186, -114, OMBRE_O, 48),
+              ellipse(190, -111, 36, 18, OMBRE_O, rot=12)]
+    elif not couche:
         for px in (-80, 60):
             m.append(rect(px - 26, -130, 52, 130, OMBRE_O, rx=20))
             m.append(ellipse(px + 6, -6, 34, 10, "#ced4da"))
@@ -37,11 +42,18 @@ def ours_blanc(x, y, s=1.0, flip=False, expr="sourire", regard=(1, 0), nage=Fals
     if couche:
         corps = "M -150 -70 Q -150 -150 -40 -150 Q 60 -156 110 -110 Q 130 -60 110 -10 Q 0 4 -120 -6 Q -156 -20 -150 -70 Z"
     m.append(chemin(corps, BLANC_O))
+    m.append(pelage(chemin(corps, "#000"), BLANC_O, -10, -78 if couche else -179, 141, 84, 130, long=10, sw=1.9))
     m.append(ellipse(-140, -170 if not couche else -70, 14, 12, BLANC_O))
-    if not couche:
+    if nage:
+        m += [trait(-94, -146, -212, -101, BLANC_O, 46),
+              trait(85, -151, 22, -52, BLANC_O, 52),
+              ellipse(9, -49, 39, 18, BLANC_O, rot=-24)]
+    elif not couche:
         for px in (-110, 90):
             m.append(rect(px - 28, -140, 56, 140, BLANC_O, rx=22))
             m.append(ellipse(px + 8, -6, 36, 10, OMBRE_O))
+            for dx in (14, 24, 33):
+                m.append(trait(px + dx, -10, px + dx + 3, -3, "#ad946f", 2.5))
     else:
         m.append(ellipse(140, -10, 50, 14, BLANC_O))
     # tête
@@ -53,6 +65,9 @@ def ours_blanc(x, y, s=1.0, flip=False, expr="sourire", regard=(1, 0), nage=Fals
     m.append(ellipse(hx, hy, 46, 36, BLANC_O))
     m.append(ellipse(hx + 34, hy + 8, 30, 22, BLANC_O))
     m.append(ellipse(hx + 60, hy + 2, 10, 8, ENCRE))
+    m.append(ellipse(hx + 58, hy, 3, 1.6, "#fff", opacity=0.75))
+    for dx, dy in ((33, 5), (41, 7), (35, 12)):
+        m.append(cercle(hx + dx, hy + dy, 1.6, "#997d59"))
     m.append(oeil(hx + 10, hy - 10, ys, regard, taille=0.8))
     m.append(joue(hx + 26, hy + 14, 0.7))
     m.append(place(bouche(0, 0, bs, 0.6), hx + 46, hy + 18))
@@ -96,6 +111,9 @@ def taniere(S, y=330, nuit_=True):
     else:
         ciel(S, "#a5d8ff", "#e7f5ff")
     S.add(chemin(f"M 0 {y} Q 200 {y - 60} 420 {y - 40} T 800 {y} L 800 800 L 0 800 Z", "#e7f5ff"))
+    for niveau in (380, 413, 453):
+        S.add(chemin(f"M 0 {niveau} Q 225 {niveau - 70} 400 {niveau - 30} T 800 {niveau - 5}",
+                     stroke="#c7e6f9", sw=6, opacity=0.8))
     S.add(ellipse(420, 560, 260, 160, "#d0ebff"))
     S.add(ellipse(420, 580, 240, 140, "#a5d8ff", opacity=0.35))
     S.add(chemin(f"M 640 520 Q 720 460 760 {y - 4}", stroke="#d0ebff", sw=70))
@@ -156,11 +174,14 @@ def p03():
     S.add(rect(0, 0, 800, 400, S.degrade(["#a5d8ff", "#e7f5ff"])))
     S.add(rect(0, 400, 800, 400, S.degrade(["#339af0", "#1864ab"])))
     S.add(poly([(0, 380), (180, 380), (220, 410), (0, 410)], BLANC_O), poly([(620, 390), (800, 380), (800, 412), (600, 412)], BLANC_O))
-    S.add(ours_blanc(400, 600, 1.1, expr="rire"))
+    lumiere_sous_eau(S, 410, 390)
+    S.add(ours_blanc(380, 590, 1.1, expr="rire", nage=True))
     S.add(rect(0, 410, 800, 390, "#1864ab", opacity=0.55))
     S.add(chemin("M 0 410 q 25 -10 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0",
                  stroke="#d0ebff", sw=6))
     S.add(g([cercle(250 + k * 30, 420, 8, "#ffffff", opacity=0.8) for k in range(4)]))
+    for x, y in ((110, 486), (145, 526), (340, 562)):
+        S.add(chemin(f"M {x} {y} q 31 8 52 -6", stroke="#91cff5", sw=4, opacity=0.8))
     S.cachette(70, 670, "poisson")
     return S
 

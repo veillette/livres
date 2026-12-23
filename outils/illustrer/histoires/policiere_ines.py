@@ -41,7 +41,13 @@ def voiture_police(x, y, s=1.0, flip=False):
          texte(0, -120, "POLICE", 30, "#1c7ed6"),
          gyrophare(10, -200, 1.0, "#4dabf7"),
          rect(214, -96, 24, 16, "#fff3bf", rx=4), rect(-240, -64, 480, 16, "#495057", rx=6),
-         roue(-140, -44, 40), roue(140, -44, 40)]
+         roue_boulonnee(-140, -44, 40), roue_boulonnee(140, -44, 40)]
+    for dx in (-77, 75):
+        m.append(rect(dx - 12, -132, 24, 7, "#495057", rx=3))
+        m.append(trait(dx + 8, -147, dx + 31, -182, "#fff", 7, opacity=0.55))
+    for dx in range(-72, 73, 24):
+        m.append(rect(dx, -106, 12, 12, "#fff"))
+        m.append(rect(dx + 12, -94, 12, 12, "#fff"))
     return place(m, x, y, s, flip=flip)
 
 
@@ -51,7 +57,9 @@ def feu(x, y, s=1.0, allume=None, panne=False):
     m = [rect(-8, -200, 16, 200, "#495057"), rect(-40, -340, 80, 160, "#343a40", rx=14)]
     for k, (nom, c) in enumerate(couleurs):
         on = (nom == allume) and not panne
-        m.append(cercle(0, -310 + k * 50, 20, c if on else "#495057"))
+        cy = -310 + k * 50
+        m.append(cercle(0, cy, 20, volume(c if on else "#495057"), stroke="#212529", stroke_width=3))
+        m.append(chemin(f"M -23 {cy} a 23 23 0 0 1 46 0", stroke="#141b22", sw=5))
     if panne:
         m.append(texte(64, -260, "?", 60, "#fa5252"))
     return place(m, x, y, s)
@@ -70,6 +78,10 @@ def etal(x, y, c="#fa5252", contenu="pommes"):
     m.append(chemin(f"M {x - 130} {y - 300} " + " ".join(f"q 21 22 43 0" for _ in range(6)), "#fff"))
     m.append(rect(x - 130, y - 140, 260, 130, "#c68642", rx=6))
     m.append(rect(x - 140, y - 160, 280, 26, "#a0693a", rx=6))
+    for dy in (-105, -74, -43):
+        m.append(trait(x - 128, y + dy, x + 128, y + dy, "#9e622e", 3))
+        for dx in (-112, 112):
+            m.append(cercle(x + dx, y + dy - 13, 3, "#774929"))
     for k in range(7):
         xx = x - 105 + k * 35
         if contenu == "pommes":
@@ -85,6 +97,9 @@ def commissariat(S):
     S.add(rect(290, 190, 220, 60, "#fff", rx=8), texte(400, 236, "POLICE", 44, "#1c7ed6"))
     for x in (110, 560):
         S.add(rect(x, 300, 130, 110, "#a5d8ff", stroke="#fff", stroke_width=6))
+        S.add(trait(x + 65, 300, x + 65, 410, "#fff", 6),
+              rect(x - 9, 410, 148, 12, "#97a8ce", rx=3),
+              chemin(f"M {x + 12} 374 l 38 -60 M {x + 74} 396 l 44 -72", stroke="#fff", sw=8, opacity=0.5))
     S.add(porte(400, 600, 150, 260, "#1c7ed6"))
     S.add(rect(0, 600, 800, 200, "#ced4da"))
 

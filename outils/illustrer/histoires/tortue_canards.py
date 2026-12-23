@@ -10,7 +10,7 @@ CANARD2 = dict(couleur="#ffe8cc")
 def canard_(x, y, s=1.0, n_=0, **k):
     k.setdefault("nage", False)
     k.setdefault("regard", (1, 0))
-    return canard(x, y, s, **{**(CANARD1 if n_ == 0 else CANARD2), **k})
+    return canard(x, y, s, detail=True, **{**(CANARD1 if n_ == 0 else CANARD2), **k})
 
 
 def voyage(x, y, s=1.0, tortue_expr="concentre", canards_expr="rire", bouche_ouverte=False):
@@ -20,8 +20,8 @@ def voyage(x, y, s=1.0, tortue_expr="concentre", canards_expr="rire", bouche_ouv
     m = []
     by = -50  # hauteur de la bouche de la tortue
     # le bout du bec d'un canard est à (114, -103) de ses pattes (échelle 1.1)
-    m.append(canard(-254, by + 103, 1.1, nage=False, ailes="haut", expr=canards_expr, **CANARD1))
-    m.append(canard(364, by + 103, 1.1, nage=False, ailes="haut", expr=canards_expr, flip=True, **CANARD2))
+    m.append(canard(-254, by + 103, 1.1, nage=False, ailes="haut", expr=canards_expr, detail=True, **CANARD1))
+    m.append(canard(364, by + 103, 1.1, nage=False, ailes="haut", expr=canards_expr, flip=True, detail=True, **CANARD2))
     if not bouche_ouverte:
         m.append(baton(-140, by, 250, by, ep=10))
     m.append(tortue(0, 0, 1.0, expr=tortue_expr))
@@ -35,7 +35,10 @@ def etang_(S, soleil_=True):
     collines(S, 560, "#b2f2bb", graine=51)
     sol(S, 580, "#8ce99a")
     S.add(ellipse(560, 700, 320, 90, "#4dabf7"))
-    S.add(nenuphar(470, 700, 0.8), nenuphar(640, 720, 0.7))
+    reflets_eau(S, 320, 647, 480, 105, 61)
+    for x, y in ((308, 656), (411, 623), (717, 629), (754, 640)):
+        S.add(herbe(x, y, 0.78, "#29995f"))
+    S.add(nenuphar(470, 700, 0.8, detail=True), nenuphar(640, 720, 0.7, detail=True))
     S.add(herbe(90, 640, 1.2), fleur(140, 680, 0.8, "#ff8787"))
 
 
@@ -52,6 +55,8 @@ def vue_du_ciel(S):
         for j in range(4):
             S.add(poly([(i * 150 - 40 + rr.uniform(-10, 10), 420 + j * 100), (i * 150 + 120, 410 + j * 100), (i * 150 + 130, 520 + j * 100), (i * 150 - 30, 520 + j * 100)], rr.choice(couleurs)))
     S.add(chemin("M 0 560 Q 200 500 400 600 T 800 540", stroke="#4dabf7", sw=26))
+    S.add(chemin("M 0 560 Q 200 500 400 600 T 800 540", stroke="#a5e8ff", sw=4,
+                 stroke_dasharray="35 18 9 22"))
     for tx, ty in [(80, 460), (300, 700), (520, 480), (700, 720), (620, 440)]:
         S.add(cercle(tx, ty, 22, "#2f9e44"), cercle(tx + 20, ty + 8, 18, "#37b24d"))
     S.add(rect(0, 400, 800, 20, "#fff", opacity=0.4))
@@ -101,8 +106,8 @@ def p03():
     S = Scene()
     etang_(S)
     S.add(tortue(180, 690, 1.2, expr="surpris", regard=(1, -1)))
-    S.add(canard(470, 700, 1.3, expr="rire", **CANARD1))
-    S.add(canard(640, 720, 1.2, expr="content", flip=True, **CANARD2))
+    S.add(canard(470, 700, 1.3, expr="rire", detail=True, **CANARD1))
+    S.add(canard(640, 720, 1.2, expr="content", flip=True, detail=True, **CANARD2))
     S.add(bulle(520, 160, 440, 110, "Nous partons voir\nle vaste monde !", 34, pointe=(520, 520)))
     S.cachette(740, 330, "air")
     return S
@@ -112,8 +117,8 @@ def p04():
     S = Scene()
     etang_(S)
     S.add(tortue(240, 700, 1.5, expr="inquiet", regard=(1, -1)))
-    S.add(canard(560, 710, 1.1, expr="surpris", flip=True, **CANARD1))
-    S.add(canard(700, 730, 1.0, expr="surpris", flip=True, **CANARD2))
+    S.add(canard(560, 710, 1.1, expr="surpris", flip=True, detail=True, **CANARD1))
+    S.add(canard(700, 730, 1.0, expr="surpris", flip=True, detail=True, **CANARD2))
     S.add(bulle(330, 150, 460, 110, "Emmenez-moi !\nMais je ne sais pas voler…", 32, pointe=(380, 520)))
     S.cachette(740, 330, "air")
     return S
@@ -202,8 +207,8 @@ def p13():
     ciel_haut(S)
     S.add(place(tortue(0, 0, 1.4, expr="oups"), 400, 480, rot=150))
     S.add(mouvement(400, 250, 1.4, rot=90))
-    S.add(canard(170, 190, 0.8, nage=False, ailes="haut", expr="surpris", **CANARD1))
-    S.add(canard(620, 170, 0.8, nage=False, ailes="haut", expr="surpris", flip=True, **CANARD2))
+    S.add(canard(170, 190, 0.8, nage=False, ailes="haut", expr="surpris", detail=True, **CANARD1))
+    S.add(canard(620, 170, 0.8, nage=False, ailes="haut", expr="surpris", flip=True, detail=True, **CANARD2))
     S.cachette(70, 620, "air")
     return S
 
@@ -227,8 +232,8 @@ def p15():
     etang_(S)
     S.add(meule_foin(700, 620, 0.6))
     S.add(tortue(250, 720, 1.4, expr="timide"))
-    S.add(canard(510, 700, 1.0, expr="rire", flip=True, **CANARD1))
-    S.add(canard(650, 730, 0.9, expr="content", flip=True, **CANARD2))
+    S.add(canard(510, 700, 1.0, expr="rire", flip=True, detail=True, **CANARD1))
+    S.add(canard(650, 730, 0.9, expr="content", flip=True, detail=True, **CANARD2))
     S.add(bulle(420, 150, 460, 110, "Parfois, il vaut mieux\nse taire !", 34, pointe=(520, 540)))
     return S
 

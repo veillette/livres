@@ -138,7 +138,7 @@ def paysage_neige(S, graine=1):
     ciel(S, "#a5d8ff", "#f8f9fa")
     S.add(rect(0, 600, 800, 200, "#f8f9fa"))
     for x in (90, 690):
-        S.add(sapin(x, 640, 1.0, neige=True))
+        S.add(sapin(x, 640, 1.0, neige=True, detail=True))
     flocons(S, 30, graine, zone=(0, 0, 800, 600))
 
 
@@ -173,7 +173,7 @@ def p01():
 def p02():
     S = Scene()
     interieur(S, "#fff4e6", "#e8c39e", y=640)
-    dehors = g([rect(80, 80, 640, 470, "#e7f5ff"), rect(80, 470, 640, 80, "#f8f9fa"), sapin(170, 520, 0.8, neige=True),
+    dehors = g([rect(80, 80, 640, 470, "#e7f5ff"), rect(80, 470, 640, 80, "#f8f9fa"), sapin(170, 520, 0.8, neige=True, detail=True),
                 mangeoire(500, 80, 1.2),
                 cardinal(440, 278, 0.9, expr="miam"), cardinal(590, 278, 0.85, "femelle", flip=True, regard=(1, 0))])
     S.add(fenetre(80, 80, 640, 470, "#e7f5ff", "#ffffff", contenu=dehors))
@@ -200,7 +200,7 @@ def p03():
 def p04():
     S = Scene()
     ciel(S, "#a5d8ff", "#fff0f6")
-    S.add(arbre(120, 760, 1.6, "#ffc9c9", "#fcc2d7", "#7c4a1e"))
+    S.add(arbre(120, 760, 1.6, "#ffc9c9", "#fcc2d7", "#7c4a1e", fleurs=True))
     S.add(branche(-20, 560, 820, 530, 22, feuilles=("#8ce99a", "#69db7c")))
     S.add(cardinal(310, 548, 1.6, bec_ouvert=False, expr="content"))
     S.add(cardinal(490, 545, 1.6, "femelle", flip=True, bec_ouvert=True, expr="content"))
@@ -287,7 +287,7 @@ def p10():
     S = Scene()
     ciel(S, "#ffc078", "#fff4e6")
     S.add(rect(0, 640, 800, 160, "#e9c46a"))
-    S.add(arbre(650, 720, 1.6, "#ff922b", "#f76707", "#7c4a1e"), arbre(140, 700, 1.2, "#fcc419", "#fab005", "#7c4a1e"))
+    S.add(arbre(650, 720, 1.6, "#ff922b", "#f76707", "#7c4a1e", detail=True), arbre(140, 700, 1.2, "#fcc419", "#fab005", "#7c4a1e", detail=True))
     S.add(branche(-20, 480, 820, 460, 20, feuilles=("#ff922b", "#fab005", "#e8590c")))
     S.add(cardinal(240, 468, 1.4, "jeune", expr="content"))
     S.add(cardinal(420, 466, 1.4, "male", expr="fier"))

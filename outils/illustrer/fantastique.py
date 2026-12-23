@@ -1100,9 +1100,19 @@ def fontaine(x, y, s=1.0, pierre="#ced4da", eau_c="#74c0fc"):
     return place(m, x, y, s)
 
 
-def nenuphar(x, y, s=1.0, fleur_c=None):
+def nenuphar(x, y, s=1.0, fleur_c=None, detail=False):
     m = [chemin("M 0 0 L 79 -5 A 80 26 0 1 0 79 5 Z", "#40c057"),
          chemin("M 0 0 L 79 -5 M 0 0 L -60 -14 M 0 0 L -50 16", stroke="#2f9e44", sw=3)]
+    if detail:
+        m.insert(0, chemin("M 0 3 L 79 -2 A 80 26 0 1 0 79 8 Z", "#18794e"))
+        m += [chemin("M 0 0 Q -7 -12 -18 -22 M 0 0 Q 17 -10 43 -19 M 0 0 L -73 1 "
+                     "M 0 0 Q 11 14 8 23 M 0 0 Q 25 5 54 15 M -26 -6.1 l -5 -8 M 22 5.3 l 6 9",
+                     stroke="#278840", sw=1.5, opacity=0.68),
+              chemin("M -70 -7 Q -46 -25 10 -23 M 19 -23 Q 44 -21 58 -15",
+                     stroke="#cbf59a", sw=2, opacity=0.8)]
+        for a, b, taille in ((-42, 6, 3), (26, -5, 4), (36, -6, 1.8)):
+            m += [ellipse(a, b, taille * 1.4, taille, "#247c65", opacity=0.63),
+                  ellipse(a - 1, b - 1, taille, taille * 0.7, "#dcffef", opacity=0.9)]
     if fleur_c:
         for k in range(6):
             a = math.radians(-90 + k * 60)
@@ -1119,10 +1129,12 @@ def etang(S, y=520, couleur="#4dabf7", couleur2="#74c0fc"):
 
 # --- Fonds marins -----------------------------------------------------------
 
-def ocean(S, haut="#1c7ed6", bas="#0b4f8a", sable="#f4d58d", y_sable=660, rayons=True):
+def ocean(S, haut="#1c7ed6", bas="#0b4f8a", sable="#f4d58d", y_sable=660, rayons=True, detail=False):
     S._decor("eau")
     _cachettes_sol(S, y_sable, 20, nature="eau")
     S.add(rect(0, 0, S.w, S.h, S.degrade([haut, bas])))
+    if detail and rayons:
+        lumiere_sous_eau(S, 0, y_sable, 0.19)
     if rayons:
         # Faisceaux irréguliers qui s’estompent avec la profondeur.
         lumiere = lineaire([(0, "#e3faff", 0.19), (1, "#e3faff", 0)])
@@ -1135,9 +1147,11 @@ def ocean(S, haut="#1c7ed6", bas="#0b4f8a", sable="#f4d58d", y_sable=660, rayons
     S.add(chemin(f"M 0 {y_sable} Q 200 {y_sable - 30} 400 {y_sable} T 800 {y_sable - 10} L 800 800 L 0 800 Z", terrain(sable)))
     for k in range(18):
         S.add(cercle(30 + (k * 91) % 760, y_sable + 30 + (k * 47) % 110, 3, "#e8c170"))
+    if detail and y_sable < S.h - 44:
+        rides_sable(S, y_sable + 26, sable)
 
 
-def algue(x, y, s=1.0, couleur="#40c057", h=220, graine=1):
+def algue(x, y, s=1.0, couleur="#40c057", h=220, graine=1, detail=False):
     r = random.Random(graine)
     m = []
     for k in range(3):
@@ -1146,6 +1160,14 @@ def algue(x, y, s=1.0, couleur="#40c057", h=220, graine=1):
         tige = f"M {dx} 0 Q {dx - 30} {-hh * 0.25} {dx} {-hh * 0.5} Q {dx + 30} {-hh * 0.75} {dx} {-hh}"
         m.append(chemin(tige, stroke=couleur if k != 1 else _assombrir(couleur, 0.85), sw=14))
         m.append(chemin(tige, stroke=eclaircir(couleur, 0.55), sw=3, opacity=0.65, transform="translate(-3 0)"))
+        if detail and k != 1:
+            # Les attaches suivent les deux arcs quadratiques de la tige.
+            for t in (0.18, 0.38, 0.62, 0.82):
+                u = (2 * t) % 1
+                xx = dx + (-60 if t < 0.5 else 60) * u * (1 - u)
+                m.append(place([chemin("M 0 0 Q 3 -28 27 -31 Q 25 -6 0 0 Z", couleur),
+                                chemin("M 0 0 Q 10 -10 20 -23", stroke=eclaircir(couleur, 0.48), sw=2)],
+                               xx, -hh * t, min(1, hh / 190), flip=k == 0))
     return place(m, x, y, s)
 
 
@@ -1156,7 +1178,17 @@ def corail(x, y, s=1.0, couleur="#ff8787"):
     return place(m, x, y, s)
 
 
-def coquillage(x, y, s=1.0, couleur="#ffc9d6", rot=0):
+def coquillage(x, y, s=1.0, couleur="#ffc9d6", rot=0, detail=False):
+    if detail:
+        ombre = _assombrir(couleur, 0.65)
+        m = [chemin("M -11 0 Q -48 -19 -42 -37 Q -41 -46 -32 -46 Q -31 -57 -21 -56 "
+                    "Q -15 -66 -7 -61 Q 0 -69 7 -61 Q 15 -66 21 -56 Q 31 -57 32 -46 "
+                    "Q 41 -46 42 -37 Q 48 -19 11 0 Z", volume(couleur), stroke=ombre, sw=2)]
+        for dx, dy in ((-35, -36), (-25, -48), (-13, -54), (0, -58), (13, -54), (25, -48), (35, -36)):
+            m += [trait(dx * 0.2, -3, dx, dy, ombre, 3, opacity=0.65),
+                  trait(dx * 0.2 + 2, -7, dx + 2, dy, "#fff", 2, opacity=0.68)]
+        m.append(rect(-14, -5, 28, 10, cylindre(couleur), rx=4, stroke=ombre, stroke_width=2))
+        return place(m, x, y, s, rot=rot)
     m = [chemin("M -40 0 Q -50 -60 0 -64 Q 50 -60 40 0 Z", couleur)]
     for k in range(-2, 3):
         m.append(chemin(f"M {k * 5} -2 L {k * 16} -58", stroke=_assombrir(couleur, 0.85), sw=3))

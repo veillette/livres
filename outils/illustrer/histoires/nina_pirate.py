@@ -117,13 +117,27 @@ def bateau(x, y, s=1.0, flip=False, equipage=None, rot=0):
          rect(8, -470, 90, 54, "#343a40", rx=4),
          ellipse(52, -443, 28, 12, "#ced4da"), poly([(76, -443), (92, -456), (92, -430)], "#ced4da"),
          cercle(38, -446, 3, "#343a40")]
+    m += [chemin("M -22 -422 Q -144 -323 -22 -193 Z M 22 -417 Q 99 -347 22 -203 Z",
+                 stroke="#c6b9a2", sw=2.5, stroke_dasharray="6 7"),
+          chemin("M -83 -293 Q -51 -280 -15 -285 M 15 -284 Q 39 -279 61 -291",
+                 stroke="#d4c5ad", sw=3),
+          chemin("M -8 -420 L -233 -140 M 8 -411 L 229 -140", stroke="#8d683e", sw=4)]
+    for yy in range(-390, -180, 52):
+        m.append(rect(-17, yy, 34, 7, "#c69b64", rx=3))
     if equipage:
         m.append(equipage)
     m += [chemin("M -270 -130 L 270 -130 Q 250 -20 180 10 L -200 10 Q -260 -30 -270 -130 Z", "#8d5524"),
           rect(-270, -140, 540, 20, "#6d4424", rx=6),
           trait(-240, -80, 230, -80, "#6d4424", 4)]
+    m += [trait(-256, -118, 255, -118, "#de9d57", 5),
+          chemin("M -233 -38 H 215 M -210 -11 H 197 M -96 -78 V -40 M 99 -78 V -40",
+                 stroke="#673917", sw=3)]
+    for xx in range(-210, 211, 42):
+        m.append(cercle(xx, -131, 3, "#ffc77f"))
     for k in range(4):
         m.append(cercle(-150 + k * 100, -60, 14, "#ffe8cc", stroke="#6d4424", stroke_width=4))
+        m += [cercle(-150 + k * 100, -60, 10, "#42788c"),
+              ellipse(-153 + k * 100, -64, 5, 2, "#bef5ff", rot=-35)]
     m.append(texte(0, -94, "LA SARDINE", 28, "#fff3bf"))
     return place(m, x, y, s, flip=flip, rot=rot)
 
@@ -131,6 +145,7 @@ def bateau(x, y, s=1.0, flip=False, equipage=None, rot=0):
 def mer(S, y=520, ciel_haut="#74c0fc", ciel_bas="#e7f5ff", couleur="#1c7ed6", couleur2="#4dabf7"):
     ciel(S, ciel_haut, ciel_bas)
     eau(S, y, couleur, couleur2)
+    reflets_eau(S, 0, y + 8, 800, 780 - y, 11, 0.4)
 
 
 def ile(S, y=560, soir=False):

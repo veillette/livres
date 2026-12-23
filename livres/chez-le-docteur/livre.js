@@ -27,7 +27,7 @@ Bibliotheque.ajouter({
     },
     {
       image: "images/03-toise.svg",
-      description: "Lou se tient bien droite contre la toise graduée ; une balance est posée par terre ; le docteur montre la marque rouge au-dessus de sa tête.",
+      description: "Lou se tient bien droite contre la toise graduée en forme de girafe ; une balance est posée par terre ; le docteur montre la marque rouge au-dessus de sa tête.",
       texte: "D'abord, on se mesure et on se pèse. Lou se tient bien droite contre la toise.\n\n« Tu as grandi depuis l'hiver ! »",
     },
     {

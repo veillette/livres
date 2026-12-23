@@ -20,7 +20,7 @@ def pre(S, ciel_haut="#74c0fc", ciel_bas="#e7f5ff", chemin_=True, soleil_=(660, 
 
 
 def gros_chene(x=690, y=620, s=0.8):
-    return arbre(x, y, s, feuillage="#40c057", feuillage2="#2f9e44", tronc="#7c4a1e")
+    return arbre(x, y, s, feuillage="#40c057", feuillage2="#2f9e44", tronc="#7c4a1e", detail=True)
 
 
 def arrivee(x, y, s=1.0, coupee=False):
@@ -146,7 +146,7 @@ def p09():
 def p10():
     S = Scene()
     pre(S, chemin_=False, soleil_=(640, 150))
-    S.add(arbre(650, 640, 1.5))
+    S.add(arbre(650, 640, 1.5, detail=True))
     S.add(lievre(580, 720, 1.5, expr="dort", bras="bas", rot=-78))
     S.add(zzz(330, 480, 1.4))
     return S
@@ -155,7 +155,7 @@ def p10():
 def p11():
     S = Scene()
     pre(S, chemin_=True, soleil_=(640, 180))
-    S.add(arbre(300, 620, 1.3))
+    S.add(arbre(300, 620, 1.3, detail=True))
     S.add(lievre(390, 700, 1.2, expr="dort", rot=-78))
     S.add(zzz(200, 510, 1.0))
     S.add(tortue(580, 760, 1.4, expr="timide"))

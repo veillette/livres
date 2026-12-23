@@ -30,12 +30,22 @@ def piece(S):
 def fauteuil(x, y, couche=False, c="#1c7ed6"):
     """Fauteuil de dentiste vu de face ; couché, le dossier s'abaisse vers la gauche."""
     m = [rect(x - 60, y - 16, 120, 16, "#adb5bd", rx=6), rect(x - 14, y - 110, 28, 100, "#ced4da")]
+    m += [rect(x - 25, y - 77, 50, 61, cylindre("#98a7b5"), rx=6),
+          rect(x - 30, y - 80, 60, 12, "#617789", rx=4)]
     if couche:
         m += [rect(x - 200, y - 170, 400, 56, c, rx=24), rect(x - 250, y - 180, 70, 56, c, rx=24)]
     else:
         m += [rect(x - 110, y - 160, 220, 56, c, rx=24), rect(x - 100, y - 400, 200, 250, c, rx=30),
               rect(x - 60, y - 450, 120, 60, c, rx=24),
               rect(x - 140, y - 220, 40, 90, _assombrir(c, 0.85), rx=16), rect(x + 100, y - 220, 40, 90, _assombrir(c, 0.85), rx=16)]
+        m.append(rect(x - 78, y - 375, 156, 184, "none", stroke="#74c0fc", stroke_width=4, rx=28))
+        for cote in (-1, 1):
+            m.append(rect(x + 120 * cote - 20, y - 224, 40, 24, "#74c0fc", rx=10))
+    largeur = 182 if couche else 92
+    m.append(trait(x - largeur, y - 132, x + largeur, y - 132, "#74c0fc", 4))
+    m.append(rect(x + 20, y - 163, 68, 26, "#15548f", rx=12))
+    for k, couleur in enumerate(("#96f2d7", "#fff3bf", "#d0ebff")):
+        m.append(cercle(x + 34 + k * 20, y - 150, 6, couleur))
     return g(m)
 
 
@@ -47,17 +57,24 @@ def scialytique(x, y, bras_x=None, allumee=True):
         m.append(poly([(x - 60, y + 10), (x + 60, y + 10), (x + 120, y + 260), (x - 120, y + 260)], "#fff9db", opacity=0.5))
     m += [ellipse(x, y, 80, 34, "#e9ecef", stroke="#adb5bd", stroke_width=4),
           ellipse(x, y + 8, 60, 18, "#fff3bf" if allumee else "#dee2e6")]
+    m.append(cercle(bx, y - 80, 13, "#e9ecef", stroke="#868e96", stroke_width=5))
+    for dx in (-40, -20, 0, 20, 40):
+        m.append(cercle(x + dx, y + 8, 7, "#fff", stroke="#ffd866", stroke_width=2))
     return g(m)
 
 
 def miroir_dentaire(x, y, s=1.0, rot=0):
-    return place([rect(-3, 0, 6, 80, "#adb5bd", rx=3), cercle(0, -6, 11, "#e7f5ff", stroke="#868e96", stroke_width=3)],
+    return place([rect(-4, 0, 8, 80, cylindre("#8599aa"), rx=3), cercle(0, -6, 11, "#a5d8ff", stroke="#637584", stroke_width=3),
+                  trait(-6, -3, 3, -12, "#fff", 3)],
                  x, y, s, rot=rot)
 
 
 def brosse_dents(x, y, s=1.0, rot=0, c="#e64980"):
     """Brosse à dents horizontale, la tête à droite ; (x, y) = bout du manche."""
     m = [rect(0, -8, 150, 16, c, rx=8), rect(130, -14, 46, 10, "#fff", rx=3, stroke="#ced4da", stroke_width=1.5)]
+    m.append(rect(10, -6, 66, 12, "#fff", rx=6, opacity=0.3))
+    for dx in range(20, 73, 10):
+        m.append(trait(dx, -3, dx - 2, 3, "#fff", 2))
     for k in range(6):
         m.append(rect(134 + k * 7, -30, 4, 18, "#a5d8ff"))
     return place(m, x, y, s, rot=rot)
@@ -140,11 +157,24 @@ def vignette():
     return S
 
 
+def lavabo(S):
+    S.add(chemin("M 453 163 l 20 -20 M 450 210 l 73 -73 M 462 242 l 97 -97",
+                 stroke="#fff", sw=10, opacity=0.72))
+    S.add(rect(521, 505, 58, 111, cylindre("#e7edf4"), rx=6),
+          chemin("M 407 493 Q 420 556 550 556 Q 680 556 693 493 Z", "#dae5ee"),
+          rect(400, 470, 300, 40, "#f8f9fa", rx=14),
+          ellipse(550, 486, 113, 11, "#c4dbe7"),
+          chemin("M 583 473 v -33 q 0 -19 -20 -19 h -15 q -14 0 -14 20", stroke="#8397a9", sw=13),
+          trait(583, 459, 583, 434, "#cedbe4", 4))
+    for x, c in ((507, "#ef7272"), (622, "#4dabf7")):
+        S.add(rect(x - 9, 455, 18, 17, "#9aabba", rx=3), rect(x - 14, 450, 28, 8, c, rx=4))
+
+
 def p01():
     S = Scene()
     salle_de_bain(S)
     S.add(rect(420, 110, 260, 300, "#e7f5ff", rx=20, stroke="#adb5bd", stroke_width=10))
-    S.add(rect(400, 470, 300, 40, "#f8f9fa", rx=14), rect(520, 510, 60, 110, "#f1f3f5"))
+    lavabo(S)
     S.add(tasse(470, 470, 0.9, "#74c0fc"))
     S.add(timeo(330, 780, 1.6, expr="inquiet", bras="bouche", regard=(1, 0)))
     S.add(brosse_bouche(330, 780, 1.6))
@@ -177,11 +207,12 @@ def p03():
 def p04():
     S = Scene()
     piece(S)
-    S.add(scialytique(440, 170, bras_x=640))
+    S.add(scialytique(260, 284, bras_x=640))
+    S.lumiere(260, 305, 141, "#fff4ae", 0.42)
+    S.add(clara(430, 692, 1.7, masque=True, expr="sourire", bras="donne", flip=True, regard=(-1, 0.5)))
     S.add(fauteuil(400, 790, couche=True))
     S.add(timeo(380, 630, 1.25, expr="bouche_bee", bras="bas", rot=-90))
-    S.add(clara(610, 790, 1.7, masque=True, expr="sourire", bras="donne", flip=True, regard=(-1, 0.5)))
-    S.add(miroir_dentaire(610 - 84 * 1.7, 790 - 92 * 1.7, 1.2, rot=-70))
+    S.add(miroir_dentaire(238, 611, 1.15, rot=-139))
     S.cachette(490, 70, "air")
     return S
 
@@ -211,12 +242,14 @@ def p06():
 def p07():
     S = Scene()
     piece(S)
+    S.add(clara(430, 692, 1.7, masque=True, expr="content", bras="donne", flip=True, regard=(-1, 0.5)))
     S.add(fauteuil(400, 790, couche=True))
     S.add(timeo(380, 630, 1.25, expr="rire", bras="bas", rot=-90))
-    S.add(clara(640, 790, 1.6, masque=True, expr="content", bras="donne", flip=True, regard=(-1, 0.5)))
-    S.add(rect(640 - 84 * 1.6 - 70, 790 - 92 * 1.6 - 8, 80, 16, "#ced4da", rx=6))
-    for k in range(5):
-        S.add(goutte(330 + k * 22, 420 - (k % 2) * 20, 0.4, "#74c0fc"))
+    S.add(trait(298, 524, 245, 554, "#8197a8", 16),
+          chemin("M 246 554 L 222 568 L 226 590", stroke="#96aabd", sw=7),
+          trait(226, 594, 232, 621, "#74c0fc", 4))
+    for dx, dy in ((200, 548), (176, 510), (214, 487), (247, 505)):
+        S.add(goutte(dx, dy, 0.4, "#74c0fc"))
     S.add(texte(220, 300, "Pschitt !", 50, "#1c7ed6", contour="#fff", rot=-10))
     S.add(texte(600, 300, "Slurp !", 50, "#0ca678", contour="#fff", rot=8))
     S.cachette(490, 70, "air")
@@ -252,7 +285,7 @@ def p10():
     S = Scene()
     salle_de_bain(S)
     S.add(rect(380, 100, 320, 340, "#e7f5ff", rx=20, stroke="#adb5bd", stroke_width=10))
-    S.add(rect(400, 470, 280, 40, "#f8f9fa", rx=14))
+    lavabo(S)
     S.add(timeo(260, 790, 1.75, expr="rire", bras="tient", regard=(1, 0)))
     S.add(brosse_dents(260 + 68 * 1.75 - 20, 790 - 146 * 1.75 + 50, 1.1, rot=-80, c="#20c997"))
     S.add(bulle(540, 200, 360, 90, "Même pas peur !", 38))

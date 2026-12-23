@@ -22,17 +22,24 @@ def pomme_bossee(x, y, s=1, couleur="#eeb747", rot=0):
 def verger():
     S = Scene()
     paysage(S, 509, 578, herbe_="#bfc894", colline="#dfce9c", haut="#91bcd6", bas="#fff1cd", graine=28)
-    S.add(arbre(135, 563, 0.96, "#afae66", "#8f9d54", fruits="#d66c47"),
-          arbre(421, 533, 0.72, "#aab469", "#819b59", fruits="#b96558"),
-          arbre(694, 630, 1.45, "#bdba75", "#94a165", fruits="#d46a55"),
+    S.add(arbre(135, 563, 0.96, "#afae66", "#8f9d54", fruits="#d66c47", detail=True),
+          arbre(421, 533, 0.72, "#aab469", "#819b59", fruits="#b96558", detail=True),
+          arbre(694, 630, 1.45, "#bdba75", "#94a165", fruits="#d46a55", detail=True),
           chemin("M 79 800 Q 203 617 474 577 L 502 578 Q 265 649 248 800 Z", "#d3ba97"))
+    # Cailloux de plus en plus petits vers le fond du sentier.
+    for x, y, r in ((145, 755, 10), (171, 764, 5), (218, 701, 7), (285, 659, 5),
+                    (308, 637, 4), (381, 607, 3), (395, 603, 2)):
+        S.add(ellipse(x, y + 2, r + 1, r * 0.45, "#ae8c72"),
+              ellipse(x, y, r, r * 0.48, "#edd6af"))
     for x, y in ((104, 712), (682, 692), (596, 751), (176, 585)):
         S.add(feuille_sol(x, y))
     return S
 
 
 def feuille_sol(x, y):
-    return place(chemin("M -19 4 Q -9 -17 24 -9 Q 13 10 -19 4 Z", "#be7748"), x, y)
+    return place([chemin("M -19 4 Q -9 -17 24 -9 Q 13 10 -19 4 Z", "#be7748"),
+                  chemin("M -25 7 Q -9 0 16 -7 M -9 1 l 5 -7 M 0 -2 l 6 4", stroke="#884632", sw=1.7)],
+                 x, y, rot=x % 65 - 32)
 
 
 def panier(x, y, s=1, fruits=""):
@@ -111,7 +118,7 @@ def cuisine():
     S = Scene()
     piece(S, "cuisine", 567)
     S.add(fenetre(531, 142, 189, 174, "#accee1", rideaux="#b0a0ca",
-                  contenu=arbre(666, 322, 0.62, "#a9ad6c", "#959d54", fruits="#d76247")))
+                  contenu=arbre(666, 322, 0.62, "#a9ad6c", "#959d54", fruits="#d76247", detail=True)))
     return S
 
 

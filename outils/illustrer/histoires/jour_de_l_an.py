@@ -187,7 +187,7 @@ def salon(S, y=620, soir=False):
     """Le salon des grands-parents : boiseries, fenêtre sur la neige, guirlande."""
     piece(S, "manoir", y)
     dehors = g([rect(0, 0, 800, 800, "#1c2a52" if soir else "#d0ebff"), rect(0, 240, 800, 200, "#f1f3f5"),
-                sapin(560, 250, 0.32, neige=True), sapin(650, 260, 0.26, neige=True)])
+                sapin(560, 250, 0.32, neige=True, detail=True), sapin(650, 260, 0.26, neige=True, detail=True)])
     S.add(fenetre(500, 90, 200, 170, "#d0ebff", cadre="#fff", rideaux=ROUGE, contenu=dehors))
     S.add(guirlande_lumineuse(10, 36, 790, 36, creux=18, nb=14))
     if soir:
@@ -196,7 +196,7 @@ def salon(S, y=620, soir=False):
 
 def cuisine(S, y=620):
     piece(S, "cuisine", y)
-    dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 220, 800, 200, "#f8f9fa"), sapin(170, 230, 0.3, neige=True)])
+    dehors = g([rect(0, 0, 800, 800, "#d0ebff"), rect(0, 220, 800, 200, "#f8f9fa"), sapin(170, 230, 0.3, neige=True, detail=True)])
     S.add(fenetre(100, 90, 180, 150, "#d0ebff", cadre="#fff", rideaux="#7048e8", contenu=dehors))
 
 
@@ -207,7 +207,7 @@ def couverture():
     hiver(S, 640, graine=4, flocons_=30)
     S.add(maison_grands_parents(560, 640, 0.95, lumiere=True))
     S.add(guirlande_lumineuse(430, 470, 690, 470, creux=10, nb=8))
-    S.add(sapin(120, 650, 1.1, neige=True), sapin(240, 640, 0.75, neige=True))
+    S.add(sapin(120, 650, 1.1, neige=True, detail=True), sapin(240, 640, 0.75, neige=True, detail=True))
     S.add(bonhomme_neige(110, 770, 0.6))
     S.add(confettis(200, 260, 640, 520, 30, graine=3))
     S.add(grand_papa(600, 780, 1.1, expr="rire", bras="porte",
@@ -234,7 +234,7 @@ def p01():
     S.add(maison_grands_parents(560, 600, 0.9))
     for k in range(3):
         S.add(chemin(f"M {586 + k * 6} 300 q 18 -30 0 -60 q -18 -30 0 -60", stroke="#ced4da", sw=10 - k * 2, opacity=0.6))
-    S.add(sapin(90, 610, 1.0, neige=True), sapin(200, 600, 0.75, neige=True), sapin(760, 620, 0.9, neige=True))
+    S.add(sapin(90, 610, 1.0, neige=True, detail=True), sapin(200, 600, 0.75, neige=True, detail=True), sapin(760, 620, 0.9, neige=True, detail=True))
     S.add(chemin("M 0 720 Q 300 690 520 640 L 600 640 Q 380 720 0 800 Z", "#dee2e6"))
     S.add(voiture(280, 730, 0.9, "#1098ad"))
     S.add(texte(280, 560, "Vroum…", 40, "#1098ad", contour="#fff", rot=-4))
@@ -306,7 +306,7 @@ def p06():
     ciel(S, "#74c0fc", "#f8f9fa")
     S.add(soleil(680, 110, 46))
     S.add(chemin("M 0 330 Q 200 320 420 470 Q 600 600 800 620 L 800 800 L 0 800 Z", lineaire([(0, "#ffffff"), (1, "#e7f5ff")])))
-    S.add(sapin(90, 360, 0.8, neige=True), sapin(190, 350, 0.6, neige=True))
+    S.add(sapin(90, 360, 0.8, neige=True, detail=True), sapin(190, 350, 0.6, neige=True, detail=True))
     S.add(chemin("M 120 400 Q 330 430 470 520 Q 620 610 790 650", stroke="#d0ebff", sw=40, opacity=0.8))
     S.add(julie(220, 460, 0.95, tuque=True, expr="rire", bras="haut", regard=(1, 0)))
     S.add(place(g([leon(-20, 20, 0.9, tuque=True, expr="rire", bras="haut"), toboggan(0, 0, 1.0)]), 520, 590, 1.0, rot=22))
@@ -389,7 +389,7 @@ def p11():
     collines(S, 560, "#c5d0e6", graine=7, bosquets=False)
     sol(S, 620, "#dbe4ff", bosse=8)
     S.add(maison_grands_parents(130, 610, 0.55, lumiere=True))
-    S.add(sapin(300, 620, 0.6, neige=True), sapin(740, 630, 0.8, neige=True))
+    S.add(sapin(300, 620, 0.6, neige=True, detail=True), sapin(740, 630, 0.8, neige=True, detail=True))
     S.add(chemin("M 0 760 Q 400 690 800 700 L 800 760 Q 400 750 0 800 Z", "#c5d0e6"))
     S.add(voiture(470, 740, 1.1, "#1098ad", dormeur=True))
     S.lumiere(470 + 160 * 1.1, 740 - 60 * 1.1, 90, "#fff3bf", 0.6)

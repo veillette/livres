@@ -44,6 +44,7 @@ def mare(S, ciel_haut="#a5d8ff", ciel_bas="#e7f5ff", y=560):
     sol(S, y, "#8ce99a")
     S.add(ellipse(400, y + 150, 460, 150, "#4dabf7"))
     S.add(ellipse(400, y + 150, 420, 120, "#74c0fc"))
+    reflets_eau(S, 68, y + 56, 664, 180, 5)
     for rx, ry in ((70, y + 20), (740, y + 30)):
         S.add(g([trait(rx + dx, ry + 40, rx + dx * 2, ry - 70 - abs(dx) * 2, "#5c940d", 5) for dx in (-10, 0, 10)]))
         S.add(ellipse(rx + 2, ry - 70, 7, 22, "#8d5524"))
@@ -51,7 +52,7 @@ def mare(S, ciel_haut="#a5d8ff", ciel_bas="#e7f5ff", y=560):
 
 def soeurs(S, xs=((150, 690), (650, 700)), expr="neutre", bras="bas"):
     for x_, y_ in xs:
-        S.add(nenuphar(x_, y_ + 6, 0.8))
+        S.add(nenuphar(x_, y_ + 6, 0.8, detail=True))
         S.add(grenouille(x_, y_, 0.6, expr=expr, bras=bras))
 
 
@@ -60,7 +61,7 @@ def couverture():
     mare(S)
     S.add(boeuf(560, 640, 1.8, expr="surpris", regard=(-1, 0)))
     S.add(grenouille_ronde(270, 480, 150, expr="souffle", rouge=0.1))
-    S.add(nenuphar(270, 690, 1.3))
+    S.add(nenuphar(270, 690, 1.3, detail=True))
     return S
 
 
@@ -73,7 +74,7 @@ def vignette():
 def p01():
     S = Scene()
     mare(S)
-    S.add(nenuphar(300, 700, 1.4), nenuphar(560, 720, 1.0, "#ffc9d6"))
+    S.add(nenuphar(300, 700, 1.4, detail=True), nenuphar(560, 720, 1.0, "#ffc9d6", detail=True))
     S.add(grenouille(300, 690, 1.3, expr="rire", bras="saute", pieds_haut=True))
     S.add(texte(560, 330, "Croâ !", 64, "#2b8a3e", contour="#fff"))
     return S
@@ -83,7 +84,7 @@ def p02():
     S = Scene()
     mare(S)
     S.add(boeuf(470, 640, 2.2, expr="content"))
-    S.add(nenuphar(160, 700, 1.0))
+    S.add(nenuphar(160, 700, 1.0, detail=True))
     S.add(grenouille(160, 692, 0.6, expr="surpris", regard=(1, -1)))
     return S
 
@@ -92,7 +93,7 @@ def p03():
     S = Scene()
     mare(S)
     S.add(boeuf(600, 630, 1.9, expr="sourire", regard=(-1, 1)))
-    S.add(nenuphar(240, 700, 1.4))
+    S.add(nenuphar(240, 700, 1.4, detail=True))
     S.add(grenouille(240, 690, 1.1, expr="bouche_bee", bras="joues", regard=(1, -1)))
     S.add(bulle(240, 170, 360, 100, "Qu'il est gros !", 38, pointe=(240, 400)))
     return S
@@ -102,7 +103,7 @@ def p04():
     S = Scene()
     mare(S)
     S.add(boeuf(620, 630, 1.7, expr="sourire", regard=(-1, 1)))
-    S.add(nenuphar(260, 700, 1.4))
+    S.add(nenuphar(260, 700, 1.4, detail=True))
     S.add(grenouille(260, 690, 1.2, expr="concentre", bras="poing"))
     S.add(bulle(270, 150, 420, 110, "Moi aussi, je veux\nêtre aussi grosse !", 34, pointe=(260, 400)))
     return S
@@ -112,7 +113,7 @@ def p05():
     S = Scene()
     mare(S)
     S.add(boeuf(640, 630, 1.6, expr="sourire", regard=(-1, 1)))
-    S.add(nenuphar(330, 700, 1.4))
+    S.add(nenuphar(330, 700, 1.4, detail=True))
     S.add(grenouille_ronde(330, 600, 90, "souffle"))
     soeurs(S, xs=((120, 700),))
     S.add(bulle(330, 150, 420, 100, "Est-ce assez ?", 40, pointe=(330, 480)))
@@ -123,7 +124,7 @@ def p05():
 def p06():
     S = Scene()
     mare(S)
-    S.add(nenuphar(400, 700, 1.4))
+    S.add(nenuphar(400, 700, 1.4, detail=True))
     S.add(grenouille_ronde(400, 600, 90, "inquiet"))
     soeurs(S, xs=((150, 690), (650, 700)), expr="rire")
     S.add(bulle(170, 170, 260, 90, "Nenni !", 44, pointe=(160, 560)))
@@ -134,7 +135,7 @@ def p06():
 def p07():
     S = Scene()
     mare(S)
-    S.add(nenuphar(400, 700, 1.4))
+    S.add(nenuphar(400, 700, 1.4, detail=True))
     S.add(grenouille_ronde(400, 540, 150, "souffle", rouge=0.05))
     soeurs(S, xs=((110, 700), (690, 710)), expr="surpris")
     S.add(bulle(400, 110, 400, 90, "M'y voici donc ?", 38, pointe=(400, 370)))
@@ -204,7 +205,7 @@ def p14():
     S = Scene()
     mare(S)
     S.add(boeuf(550, 640, 1.9, expr="rire", bras="ouverts"))
-    S.add(nenuphar(190, 700, 1.3))
+    S.add(nenuphar(190, 700, 1.3, detail=True))
     S.add(grenouille(190, 690, 0.9, expr="timide", regard=(1, -1)))
     S.add(bulle(520, 120, 500, 110, "Moi, je ne sais pas\nsauter comme toi !", 36, pointe=(540, 270)))
     return S

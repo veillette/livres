@@ -31,8 +31,8 @@ def automne(S):
     ciel(S, "#ffd8a8", "#fff4e6")
     collines(S, 600, "#ffc078", graine=2)
     sol(S, 620, "#d9a066")
-    S.add(arbre(140, 640, 1.2, feuillage="#fd7e14", feuillage2="#f59f00"))
-    S.add(arbre(700, 630, 0.9, feuillage="#e8590c", feuillage2="#fab005"))
+    S.add(arbre(140, 640, 1.2, feuillage="#fd7e14", feuillage2="#f59f00", detail=True))
+    S.add(arbre(700, 630, 0.9, feuillage="#e8590c", feuillage2="#fab005", detail=True))
     rr = random.Random(5)
     for _ in range(9):
         S.add(grande_feuille(rr.uniform(0, 800), rr.uniform(150, 600), 0.16, rr.choice(["#fd7e14", "#fab005", "#e8590c"]), "#c2410c", rot=rr.uniform(0, 360)))
@@ -41,7 +41,7 @@ def automne(S):
 def hiver(S, neige_y=620):
     ciel(S, "#a5b4c8", "#e9ecef")
     sol(S, neige_y, "#f8f9fa")
-    S.add(sapin(90, neige_y + 40, 1.0, neige=True), sapin(720, neige_y + 30, 0.8, neige=True))
+    S.add(sapin(90, neige_y + 40, 1.0, neige=True, detail=True), sapin(720, neige_y + 30, 0.8, neige=True, detail=True))
     flocons(S, 50, graine=3)
 
 

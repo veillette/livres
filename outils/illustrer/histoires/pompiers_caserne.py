@@ -37,13 +37,25 @@ def camion_pompiers(x, y, s=1.0, flip=False, gyro=True, echelle_=True):
          rect(-250, -176, 100, 64, fonce, rx=8), rect(-140, -176, 100, 64, fonce, rx=8), rect(-30, -176, 100, 64, fonce, rx=8),
          cercle(-90, -144, 22, "#ced4da"), cercle(-90, -144, 10, "#868e96"),
          rect(250, -76, 26, 26, "#fff3bf", rx=6), rect(-286, -60, 572, 22, "#495057", rx=8)]
+    # Volets des coffres, raccords et cadran de pression de la pompe.
+    for dx in (-244, -24):
+        m.append(rect(dx, -170, 88, 52, "#d9e1e8", rx=4))
+        for dy in range(-163, -121, 8):
+            m.append(trait(dx + 2, dy, dx + 86, dy, "#8897a4", 2))
+        m.append(rect(dx + 28, -129, 32, 8, "#343a40", rx=3))
+    for dx in (-123, -57):
+        for dy in (-158, -130):
+            m.append(cercle(dx, dy, 9, "#343a40", stroke="#ffe066", stroke_width=3))
+    m += [cercle(-90, -144, 16, "#fff"), trait(-90, -144, -83, -153, ROUGE, 3),
+          cercle(-90, -144, 3, "#343a40"), rect(129, -117, 27, 7, "#343a40", rx=3),
+          trait(140, -130, 171, -181, "#fff", 8, opacity=0.5)]
     if echelle_:
         m.append(rect(-260, -214, 360, 18, "#adb5bd", rx=6))
         for k in range(10):
             m.append(rect(-250 + k * 36, -220, 8, 30, "#868e96"))
     if gyro:
         m.append(gyrophare(170, -200, 1.0, "#4dabf7"))
-    m += [roue(-170, -36, 44), roue(-60, -36, 44), roue(190, -36, 44)]
+    m += [roue_boulonnee(-170, -36, 44), roue_boulonnee(-60, -36, 44), roue_boulonnee(190, -36, 44)]
     return place(m, x, y, s, flip=flip)
 
 

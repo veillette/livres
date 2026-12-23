@@ -49,6 +49,13 @@ def hanoukkia(x, y, s=1.0, allumees=0, chamach=True, S=None):
     allumees = nombre de bougies du soir, placées à partir de la droite ; (x, y) = pied."""
     m = [ellipse(0, -6, 90, 16, volume(OR_, 0.4, 0.75)), rect(-10, -150, 20, 146, cylindre(OR_, 0.3, 0.75), rx=6),
          rect(-200, -160, 400, 16, cylindre(OR_, 0.3, 0.75, vertical=True), rx=6)]
+    # Volutes de laiton sous la traverse, loin des flammes à compter.
+    for sens in (-1, 1):
+        m.append(place([chemin("M 7 -61 C 40 -68 80 -143 137 -145 M 49 -92 "
+                                "C 91 -130 116 -77 84 -83 Q 73 -88 82 -97", stroke="#ca8b23", sw=7),
+                        chemin("M 10 -64 C 40 -72 80 -144 137 -146", stroke="#ffe6a3", sw=2)],
+                       flip=sens < 0))
+    m += [ellipse(0, -17, 36, 7, volume(OR_)), rect(-16, -57, 32, 10, "#d39224", rx=5)]
     xs = [-180 + k * 46 for k in range(4)] + [42 + k * 46 for k in range(4)]
     for k, bx in enumerate(xs):
         m.append(rect(bx - 10, -176, 20, 18, OR_, rx=4))
@@ -164,7 +171,7 @@ def p01():
     S = Scene()
     salon(S)
     fenetre_neige(S, 470, 100, 220, 180)
-    S.add(table(380, 790, 500, 150, "#c68642"))
+    S.add(table(380, 790, 500, 150, "#c68642", motif="losange"))
     S.add(personne(250, 790, 1.35, expr="content", bras="porte", regard=(1, 0.4), **PAPA))
     S.add(noam(520, 790, 1.2, expr="joie", bras="joues", regard=(-1, -0.2)))
     S.add(hanoukkia(380, 625, 0.55))
@@ -192,7 +199,7 @@ def p03():
     """Gros plan : le premier soir, Papa allume la première bougie avec le chamach."""
     S = Scene()
     salon(S)
-    S.add(table(400, 790, 560, 150, "#c68642"))
+    S.add(table(400, 790, 560, 150, "#c68642", motif="losange"))
     S.add(hanoukkia(400, 625, 1.0, allumees=1, S=S))
     S.add(noam(620, 900, 1.6, expr="bouche_bee", bras="joues", regard=(-1, -0.5)))
     S.camera(1.3, 440, 460)
@@ -228,7 +235,7 @@ def p06():
     """Gros plan : latkes à la compote de pommes et beignets à la confiture."""
     S = Scene()
     salon(S)
-    S.add(table(400, 790, 600, 150, "#c68642", nappe="#d0ebff"))
+    S.add(table(400, 790, 600, 150, "#c68642", nappe="#d0ebff", motif="losange"))
     S.add(ellipse(280, 620, 120, 28, "#fff", stroke="#dee2e6", stroke_width=3))
     for k in range(4):
         S.add(latke(250 + (k % 2) * 60, 612 - k * 8, 1.0))
